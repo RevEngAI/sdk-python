@@ -19,6 +19,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from revengai.models.progress_message import ProgressMessage
+from revengai.models.progress_pass import ProgressPass
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,6 +29,7 @@ class StartMatchingOutputBody(BaseModel):
     """ # noqa: E501
     match_id: StrictStr = Field(description="Opaque token for this matching run. Pass it to the GET/status endpoints' match_id query parameter to fetch this exact run.")
     messages: Optional[List[ProgressMessage]] = Field(description="Log messages emitted during execution")
+    passes: Optional[List[ProgressPass]] = Field(default=None, description="Conditional sub-units of a step, in planned order, including ones that were skipped. Absent when the workflow reports none.")
     percent: StrictInt = Field(description="Overall completion as a percentage, weighted by step duration")
     status: StrictStr = Field(description="Current workflow status")
     step: StrictStr = Field(description="Name of the current step")
@@ -38,7 +40,7 @@ class StartMatchingOutputBody(BaseModel):
     sub_step_done: Optional[StrictInt] = Field(default=None, description="Items completed in the current phase")
     sub_step_total: Optional[StrictInt] = Field(default=None, description="Items the current phase will process, 0 when unknown")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["match_id", "messages", "percent", "status", "step", "step_index", "step_share", "steps_total", "sub_step", "sub_step_done", "sub_step_total"]
+    __properties: ClassVar[List[str]] = ["match_id", "messages", "passes", "percent", "status", "step", "step_index", "step_share", "steps_total", "sub_step", "sub_step_done", "sub_step_total"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -95,6 +97,13 @@ class StartMatchingOutputBody(BaseModel):
                 if _item_messages:
                     _items.append(_item_messages.to_dict())
             _dict['messages'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in passes (list)
+        _items = []
+        if self.passes:
+            for _item_passes in self.passes:
+                if _item_passes:
+                    _items.append(_item_passes.to_dict())
+            _dict['passes'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -104,6 +113,11 @@ class StartMatchingOutputBody(BaseModel):
         # and model_fields_set contains the field
         if self.messages is None and "messages" in self.model_fields_set:
             _dict['messages'] = None
+
+        # set to None if passes (nullable) is None
+        # and model_fields_set contains the field
+        if self.passes is None and "passes" in self.model_fields_set:
+            _dict['passes'] = None
 
         return _dict
 
@@ -119,6 +133,7 @@ class StartMatchingOutputBody(BaseModel):
         _obj = cls.model_validate({
             "match_id": obj.get("match_id"),
             "messages": [ProgressMessage.from_dict(_item) for _item in obj["messages"]] if obj.get("messages") is not None else None,
+            "passes": [ProgressPass.from_dict(_item) for _item in obj["passes"]] if obj.get("passes") is not None else None,
             "percent": obj.get("percent"),
             "status": obj.get("status"),
             "step": obj.get("step"),

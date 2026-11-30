@@ -16,20 +16,19 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
+from revengai.models.evidence_body import EvidenceBody
 from typing import Optional, Set
 from typing_extensions import Self
 
-class Created(BaseModel):
+class ListEvidenceOutputBody(BaseModel):
     """
-    Created
+    ListEvidenceOutputBody
     """ # noqa: E501
-    analysis_id: StrictInt = Field(description="The ID corresponding to the newly created analysis")
-    binary_id: StrictInt = Field(description="The ID corresponding to the binary that was created")
-    reference: StrictStr = Field(description="Deprecated will always be empty string")
+    results: List[EvidenceBody]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["analysis_id", "binary_id", "reference"]
+    __properties: ClassVar[List[str]] = ["results"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -49,7 +48,7 @@ class Created(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of Created from a JSON string"""
+        """Create an instance of ListEvidenceOutputBody from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -72,6 +71,13 @@ class Created(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in results (list)
+        _items = []
+        if self.results:
+            for _item_results in self.results:
+                if _item_results:
+                    _items.append(_item_results.to_dict())
+            _dict['results'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -81,7 +87,7 @@ class Created(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of Created from a dict"""
+        """Create an instance of ListEvidenceOutputBody from a dict"""
         if obj is None:
             return None
 
@@ -89,9 +95,7 @@ class Created(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "analysis_id": obj.get("analysis_id"),
-            "binary_id": obj.get("binary_id"),
-            "reference": obj.get("reference")
+            "results": [EvidenceBody.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

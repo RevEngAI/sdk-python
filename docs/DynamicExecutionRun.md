@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **config** | [**DynamicExecutionRunConfig**](DynamicExecutionRunConfig.md) | Parameters the run was started with | 
 **created_at** | **datetime** | When the run was started | 
 **id** | **str** | Run ID | 
+**source_type** | **str** | Who started the run | 
 **status** | **str** | Run status | 
 
 ## Example

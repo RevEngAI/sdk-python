@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **description** | **str** | How the technique appears in this binary | 
 **end_addr** | **str** | End address of the containing function, hex-encoded | 
 **function_addr** | **str** | Address of the containing function, hex-encoded | 
+**function_address_space** | **str** | The containing function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **function_id** | **int** | ID of the containing function | 
 **function_name** | **str** | Name of the containing function | 
 **start_addr** | **str** | Start address of the containing function, hex-encoded | 

@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **address** | **int** | Virtual address of the function | 
+**address_space** | **str** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **capabilities** | **List[str]** | Capability categories the function exhibits | 
 **capability_implementations** | [**List[CapabilityImplementation]**](CapabilityImplementation.md) | How the function implements each assigned capability. Absent when the run did not record any. | [optional] 
 **id** | **int** | ID of the function | 

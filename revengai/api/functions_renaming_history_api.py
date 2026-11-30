@@ -346,7 +346,7 @@ class FunctionsRenamingHistoryApi:
     ) -> BatchRenameOutputBody:
         """Batch rename functions
 
-        Renames multiple functions in a single request. Records name changes in history.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param batch_rename_input_body: (required)
         :type batch_rename_input_body: BatchRenameInputBody
@@ -383,7 +383,7 @@ class FunctionsRenamingHistoryApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BatchRenameOutputBody",
             '400': "APIError",
-            '403': "APIError",
+            '404': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -417,7 +417,7 @@ class FunctionsRenamingHistoryApi:
     ) -> ApiResponse[BatchRenameOutputBody]:
         """Batch rename functions
 
-        Renames multiple functions in a single request. Records name changes in history.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param batch_rename_input_body: (required)
         :type batch_rename_input_body: BatchRenameInputBody
@@ -454,7 +454,7 @@ class FunctionsRenamingHistoryApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BatchRenameOutputBody",
             '400': "APIError",
-            '403': "APIError",
+            '404': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -488,7 +488,7 @@ class FunctionsRenamingHistoryApi:
     ) -> RESTResponseType:
         """Batch rename functions
 
-        Renames multiple functions in a single request. Records name changes in history.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param batch_rename_input_body: (required)
         :type batch_rename_input_body: BatchRenameInputBody
@@ -525,7 +525,7 @@ class FunctionsRenamingHistoryApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BatchRenameOutputBody",
             '400': "APIError",
-            '403': "APIError",
+            '404': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -2057,7 +2057,7 @@ class FunctionsRenamingHistoryApi:
     ) -> object:
         """Revert function name
 
-        Reverts a function's name to a previous value from its history.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+        Reverts a function's name to a previous value from its history. Fails with 404 if the function is missing or not readable by the caller, or if the history entry is not one of the function's own, and with 403 if the caller can read the function but not write it.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -2132,7 +2132,7 @@ class FunctionsRenamingHistoryApi:
     ) -> ApiResponse[object]:
         """Revert function name
 
-        Reverts a function's name to a previous value from its history.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+        Reverts a function's name to a previous value from its history. Fails with 404 if the function is missing or not readable by the caller, or if the history entry is not one of the function's own, and with 403 if the caller can read the function but not write it.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -2207,7 +2207,7 @@ class FunctionsRenamingHistoryApi:
     ) -> RESTResponseType:
         """Revert function name
 
-        Reverts a function's name to a previous value from its history.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+        Reverts a function's name to a previous value from its history. Fails with 404 if the function is missing or not readable by the caller, or if the history entry is not one of the function's own, and with 403 if the caller can read the function but not write it.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param function_id: Function ID (required)
         :type function_id: int

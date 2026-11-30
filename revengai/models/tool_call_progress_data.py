@@ -18,6 +18,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from revengai.models.entity_update import EntityUpdate
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,8 +28,9 @@ class ToolCallProgressData(BaseModel):
     """ # noqa: E501
     message: Optional[StrictStr] = None
     tool_call_id: Optional[StrictStr] = None
+    updated: Optional[List[EntityUpdate]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["message", "tool_call_id"]
+    __properties: ClassVar[List[str]] = ["message", "tool_call_id", "updated"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -71,10 +73,22 @@ class ToolCallProgressData(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in updated (list)
+        _items = []
+        if self.updated:
+            for _item_updated in self.updated:
+                if _item_updated:
+                    _items.append(_item_updated.to_dict())
+            _dict['updated'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
+
+        # set to None if updated (nullable) is None
+        # and model_fields_set contains the field
+        if self.updated is None and "updated" in self.model_fields_set:
+            _dict['updated'] = None
 
         return _dict
 
@@ -89,7 +103,8 @@ class ToolCallProgressData(BaseModel):
 
         _obj = cls.model_validate({
             "message": obj.get("message"),
-            "tool_call_id": obj.get("tool_call_id")
+            "tool_call_id": obj.get("tool_call_id"),
+            "updated": [EntityUpdate.from_dict(_item) for _item in obj["updated"]] if obj.get("updated") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

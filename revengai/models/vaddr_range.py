@@ -16,19 +16,19 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List
-from revengai.models.function import Function
 from typing import Optional, Set
 from typing_extensions import Self
 
-class AnalysisFunctions(BaseModel):
+class VaddrRange(BaseModel):
     """
-    AnalysisFunctions
+    VaddrRange
     """ # noqa: E501
-    functions: List[Function] = Field(description="The functions associated with the analysis")
+    end: StrictInt = Field(description="First address after the range.")
+    start: StrictInt = Field(description="First address in the range.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["functions"]
+    __properties: ClassVar[List[str]] = ["end", "start"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -48,7 +48,7 @@ class AnalysisFunctions(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of AnalysisFunctions from a JSON string"""
+        """Create an instance of VaddrRange from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -71,13 +71,6 @@ class AnalysisFunctions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in functions (list)
-        _items = []
-        if self.functions:
-            for _item_functions in self.functions:
-                if _item_functions:
-                    _items.append(_item_functions.to_dict())
-            _dict['functions'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -87,7 +80,7 @@ class AnalysisFunctions(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of AnalysisFunctions from a dict"""
+        """Create an instance of VaddrRange from a dict"""
         if obj is None:
             return None
 
@@ -95,7 +88,8 @@ class AnalysisFunctions(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "functions": [Function.from_dict(_item) for _item in obj["functions"]] if obj.get("functions") is not None else None
+            "end": obj.get("end"),
+            "start": obj.get("start")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

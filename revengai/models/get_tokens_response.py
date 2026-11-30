@@ -16,10 +16,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from revengai.models.rendered_token import RenderedToken
 from revengai.models.token import Token
+from revengai.models.trace_truncation_result import TraceTruncationResult
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -31,8 +32,20 @@ class GetTokensResponse(BaseModel):
     analysis_id: StrictInt = Field(description="Analysis the function belongs to. Scopes every data_type_id below.")
     placeholder_to_rendered_token: Dict[str, RenderedToken] = Field(description="Each placeholder token mapped to the value the server would render in its place, and the record it refers to. Null until a run has succeeded.")
     placeholder_to_user_override: Dict[str, Token] = Field(description="The overrides on this function, keyed by token, each carrying who chose it. Null until a run has succeeded.")
+    source: Optional[StrictStr] = Field(default=None, description="What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model's output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model's place. Absent until a run has succeeded.")
+    truncation: Optional[TraceTruncationResult] = Field(default=None, description="Set when the function was longer than the decompiler can read, so the decompilation covers only its first part. Absent when the decompiler saw the whole function, until a run has succeeded, and for runs that predate the check.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["ai_decomp", "analysis_id", "placeholder_to_rendered_token", "placeholder_to_user_override"]
+    __properties: ClassVar[List[str]] = ["ai_decomp", "analysis_id", "placeholder_to_rendered_token", "placeholder_to_user_override", "source", "truncation"]
+
+    @field_validator('source')
+    def source_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['model', 'llm_fallback', 'model_repaired_by_llm', 'llm_repaired', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('model', 'llm_fallback', 'model_repaired_by_llm', 'llm_repaired', 'unknown_default_open_api')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,6 +102,9 @@ class GetTokensResponse(BaseModel):
                 if self.placeholder_to_user_override[_key_placeholder_to_user_override]:
                     _field_dict[_key_placeholder_to_user_override] = self.placeholder_to_user_override[_key_placeholder_to_user_override].to_dict()
             _dict['placeholder_to_user_override'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of truncation
+        if self.truncation:
+            _dict['truncation'] = self.truncation.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -119,7 +135,9 @@ class GetTokensResponse(BaseModel):
                 for _k, _v in obj["placeholder_to_user_override"].items()
             )
             if obj.get("placeholder_to_user_override") is not None
-            else None
+            else None,
+            "source": obj.get("source"),
+            "truncation": TraceTruncationResult.from_dict(obj["truncation"]) if obj.get("truncation") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

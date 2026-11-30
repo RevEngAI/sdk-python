@@ -4150,6 +4150,8 @@ class BinariesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListMalwareFamiliesOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4217,6 +4219,8 @@ class BinariesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListMalwareFamiliesOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4284,6 +4288,8 @@ class BinariesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListMalwareFamiliesOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,

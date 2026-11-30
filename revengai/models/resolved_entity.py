@@ -26,6 +26,7 @@ class ResolvedEntity(BaseModel):
     ResolvedEntity
     """ # noqa: E501
     addr_token: Optional[StrictStr]
+    address_space: Optional[StrictStr] = None
     all_addr_tokens: Optional[List[StrictStr]]
     bit_offset: Optional[StrictInt]
     byte_offset: Optional[StrictInt]
@@ -53,7 +54,7 @@ class ResolvedEntity(BaseModel):
     value_kind: Optional[StrictStr]
     value_type: Optional[StrictStr]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["addr_token", "all_addr_tokens", "bit_offset", "byte_offset", "byte_size", "count", "data_type_index", "field_status", "function_id", "imported_function_id", "kind", "name", "name_source", "needs_naming", "provenance", "resolved_name", "suggested_name", "suggested_type", "suggestion_confidence", "token", "type_index", "type_source", "vaddr", "value", "value_confidence", "value_kind", "value_type"]
+    __properties: ClassVar[List[str]] = ["addr_token", "address_space", "all_addr_tokens", "bit_offset", "byte_offset", "byte_size", "count", "data_type_index", "field_status", "function_id", "imported_function_id", "kind", "name", "name_source", "needs_naming", "provenance", "resolved_name", "suggested_name", "suggested_type", "suggestion_confidence", "token", "type_index", "type_source", "vaddr", "value", "value_confidence", "value_kind", "value_type"]
 
     @field_validator('field_status')
     def field_status_validate_enum(cls, value):
@@ -122,6 +123,11 @@ class ResolvedEntity(BaseModel):
         # and model_fields_set contains the field
         if self.addr_token is None and "addr_token" in self.model_fields_set:
             _dict['addr_token'] = None
+
+        # set to None if address_space (nullable) is None
+        # and model_fields_set contains the field
+        if self.address_space is None and "address_space" in self.model_fields_set:
+            _dict['address_space'] = None
 
         # set to None if all_addr_tokens (nullable) is None
         # and model_fields_set contains the field
@@ -236,6 +242,7 @@ class ResolvedEntity(BaseModel):
 
         _obj = cls.model_validate({
             "addr_token": obj.get("addr_token"),
+            "address_space": obj.get("address_space"),
             "all_addr_tokens": obj.get("all_addr_tokens"),
             "bit_offset": obj.get("bit_offset"),
             "byte_offset": obj.get("byte_offset"),

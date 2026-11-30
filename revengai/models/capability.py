@@ -17,7 +17,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,12 +27,13 @@ class Capability(BaseModel):
     """ # noqa: E501
     capability: StrictStr = Field(description="The capability itself")
     description: StrictStr = Field(description="What the function does to exhibit the capability")
+    function_address_space: Optional[StrictStr] = Field(default=None, description="The function's address space. Absent for the binary's primary address space.")
     function_id: StrictInt = Field(description="ID of the function")
     function_name: StrictStr = Field(description="Name of the function")
     function_vaddr: StrictStr = Field(description="Virtual address of the function, hex-encoded")
     type: StrictStr = Field(description="Capability category")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["capability", "description", "function_id", "function_name", "function_vaddr", "type"]
+    __properties: ClassVar[List[str]] = ["capability", "description", "function_address_space", "function_id", "function_name", "function_vaddr", "type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,6 +95,7 @@ class Capability(BaseModel):
         _obj = cls.model_validate({
             "capability": obj.get("capability"),
             "description": obj.get("description"),
+            "function_address_space": obj.get("function_address_space"),
             "function_id": obj.get("function_id"),
             "function_name": obj.get("function_name"),
             "function_vaddr": obj.get("function_vaddr"),

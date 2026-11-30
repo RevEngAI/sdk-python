@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **binary_name** | **str** | Binary name | 
 **confidence** | **float** | Softmax-normalised confidence over the candidate pool | 
 **debug** | **bool** | Whether the candidate&#39;s name came from debug info | 
+**function_address_space** | **str** | The candidate&#39;s address space. Absent for its binary&#39;s primary address space. | [optional] 
 **function_id** | **int** | Candidate function ID | 
 **function_name** | **str** | Candidate function name | 
 **function_vaddr** | **int** | Candidate&#39;s virtual address inside its binary | 

@@ -2227,7 +2227,7 @@ class CollectionsApi:
     ) -> None:
         """Add binaries to a collection.
 
-        Links the supplied binaries to a collection without affecting any binaries already linked. Binary IDs already linked to the collection are ignored.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Links the supplied binaries to a collection without affecting any binaries already linked. Binary IDs already linked to the collection are ignored.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param collection_id: (required)
         :type collection_id: int
@@ -2266,6 +2266,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '400': "APIError",
             '403': "APIError",
             '404': "APIError",
             '422': "APIError",
@@ -2302,7 +2303,7 @@ class CollectionsApi:
     ) -> ApiResponse[None]:
         """Add binaries to a collection.
 
-        Links the supplied binaries to a collection without affecting any binaries already linked. Binary IDs already linked to the collection are ignored.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Links the supplied binaries to a collection without affecting any binaries already linked. Binary IDs already linked to the collection are ignored.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param collection_id: (required)
         :type collection_id: int
@@ -2341,6 +2342,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '400': "APIError",
             '403': "APIError",
             '404': "APIError",
             '422': "APIError",
@@ -2377,7 +2379,7 @@ class CollectionsApi:
     ) -> RESTResponseType:
         """Add binaries to a collection.
 
-        Links the supplied binaries to a collection without affecting any binaries already linked. Binary IDs already linked to the collection are ignored.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Links the supplied binaries to a collection without affecting any binaries already linked. Binary IDs already linked to the collection are ignored.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param collection_id: (required)
         :type collection_id: int
@@ -2416,6 +2418,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '400': "APIError",
             '403': "APIError",
             '404': "APIError",
             '422': "APIError",
@@ -2528,7 +2531,7 @@ class CollectionsApi:
     ) -> CreateCollectionOutputBody:
         """Create a collection.
 
-        Creates a new collection, optionally tagging it and linking binary IDs to it. Tags and binaries are returned in the response only when they were supplied in the request.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Creates a new collection, optionally tagging it and linking binary IDs to it. Tags and binaries are returned in the response only when they were supplied in the request.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param create_collection_input_body: (required)
         :type create_collection_input_body: CreateCollectionInputBody
@@ -2564,7 +2567,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "CreateCollectionOutputBody",
-            '404': "APIError",
+            '400': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -2598,7 +2601,7 @@ class CollectionsApi:
     ) -> ApiResponse[CreateCollectionOutputBody]:
         """Create a collection.
 
-        Creates a new collection, optionally tagging it and linking binary IDs to it. Tags and binaries are returned in the response only when they were supplied in the request.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Creates a new collection, optionally tagging it and linking binary IDs to it. Tags and binaries are returned in the response only when they were supplied in the request.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param create_collection_input_body: (required)
         :type create_collection_input_body: CreateCollectionInputBody
@@ -2634,7 +2637,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "CreateCollectionOutputBody",
-            '404': "APIError",
+            '400': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -2668,7 +2671,7 @@ class CollectionsApi:
     ) -> RESTResponseType:
         """Create a collection.
 
-        Creates a new collection, optionally tagging it and linking binary IDs to it. Tags and binaries are returned in the response only when they were supplied in the request.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Creates a new collection, optionally tagging it and linking binary IDs to it. Tags and binaries are returned in the response only when they were supplied in the request.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param create_collection_input_body: (required)
         :type create_collection_input_body: CreateCollectionInputBody
@@ -2704,7 +2707,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "CreateCollectionOutputBody",
-            '404': "APIError",
+            '400': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -4171,7 +4174,7 @@ class CollectionsApi:
     ) -> PatchCollectionBinariesOutputBody:
         """Replace the binaries in a collection.
 
-        Replaces the binaries linked to a collection with the supplied list. Binaries not present in the request are removed. All supplied binary IDs must belong to the same model as the collection.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Replaces the binaries linked to a collection with the supplied list. Binaries not present in the request are removed. All supplied binary IDs must belong to the same model as the collection.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param collection_id: (required)
         :type collection_id: int
@@ -4210,6 +4213,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PatchCollectionBinariesOutputBody",
+            '400': "APIError",
             '403': "APIError",
             '404': "APIError",
             '422': "APIError",
@@ -4246,7 +4250,7 @@ class CollectionsApi:
     ) -> ApiResponse[PatchCollectionBinariesOutputBody]:
         """Replace the binaries in a collection.
 
-        Replaces the binaries linked to a collection with the supplied list. Binaries not present in the request are removed. All supplied binary IDs must belong to the same model as the collection.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Replaces the binaries linked to a collection with the supplied list. Binaries not present in the request are removed. All supplied binary IDs must belong to the same model as the collection.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param collection_id: (required)
         :type collection_id: int
@@ -4285,6 +4289,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PatchCollectionBinariesOutputBody",
+            '400': "APIError",
             '403': "APIError",
             '404': "APIError",
             '422': "APIError",
@@ -4321,7 +4326,7 @@ class CollectionsApi:
     ) -> RESTResponseType:
         """Replace the binaries in a collection.
 
-        Replaces the binaries linked to a collection with the supplied list. Binaries not present in the request are removed. All supplied binary IDs must belong to the same model as the collection.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+        Replaces the binaries linked to a collection with the supplied list. Binaries not present in the request are removed. All supplied binary IDs must belong to the same model as the collection.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
         :param collection_id: (required)
         :type collection_id: int
@@ -4360,6 +4365,7 @@ class CollectionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PatchCollectionBinariesOutputBody",
+            '400': "APIError",
             '403': "APIError",
             '404': "APIError",
             '422': "APIError",

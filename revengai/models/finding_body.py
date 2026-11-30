@@ -28,6 +28,7 @@ class FindingBody(BaseModel):
     """ # noqa: E501
     created_at: datetime
     details: Dict[str, Any] = Field(description="Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps.")
+    evidence_ids: List[StrictInt] = Field(description="Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out.")
     finding_id: StrictInt
     finding_type: StrictStr
     investigation_id: StrictInt
@@ -36,7 +37,7 @@ class FindingBody(BaseModel):
     summary: StrictStr
     title: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["created_at", "details", "finding_id", "finding_type", "investigation_id", "severity", "source", "summary", "title"]
+    __properties: ClassVar[List[str]] = ["created_at", "details", "evidence_ids", "finding_id", "finding_type", "investigation_id", "severity", "source", "summary", "title"]
 
     @field_validator('finding_type')
     def finding_type_validate_enum(cls, value):
@@ -112,6 +113,7 @@ class FindingBody(BaseModel):
         _obj = cls.model_validate({
             "created_at": obj.get("created_at"),
             "details": obj.get("details"),
+            "evidence_ids": obj.get("evidence_ids"),
             "finding_id": obj.get("finding_id"),
             "finding_type": obj.get("finding_type"),
             "investigation_id": obj.get("investigation_id"),

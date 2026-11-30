@@ -16,8 +16,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -25,6 +25,7 @@ class CapabilityEntry(BaseModel):
     """
     CapabilityEntry
     """ # noqa: E501
+    address_space: Optional[StrictStr] = Field(default=None, description="The function's address space. Absent for the binary's primary address space.")
     capability: StrictStr
     description: StrictStr
     function_id: StrictInt
@@ -32,7 +33,7 @@ class CapabilityEntry(BaseModel):
     type: StrictStr
     vaddr: StrictInt
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["capability", "description", "function_id", "function_name", "type", "vaddr"]
+    __properties: ClassVar[List[str]] = ["address_space", "capability", "description", "function_id", "function_name", "type", "vaddr"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,6 +93,7 @@ class CapabilityEntry(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "address_space": obj.get("address_space"),
             "capability": obj.get("capability"),
             "description": obj.get("description"),
             "function_id": obj.get("function_id"),

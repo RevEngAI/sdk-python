@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **str** |  | [optional] 
 **tool_call_id** | **str** |  | [optional] 
+**updated** | [**List[EntityUpdate]**](EntityUpdate.md) |  | [optional] 
 
 ## Example
 

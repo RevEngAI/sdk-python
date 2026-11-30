@@ -27,13 +27,14 @@ class TriageFunction(BaseModel):
     TriageFunction
     """ # noqa: E501
     address: StrictInt = Field(description="Virtual address of the function")
+    address_space: Optional[StrictStr] = Field(default=None, description="The function's address space. Absent for the binary's primary address space.")
     capabilities: Optional[List[StrictStr]] = Field(description="Capability categories the function exhibits")
     capability_implementations: Optional[List[CapabilityImplementation]] = Field(default=None, description="How the function implements each assigned capability. Absent when the run did not record any.")
     id: StrictInt = Field(description="ID of the function")
     score: Union[StrictFloat, StrictInt] = Field(description="Maliciousness score for the function, 0 to 1")
     summary: StrictStr = Field(description="What the function does")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["address", "capabilities", "capability_implementations", "id", "score", "summary"]
+    __properties: ClassVar[List[str]] = ["address", "address_space", "capabilities", "capability_implementations", "id", "score", "summary"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -111,6 +112,7 @@ class TriageFunction(BaseModel):
 
         _obj = cls.model_validate({
             "address": obj.get("address"),
+            "address_space": obj.get("address_space"),
             "capabilities": obj.get("capabilities"),
             "capability_implementations": [CapabilityImplementation.from_dict(_item) for _item in obj["capability_implementations"]] if obj.get("capability_implementations") is not None else None,
             "id": obj.get("id"),

@@ -107,10 +107,10 @@ Name | Type | Description  | Notes
 
 Batch rename functions
 
-Renames multiple functions in a single request. Records name changes in history.
+Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.
 
 **Error codes:**
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+- `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
 
@@ -191,7 +191,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | OK |  -  |
 **400** | Bad Request |  -  |
-**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
 
@@ -656,7 +656,7 @@ Name | Type | Description  | Notes
 
 Revert function name
 
-Reverts a function's name to a previous value from its history.
+Reverts a function's name to a previous value from its history. Fails with 404 if the function is missing or not readable by the caller, or if the history entry is not one of the function's own, and with 403 if the caller can read the function but not write it.
 
 **Error codes:**
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied

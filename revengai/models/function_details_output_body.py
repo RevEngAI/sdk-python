@@ -17,7 +17,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,6 +30,7 @@ class FunctionDetailsOutputBody(BaseModel):
     binary_id: StrictInt
     creation: datetime
     debug: StrictBool
+    function_address_space: Optional[StrictStr] = Field(default=None, description="The function's address space. Absent for the binary's primary address space.")
     function_id: StrictInt
     function_name: StrictStr
     function_size: StrictInt
@@ -37,7 +38,7 @@ class FunctionDetailsOutputBody(BaseModel):
     mangled_name: Optional[StrictStr] = None
     source_function_id: Optional[StrictInt] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["analysis_id", "binary_id", "creation", "debug", "function_id", "function_name", "function_size", "function_vaddr", "mangled_name", "source_function_id"]
+    __properties: ClassVar[List[str]] = ["analysis_id", "binary_id", "creation", "debug", "function_address_space", "function_id", "function_name", "function_size", "function_vaddr", "mangled_name", "source_function_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,6 +102,7 @@ class FunctionDetailsOutputBody(BaseModel):
             "binary_id": obj.get("binary_id"),
             "creation": obj.get("creation"),
             "debug": obj.get("debug"),
+            "function_address_space": obj.get("function_address_space"),
             "function_id": obj.get("function_id"),
             "function_name": obj.get("function_name"),
             "function_size": obj.get("function_size"),

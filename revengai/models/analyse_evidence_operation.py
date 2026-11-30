@@ -16,23 +16,27 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from revengai.models.evidence_sandbox_config import EvidenceSandboxConfig
 from typing import Optional, Set
 from typing_extensions import Self
 
-class ReAnalysisForm(BaseModel):
+class AnalyseEvidenceOperation(BaseModel):
     """
-    Form Model for receiving the analysis request
+    AnalyseEvidenceOperation
     """ # noqa: E501
-    tags: Optional[List[StrictStr]] = Field(default=None, description="Tags associated with the analysis")
-    command_line_args: Optional[StrictStr] = Field(default='', description="Command line arguments for dynamic execution")
-    priority: Optional[StrictInt] = Field(default=0, description="Priority of the analysis")
-    essential: Optional[StrictBool] = Field(default=True, description="Only runs essential parts of the analysis, skips tags etc.")
-    model_name: Optional[StrictStr] = None
-    no_cache: Optional[StrictBool] = Field(default=False, description="When enabled, skips using cached data within the processing.")
+    config: Optional[EvidenceSandboxConfig] = Field(default=None, description="How to run the file in the sandbox. Only accepted on dynamic-execution.")
+    operation: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["tags", "command_line_args", "priority", "essential", "model_name", "no_cache"]
+    __properties: ClassVar[List[str]] = ["config", "operation"]
+
+    @field_validator('operation')
+    def operation_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['static-analysis', 'dynamic-execution', 'third-party-scrape', 'triage', 'capabilities', 'report-analysis', 'remediation', 'protocols', 'secrets', 'cryptography', 'rename-unnamed-functions', 'security-scan', 'crypto-scan', 'networking-scan', 'filesystem-scan', 'execution-scan', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('static-analysis', 'dynamic-execution', 'third-party-scrape', 'triage', 'capabilities', 'report-analysis', 'remediation', 'protocols', 'secrets', 'cryptography', 'rename-unnamed-functions', 'security-scan', 'crypto-scan', 'networking-scan', 'filesystem-scan', 'execution-scan', 'unknown_default_open_api')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -52,7 +56,7 @@ class ReAnalysisForm(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of ReAnalysisForm from a JSON string"""
+        """Create an instance of AnalyseEvidenceOperation from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -75,21 +79,19 @@ class ReAnalysisForm(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of config
+        if self.config:
+            _dict['config'] = self.config.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
-        # set to None if model_name (nullable) is None
-        # and model_fields_set contains the field
-        if self.model_name is None and "model_name" in self.model_fields_set:
-            _dict['model_name'] = None
-
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of ReAnalysisForm from a dict"""
+        """Create an instance of AnalyseEvidenceOperation from a dict"""
         if obj is None:
             return None
 
@@ -97,12 +99,8 @@ class ReAnalysisForm(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "tags": obj.get("tags"),
-            "command_line_args": obj.get("command_line_args") if obj.get("command_line_args") is not None else '',
-            "priority": obj.get("priority") if obj.get("priority") is not None else 0,
-            "essential": obj.get("essential") if obj.get("essential") is not None else True,
-            "model_name": obj.get("model_name"),
-            "no_cache": obj.get("no_cache") if obj.get("no_cache") is not None else False
+            "config": EvidenceSandboxConfig.from_dict(obj["config"]) if obj.get("config") is not None else None,
+            "operation": obj.get("operation")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

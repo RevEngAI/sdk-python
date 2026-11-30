@@ -35,7 +35,6 @@ from revengai.models.base_response_analysis_detail_response import BaseResponseA
 from revengai.models.base_response_analysis_function_mapping import BaseResponseAnalysisFunctionMapping
 from revengai.models.base_response_analysis_update_tags_response import BaseResponseAnalysisUpdateTagsResponse
 from revengai.models.base_response_basic import BaseResponseBasic
-from revengai.models.base_response_created import BaseResponseCreated
 from revengai.models.base_response_dict import BaseResponseDict
 from revengai.models.base_response_logs import BaseResponseLogs
 from revengai.models.base_response_params import BaseResponseParams
@@ -69,7 +68,6 @@ from revengai.models.operation_create_metadata_create_result import OperationCre
 from revengai.models.operation_dynamic_execution_metadata_dynamic_execution_result import OperationDynamicExecutionMetadataDynamicExecutionResult
 from revengai.models.operation_dynamic_execution_summary_metadata_dynamic_execution_summary_result import OperationDynamicExecutionSummaryMetadataDynamicExecutionSummaryResult
 from revengai.models.order import Order
-from revengai.models.re_analysis_form import ReAnalysisForm
 from revengai.models.requeue_analysis_request import RequeueAnalysisRequest
 from revengai.models.run_dynamic_execution_input_body import RunDynamicExecutionInputBody
 from revengai.models.screenshots_index import ScreenshotsIndex
@@ -122,7 +120,7 @@ class AnalysesCoreApi:
     ) -> object:
         """Add a user-provided string to an analysis.
 
-        Attaches a user-provided string to an analysis at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Attaches a user-provided string to an analysis at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -198,7 +196,7 @@ class AnalysesCoreApi:
     ) -> ApiResponse[object]:
         """Add a user-provided string to an analysis.
 
-        Attaches a user-provided string to an analysis at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Attaches a user-provided string to an analysis at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -274,7 +272,7 @@ class AnalysesCoreApi:
     ) -> RESTResponseType:
         """Add a user-provided string to an analysis.
 
-        Attaches a user-provided string to an analysis at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Attaches a user-provided string to an analysis at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1270,7 +1268,7 @@ class AnalysesCoreApi:
     ) -> AnalysisBasicInfoOutputBody:
         """Get basic analysis information
 
-        Returns basic metadata for the given analysis including binary details, model, owner, and function count.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns basic metadata for the given analysis including binary details, model, owner, and function count.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1306,7 +1304,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisBasicInfoOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -1341,7 +1338,7 @@ class AnalysesCoreApi:
     ) -> ApiResponse[AnalysisBasicInfoOutputBody]:
         """Get basic analysis information
 
-        Returns basic metadata for the given analysis including binary details, model, owner, and function count.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns basic metadata for the given analysis including binary details, model, owner, and function count.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1377,7 +1374,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisBasicInfoOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -1412,7 +1408,7 @@ class AnalysesCoreApi:
     ) -> RESTResponseType:
         """Get basic analysis information
 
-        Returns basic metadata for the given analysis including binary details, model, owner, and function count.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns basic metadata for the given analysis including binary details, model, owner, and function count.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1448,7 +1444,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisBasicInfoOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -4485,323 +4480,6 @@ class AnalysesCoreApi:
 
 
     @validate_call
-    def requeue_analysis(
-        self,
-        analysis_id: StrictInt,
-        re_analysis_form: ReAnalysisForm,
-        x_rev_eng_application: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> BaseResponseCreated:
-        """(Deprecated) Requeue Analysis
-
-        Re-queues an already uploaded analysis
-
-        :param analysis_id: (required)
-        :type analysis_id: int
-        :param re_analysis_form: (required)
-        :type re_analysis_form: ReAnalysisForm
-        :param x_rev_eng_application:
-        :type x_rev_eng_application: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-        warnings.warn("POST /v2/analyses/{analysis_id}/requeue is deprecated.", DeprecationWarning)
-
-        _param = self._requeue_analysis_serialize(
-            analysis_id=analysis_id,
-            re_analysis_form=re_analysis_form,
-            x_rev_eng_application=x_rev_eng_application,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '201': "BaseResponseCreated",
-            '422': "BaseResponse",
-            '404': "BaseResponse",
-            '400': "BaseResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def requeue_analysis_with_http_info(
-        self,
-        analysis_id: StrictInt,
-        re_analysis_form: ReAnalysisForm,
-        x_rev_eng_application: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[BaseResponseCreated]:
-        """(Deprecated) Requeue Analysis
-
-        Re-queues an already uploaded analysis
-
-        :param analysis_id: (required)
-        :type analysis_id: int
-        :param re_analysis_form: (required)
-        :type re_analysis_form: ReAnalysisForm
-        :param x_rev_eng_application:
-        :type x_rev_eng_application: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-        warnings.warn("POST /v2/analyses/{analysis_id}/requeue is deprecated.", DeprecationWarning)
-
-        _param = self._requeue_analysis_serialize(
-            analysis_id=analysis_id,
-            re_analysis_form=re_analysis_form,
-            x_rev_eng_application=x_rev_eng_application,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '201': "BaseResponseCreated",
-            '422': "BaseResponse",
-            '404': "BaseResponse",
-            '400': "BaseResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def requeue_analysis_without_preload_content(
-        self,
-        analysis_id: StrictInt,
-        re_analysis_form: ReAnalysisForm,
-        x_rev_eng_application: Optional[StrictStr] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """(Deprecated) Requeue Analysis
-
-        Re-queues an already uploaded analysis
-
-        :param analysis_id: (required)
-        :type analysis_id: int
-        :param re_analysis_form: (required)
-        :type re_analysis_form: ReAnalysisForm
-        :param x_rev_eng_application:
-        :type x_rev_eng_application: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-        warnings.warn("POST /v2/analyses/{analysis_id}/requeue is deprecated.", DeprecationWarning)
-
-        _param = self._requeue_analysis_serialize(
-            analysis_id=analysis_id,
-            re_analysis_form=re_analysis_form,
-            x_rev_eng_application=x_rev_eng_application,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '201': "BaseResponseCreated",
-            '422': "BaseResponse",
-            '404': "BaseResponse",
-            '400': "BaseResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _requeue_analysis_serialize(
-        self,
-        analysis_id,
-        re_analysis_form,
-        x_rev_eng_application,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if analysis_id is not None:
-            _path_params['analysis_id'] = analysis_id
-        # process the query parameters
-        # process the header parameters
-        if x_rev_eng_application is not None:
-            _header_params['X-RevEng-Application'] = x_rev_eng_application
-        # process the form parameters
-        # process the body parameter
-        if re_analysis_form is not None:
-            _body_params = re_analysis_form
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'APIKey', 
-            'bearerAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/v2/analyses/{analysis_id}/requeue',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def start_analysis_function_matching(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
@@ -7229,7 +6907,7 @@ class AnalysesCoreApi:
     ) -> AnalysisDetailOutputBody:
         """Get an analysis.
 
-        Returns the analysis' resource-level detail: binary attributes, ownership, and the configuration it was submitted with.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the analysis' resource-level detail: binary attributes, ownership, and the configuration it was submitted with.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7265,7 +6943,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisDetailOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -7300,7 +6977,7 @@ class AnalysesCoreApi:
     ) -> ApiResponse[AnalysisDetailOutputBody]:
         """Get an analysis.
 
-        Returns the analysis' resource-level detail: binary attributes, ownership, and the configuration it was submitted with.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the analysis' resource-level detail: binary attributes, ownership, and the configuration it was submitted with.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7336,7 +7013,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisDetailOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -7371,7 +7047,7 @@ class AnalysesCoreApi:
     ) -> RESTResponseType:
         """Get an analysis.
 
-        Returns the analysis' resource-level detail: binary attributes, ownership, and the configuration it was submitted with.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the analysis' resource-level detail: binary attributes, ownership, and the configuration it was submitted with.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7407,7 +7083,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisDetailOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -7503,7 +7178,7 @@ class AnalysesCoreApi:
     ) -> AutoUnstripStatusOutputBody:
         """Get the auto-unstrip status for an analysis.
 
-        Returns the status of the auto-unstrip task for the binary backing the analysis. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the status of the auto-unstrip task for the binary backing the analysis. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7539,7 +7214,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AutoUnstripStatusOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -7574,7 +7248,7 @@ class AnalysesCoreApi:
     ) -> ApiResponse[AutoUnstripStatusOutputBody]:
         """Get the auto-unstrip status for an analysis.
 
-        Returns the status of the auto-unstrip task for the binary backing the analysis. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the status of the auto-unstrip task for the binary backing the analysis. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7610,7 +7284,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AutoUnstripStatusOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -7645,7 +7318,7 @@ class AnalysesCoreApi:
     ) -> RESTResponseType:
         """Get the auto-unstrip status for an analysis.
 
-        Returns the status of the auto-unstrip task for the binary backing the analysis. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the status of the auto-unstrip task for the binary backing the analysis. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7681,7 +7354,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AutoUnstripStatusOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -7777,7 +7449,7 @@ class AnalysesCoreApi:
     ) -> FunctionsProgressOutputBody:
         """Get function embedding progress for an analysis.
 
-        Returns how many functions the analysis has and how many carry an embedding, with the percentage complete. Embeddings are counted from the unified store, so an analysis whose model predates the current multi-arch one reports zero.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns how many functions the analysis has and how many carry an embedding, with the percentage complete. Embeddings are counted from the unified store, so an analysis whose model predates the current multi-arch one reports zero.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7813,7 +7485,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FunctionsProgressOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -7848,7 +7519,7 @@ class AnalysesCoreApi:
     ) -> ApiResponse[FunctionsProgressOutputBody]:
         """Get function embedding progress for an analysis.
 
-        Returns how many functions the analysis has and how many carry an embedding, with the percentage complete. Embeddings are counted from the unified store, so an analysis whose model predates the current multi-arch one reports zero.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns how many functions the analysis has and how many carry an embedding, with the percentage complete. Embeddings are counted from the unified store, so an analysis whose model predates the current multi-arch one reports zero.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7884,7 +7555,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FunctionsProgressOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -7919,7 +7589,7 @@ class AnalysesCoreApi:
     ) -> RESTResponseType:
         """Get function embedding progress for an analysis.
 
-        Returns how many functions the analysis has and how many carry an embedding, with the percentage complete. Embeddings are counted from the unified store, so an analysis whose model predates the current multi-arch one reports zero.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns how many functions the analysis has and how many carry an embedding, with the percentage complete. Embeddings are counted from the unified store, so an analysis whose model predates the current multi-arch one reports zero.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -7955,7 +7625,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FunctionsProgressOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -8629,7 +8298,7 @@ class AnalysesCoreApi:
     ) -> GetAnalysisLogsOutputBody:
         """Get the Analysis log
 
-        Returns every log line recorded for the Analysis, oldest first, merged from every source that has written one.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every log line recorded for the Analysis, oldest first, merged from every source that has written one.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -8665,7 +8334,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetAnalysisLogsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -8700,7 +8368,7 @@ class AnalysesCoreApi:
     ) -> ApiResponse[GetAnalysisLogsOutputBody]:
         """Get the Analysis log
 
-        Returns every log line recorded for the Analysis, oldest first, merged from every source that has written one.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every log line recorded for the Analysis, oldest first, merged from every source that has written one.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -8736,7 +8404,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetAnalysisLogsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -8771,7 +8438,7 @@ class AnalysesCoreApi:
     ) -> RESTResponseType:
         """Get the Analysis log
 
-        Returns every log line recorded for the Analysis, oldest first, merged from every source that has written one.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every log line recorded for the Analysis, oldest first, merged from every source that has written one.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -8807,7 +8474,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetAnalysisLogsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -8903,7 +8569,7 @@ class AnalysesCoreApi:
     ) -> OperationCreateMetadataCreateResult:
         """Get an Analysis-creation operation
 
-        Polls the status of an Analysis-creation operation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Polls the status of an Analysis-creation operation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -8939,7 +8605,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationCreateMetadataCreateResult",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -8974,7 +8639,7 @@ class AnalysesCoreApi:
     ) -> ApiResponse[OperationCreateMetadataCreateResult]:
         """Get an Analysis-creation operation
 
-        Polls the status of an Analysis-creation operation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Polls the status of an Analysis-creation operation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -9010,7 +8675,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationCreateMetadataCreateResult",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -9045,7 +8709,7 @@ class AnalysesCoreApi:
     ) -> RESTResponseType:
         """Get an Analysis-creation operation
 
-        Polls the status of an Analysis-creation operation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Polls the status of an Analysis-creation operation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -9081,7 +8745,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationCreateMetadataCreateResult",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -14860,7 +14523,7 @@ class AnalysesCoreApi:
     ) -> AnalysisOperationsOutputBody:
         """List the operations run on an analysis.
 
-        Returns the analysis' `static-analysis` operation, followed by the latest run of each other operation started on its binary (the binary agents and the script-agent scans), then one `dynamic-execution` operation per sandbox run of the analysis, newest first. The `static-analysis` operation is always included, even when no other operations have run. Each entry's `name` is the operation's resource name, polled at `/v3/{name}`. Other operations that have never run are omitted.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the analysis' `static-analysis` operation, followed by the latest run of each other operation started on its binary (the binary agents and the script-agent scans), then one `dynamic-execution` operation per sandbox run of the analysis, newest first. The `static-analysis` operation is always included, even when no other operations have run. Each entry's `name` is the operation's resource name, polled at `/v3/{name}`. Other operations that have never run are omitted.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -14896,7 +14559,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisOperationsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -14931,7 +14593,7 @@ class AnalysesCoreApi:
     ) -> ApiResponse[AnalysisOperationsOutputBody]:
         """List the operations run on an analysis.
 
-        Returns the analysis' `static-analysis` operation, followed by the latest run of each other operation started on its binary (the binary agents and the script-agent scans), then one `dynamic-execution` operation per sandbox run of the analysis, newest first. The `static-analysis` operation is always included, even when no other operations have run. Each entry's `name` is the operation's resource name, polled at `/v3/{name}`. Other operations that have never run are omitted.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the analysis' `static-analysis` operation, followed by the latest run of each other operation started on its binary (the binary agents and the script-agent scans), then one `dynamic-execution` operation per sandbox run of the analysis, newest first. The `static-analysis` operation is always included, even when no other operations have run. Each entry's `name` is the operation's resource name, polled at `/v3/{name}`. Other operations that have never run are omitted.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -14967,7 +14629,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisOperationsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -15002,7 +14663,7 @@ class AnalysesCoreApi:
     ) -> RESTResponseType:
         """List the operations run on an analysis.
 
-        Returns the analysis' `static-analysis` operation, followed by the latest run of each other operation started on its binary (the binary agents and the script-agent scans), then one `dynamic-execution` operation per sandbox run of the analysis, newest first. The `static-analysis` operation is always included, even when no other operations have run. Each entry's `name` is the operation's resource name, polled at `/v3/{name}`. Other operations that have never run are omitted.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the analysis' `static-analysis` operation, followed by the latest run of each other operation started on its binary (the binary agents and the script-agent scans), then one `dynamic-execution` operation per sandbox run of the analysis, newest first. The `static-analysis` operation is always included, even when no other operations have run. Each entry's `name` is the operation's resource name, polled at `/v3/{name}`. Other operations that have never run are omitted.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -15038,7 +14699,6 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisOperationsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -15732,6 +15392,7 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListExampleAnalysesOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15795,6 +15456,7 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListExampleAnalysesOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -15858,6 +15520,7 @@ class AnalysesCoreApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListExampleAnalysesOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,

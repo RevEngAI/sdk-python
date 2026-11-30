@@ -13,7 +13,7 @@
 """  # noqa: E501
 
 
-__version__ = "v4.77.1"
+__version__ = "v4.79.0"
 
 # Define package exports
 __all__ = [
@@ -50,6 +50,7 @@ __all__ = [
     "ApiException",
     "APICombinationEvidence",
     "APIError",
+    "AbortPostprocessOutputBody",
     "AcceptTypeSuggestionsInputBody",
     "AcceptTypeSuggestionsOutputBody",
     "AcceptedType",
@@ -75,6 +76,8 @@ __all__ = [
     "AgentStatusCountsBody",
     "AgentWorkflowUsageOutputBody",
     "AiDecompilationRating",
+    "AnalyseEvidenceOperation",
+    "AnalyseEvidenceRequest",
     "AnalysisAccessBody",
     "AnalysisAccessInfo",
     "AnalysisBasicInfoOutputBody",
@@ -93,7 +96,6 @@ __all__ = [
     "AnalysisDetailResponse",
     "AnalysisFunctionEntry",
     "AnalysisFunctionMapping",
-    "AnalysisFunctions",
     "AnalysisFunctionsList",
     "AnalysisLogEntry",
     "AnalysisLogMessage",
@@ -136,7 +138,6 @@ __all__ = [
     "BaseResponseAnalysisCreateResponse",
     "BaseResponseAnalysisDetailResponse",
     "BaseResponseAnalysisFunctionMapping",
-    "BaseResponseAnalysisFunctions",
     "BaseResponseAnalysisFunctionsList",
     "BaseResponseAnalysisTags",
     "BaseResponseAnalysisUpdateTagsResponse",
@@ -157,7 +158,6 @@ __all__ = [
     "BaseResponseCollectionTagsUpdateResponse",
     "BaseResponseCommentResponse",
     "BaseResponseConfigResponse",
-    "BaseResponseCreated",
     "BaseResponseDict",
     "BaseResponseFunctionBlocksResponse",
     "BaseResponseFunctionCapabilityResponse",
@@ -300,7 +300,7 @@ __all__ = [
     "CreateUnionDataType",
     "CreateUnknownDataType",
     "CreateUserInputBody",
-    "Created",
+    "CreditTransactionBody",
     "CryptoCall",
     "CryptoDirectMatch",
     "CryptoExplainMetadata",
@@ -388,7 +388,9 @@ __all__ = [
     "EventTypesApplied",
     "EventTypesSuggested",
     "EventWarning",
+    "EvidenceBody",
     "EvidenceEffect",
+    "EvidenceSandboxConfig",
     "EvidenceStrength",
     "Example",
     "ExecutionCall",
@@ -425,7 +427,6 @@ __all__ = [
     "FindingCountsBody",
     "FindingEvidenceInner",
     "FormFile",
-    "Function",
     "FunctionBlockDestinationResponse",
     "FunctionBlockResponse",
     "FunctionBlocksResponse",
@@ -529,6 +530,7 @@ __all__ = [
     "ListConversationsOutputBody",
     "ListDataTypeFunctionsBody",
     "ListDynamicExecutionRunsOutputBody",
+    "ListEvidenceOutputBody",
     "ListExampleAnalysesOutputBody",
     "ListFindingsOutputBody",
     "ListFunctionGlobalsOutputBody",
@@ -544,6 +546,7 @@ __all__ = [
     "ListSecretStoreOutputBody",
     "ListSpendOutputBody",
     "ListTeamsOutputBody",
+    "ListUserCreditTransactionsOutputBody",
     "ListUsersOutputBody",
     "LocationOutputBody",
     "Logs",
@@ -634,13 +637,13 @@ __all__ = [
     "ProductOutput",
     "ProductSummary",
     "ProgressMessage",
+    "ProgressPass",
     "ProseEvent",
     "ProtocolsAgentResponse",
     "PublicTeamBody",
     "PublicUserBody",
     "QueuedWorkflowTaskResponse",
     "RatingOutputBody",
-    "ReAnalysisForm",
     "Recent",
     "RecordedFeedback",
     "ReferencedConstant",
@@ -648,6 +651,7 @@ __all__ = [
     "RefreshBody",
     "RegenerateOutputBody",
     "RegisterUserInputBody",
+    "RegistrationProfile",
     "RegistryOperation",
     "RelatedBinary",
     "RelativeBinaryResponse",
@@ -811,6 +815,7 @@ __all__ = [
     "ToolCallResultData",
     "ToolCallStartData",
     "ToolConfirmationRequiredData",
+    "TraceTruncationResult",
     "TriageFunction",
     "TriageFunctionResponse",
     "TriageReportResponse",
@@ -871,6 +876,7 @@ __all__ = [
     "UserCredits",
     "UserIdentity",
     "UserProfile",
+    "VaddrRange",
     "VirusTotalScanMetadata",
     "VirusTotalScanResult",
     "WarningEvent",
@@ -923,6 +929,7 @@ from revengai.exceptions import ApiException as ApiException
 # import models into sdk package
 from revengai.models.api_combination_evidence import APICombinationEvidence as APICombinationEvidence
 from revengai.models.api_error import APIError as APIError
+from revengai.models.abort_postprocess_output_body import AbortPostprocessOutputBody as AbortPostprocessOutputBody
 from revengai.models.accept_type_suggestions_input_body import AcceptTypeSuggestionsInputBody as AcceptTypeSuggestionsInputBody
 from revengai.models.accept_type_suggestions_output_body import AcceptTypeSuggestionsOutputBody as AcceptTypeSuggestionsOutputBody
 from revengai.models.accepted_type import AcceptedType as AcceptedType
@@ -948,6 +955,8 @@ from revengai.models.agent_run_update_ioc import AgentRunUpdateIOC as AgentRunUp
 from revengai.models.agent_status_counts_body import AgentStatusCountsBody as AgentStatusCountsBody
 from revengai.models.agent_workflow_usage_output_body import AgentWorkflowUsageOutputBody as AgentWorkflowUsageOutputBody
 from revengai.models.ai_decompilation_rating import AiDecompilationRating as AiDecompilationRating
+from revengai.models.analyse_evidence_operation import AnalyseEvidenceOperation as AnalyseEvidenceOperation
+from revengai.models.analyse_evidence_request import AnalyseEvidenceRequest as AnalyseEvidenceRequest
 from revengai.models.analysis_access_body import AnalysisAccessBody as AnalysisAccessBody
 from revengai.models.analysis_access_info import AnalysisAccessInfo as AnalysisAccessInfo
 from revengai.models.analysis_basic_info_output_body import AnalysisBasicInfoOutputBody as AnalysisBasicInfoOutputBody
@@ -966,7 +975,6 @@ from revengai.models.analysis_detail_output_body import AnalysisDetailOutputBody
 from revengai.models.analysis_detail_response import AnalysisDetailResponse as AnalysisDetailResponse
 from revengai.models.analysis_function_entry import AnalysisFunctionEntry as AnalysisFunctionEntry
 from revengai.models.analysis_function_mapping import AnalysisFunctionMapping as AnalysisFunctionMapping
-from revengai.models.analysis_functions import AnalysisFunctions as AnalysisFunctions
 from revengai.models.analysis_functions_list import AnalysisFunctionsList as AnalysisFunctionsList
 from revengai.models.analysis_log_entry import AnalysisLogEntry as AnalysisLogEntry
 from revengai.models.analysis_log_message import AnalysisLogMessage as AnalysisLogMessage
@@ -1009,7 +1017,6 @@ from revengai.models.base_response_analysis_bulk_add_tags_response import BaseRe
 from revengai.models.base_response_analysis_create_response import BaseResponseAnalysisCreateResponse as BaseResponseAnalysisCreateResponse
 from revengai.models.base_response_analysis_detail_response import BaseResponseAnalysisDetailResponse as BaseResponseAnalysisDetailResponse
 from revengai.models.base_response_analysis_function_mapping import BaseResponseAnalysisFunctionMapping as BaseResponseAnalysisFunctionMapping
-from revengai.models.base_response_analysis_functions import BaseResponseAnalysisFunctions as BaseResponseAnalysisFunctions
 from revengai.models.base_response_analysis_functions_list import BaseResponseAnalysisFunctionsList as BaseResponseAnalysisFunctionsList
 from revengai.models.base_response_analysis_tags import BaseResponseAnalysisTags as BaseResponseAnalysisTags
 from revengai.models.base_response_analysis_update_tags_response import BaseResponseAnalysisUpdateTagsResponse as BaseResponseAnalysisUpdateTagsResponse
@@ -1030,7 +1037,6 @@ from revengai.models.base_response_collection_search_response import BaseRespons
 from revengai.models.base_response_collection_tags_update_response import BaseResponseCollectionTagsUpdateResponse as BaseResponseCollectionTagsUpdateResponse
 from revengai.models.base_response_comment_response import BaseResponseCommentResponse as BaseResponseCommentResponse
 from revengai.models.base_response_config_response import BaseResponseConfigResponse as BaseResponseConfigResponse
-from revengai.models.base_response_created import BaseResponseCreated as BaseResponseCreated
 from revengai.models.base_response_dict import BaseResponseDict as BaseResponseDict
 from revengai.models.base_response_function_blocks_response import BaseResponseFunctionBlocksResponse as BaseResponseFunctionBlocksResponse
 from revengai.models.base_response_function_capability_response import BaseResponseFunctionCapabilityResponse as BaseResponseFunctionCapabilityResponse
@@ -1173,7 +1179,7 @@ from revengai.models.create_url_response import CreateURLResponse as CreateURLRe
 from revengai.models.create_union_data_type import CreateUnionDataType as CreateUnionDataType
 from revengai.models.create_unknown_data_type import CreateUnknownDataType as CreateUnknownDataType
 from revengai.models.create_user_input_body import CreateUserInputBody as CreateUserInputBody
-from revengai.models.created import Created as Created
+from revengai.models.credit_transaction_body import CreditTransactionBody as CreditTransactionBody
 from revengai.models.crypto_call import CryptoCall as CryptoCall
 from revengai.models.crypto_direct_match import CryptoDirectMatch as CryptoDirectMatch
 from revengai.models.crypto_explain_metadata import CryptoExplainMetadata as CryptoExplainMetadata
@@ -1261,7 +1267,9 @@ from revengai.models.event_toolconfirmationrequired import EventTOOLCONFIRMATION
 from revengai.models.event_types_applied import EventTypesApplied as EventTypesApplied
 from revengai.models.event_types_suggested import EventTypesSuggested as EventTypesSuggested
 from revengai.models.event_warning import EventWarning as EventWarning
+from revengai.models.evidence_body import EvidenceBody as EvidenceBody
 from revengai.models.evidence_effect import EvidenceEffect as EvidenceEffect
+from revengai.models.evidence_sandbox_config import EvidenceSandboxConfig as EvidenceSandboxConfig
 from revengai.models.evidence_strength import EvidenceStrength as EvidenceStrength
 from revengai.models.example import Example as Example
 from revengai.models.execution_call import ExecutionCall as ExecutionCall
@@ -1298,7 +1306,6 @@ from revengai.models.finding_body import FindingBody as FindingBody
 from revengai.models.finding_counts_body import FindingCountsBody as FindingCountsBody
 from revengai.models.finding_evidence_inner import FindingEvidenceInner as FindingEvidenceInner
 from revengai.models.form_file import FormFile as FormFile
-from revengai.models.function import Function as Function
 from revengai.models.function_block_destination_response import FunctionBlockDestinationResponse as FunctionBlockDestinationResponse
 from revengai.models.function_block_response import FunctionBlockResponse as FunctionBlockResponse
 from revengai.models.function_blocks_response import FunctionBlocksResponse as FunctionBlocksResponse
@@ -1402,6 +1409,7 @@ from revengai.models.list_collections_output_body import ListCollectionsOutputBo
 from revengai.models.list_conversations_output_body import ListConversationsOutputBody as ListConversationsOutputBody
 from revengai.models.list_data_type_functions_body import ListDataTypeFunctionsBody as ListDataTypeFunctionsBody
 from revengai.models.list_dynamic_execution_runs_output_body import ListDynamicExecutionRunsOutputBody as ListDynamicExecutionRunsOutputBody
+from revengai.models.list_evidence_output_body import ListEvidenceOutputBody as ListEvidenceOutputBody
 from revengai.models.list_example_analyses_output_body import ListExampleAnalysesOutputBody as ListExampleAnalysesOutputBody
 from revengai.models.list_findings_output_body import ListFindingsOutputBody as ListFindingsOutputBody
 from revengai.models.list_function_globals_output_body import ListFunctionGlobalsOutputBody as ListFunctionGlobalsOutputBody
@@ -1417,6 +1425,7 @@ from revengai.models.list_public_users_output_body import ListPublicUsersOutputB
 from revengai.models.list_secret_store_output_body import ListSecretStoreOutputBody as ListSecretStoreOutputBody
 from revengai.models.list_spend_output_body import ListSpendOutputBody as ListSpendOutputBody
 from revengai.models.list_teams_output_body import ListTeamsOutputBody as ListTeamsOutputBody
+from revengai.models.list_user_credit_transactions_output_body import ListUserCreditTransactionsOutputBody as ListUserCreditTransactionsOutputBody
 from revengai.models.list_users_output_body import ListUsersOutputBody as ListUsersOutputBody
 from revengai.models.location_output_body import LocationOutputBody as LocationOutputBody
 from revengai.models.logs import Logs as Logs
@@ -1507,13 +1516,13 @@ from revengai.models.process_tree import ProcessTree as ProcessTree
 from revengai.models.product_output import ProductOutput as ProductOutput
 from revengai.models.product_summary import ProductSummary as ProductSummary
 from revengai.models.progress_message import ProgressMessage as ProgressMessage
+from revengai.models.progress_pass import ProgressPass as ProgressPass
 from revengai.models.prose_event import ProseEvent as ProseEvent
 from revengai.models.protocols_agent_response import ProtocolsAgentResponse as ProtocolsAgentResponse
 from revengai.models.public_team_body import PublicTeamBody as PublicTeamBody
 from revengai.models.public_user_body import PublicUserBody as PublicUserBody
 from revengai.models.queued_workflow_task_response import QueuedWorkflowTaskResponse as QueuedWorkflowTaskResponse
 from revengai.models.rating_output_body import RatingOutputBody as RatingOutputBody
-from revengai.models.re_analysis_form import ReAnalysisForm as ReAnalysisForm
 from revengai.models.recent import Recent as Recent
 from revengai.models.recorded_feedback import RecordedFeedback as RecordedFeedback
 from revengai.models.referenced_constant import ReferencedConstant as ReferencedConstant
@@ -1521,6 +1530,7 @@ from revengai.models.referenced_constant_evidence import ReferencedConstantEvide
 from revengai.models.refresh_body import RefreshBody as RefreshBody
 from revengai.models.regenerate_output_body import RegenerateOutputBody as RegenerateOutputBody
 from revengai.models.register_user_input_body import RegisterUserInputBody as RegisterUserInputBody
+from revengai.models.registration_profile import RegistrationProfile as RegistrationProfile
 from revengai.models.registry_operation import RegistryOperation as RegistryOperation
 from revengai.models.related_binary import RelatedBinary as RelatedBinary
 from revengai.models.relative_binary_response import RelativeBinaryResponse as RelativeBinaryResponse
@@ -1684,6 +1694,7 @@ from revengai.models.tool_call_progress_data import ToolCallProgressData as Tool
 from revengai.models.tool_call_result_data import ToolCallResultData as ToolCallResultData
 from revengai.models.tool_call_start_data import ToolCallStartData as ToolCallStartData
 from revengai.models.tool_confirmation_required_data import ToolConfirmationRequiredData as ToolConfirmationRequiredData
+from revengai.models.trace_truncation_result import TraceTruncationResult as TraceTruncationResult
 from revengai.models.triage_function import TriageFunction as TriageFunction
 from revengai.models.triage_function_response import TriageFunctionResponse as TriageFunctionResponse
 from revengai.models.triage_report_response import TriageReportResponse as TriageReportResponse
@@ -1744,6 +1755,7 @@ from revengai.models.user_activity_response import UserActivityResponse as UserA
 from revengai.models.user_credits import UserCredits as UserCredits
 from revengai.models.user_identity import UserIdentity as UserIdentity
 from revengai.models.user_profile import UserProfile as UserProfile
+from revengai.models.vaddr_range import VaddrRange as VaddrRange
 from revengai.models.virus_total_scan_metadata import VirusTotalScanMetadata as VirusTotalScanMetadata
 from revengai.models.virus_total_scan_result import VirusTotalScanResult as VirusTotalScanResult
 from revengai.models.warning_event import WarningEvent as WarningEvent

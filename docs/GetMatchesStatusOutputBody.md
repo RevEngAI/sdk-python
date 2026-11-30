@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **completed_at** | **datetime** | When this run last completed. Absent until status&#x3D;COMPLETED. | [optional] 
 **messages** | [**List[ProgressMessage]**](ProgressMessage.md) | Log messages emitted during execution | 
+**passes** | [**List[ProgressPass]**](ProgressPass.md) | Conditional sub-units of a step, in planned order, including ones that were skipped. Absent when the workflow reports none. | [optional] 
 **percent** | **int** | Overall completion as a percentage, weighted by step duration | 
 **status** | **str** | Current workflow status | 
 **step** | **str** | Name of the current step | 

@@ -16,7 +16,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -26,12 +26,13 @@ class FunctionUsage(BaseModel):
     FunctionUsage
     """ # noqa: E501
     decomp_lines: Optional[List[StrictInt]]
+    function_address_space: Optional[StrictStr] = Field(default=None, description="The function's address space. Absent for the binary's primary address space.")
     function_id: StrictInt
     function_name: StrictStr
     function_vaddr: StrictInt
     ref_count: StrictInt
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["decomp_lines", "function_id", "function_name", "function_vaddr", "ref_count"]
+    __properties: ClassVar[List[str]] = ["decomp_lines", "function_address_space", "function_id", "function_name", "function_vaddr", "ref_count"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,6 +98,7 @@ class FunctionUsage(BaseModel):
 
         _obj = cls.model_validate({
             "decomp_lines": obj.get("decomp_lines"),
+            "function_address_space": obj.get("function_address_space"),
             "function_id": obj.get("function_id"),
             "function_name": obj.get("function_name"),
             "function_vaddr": obj.get("function_vaddr"),
