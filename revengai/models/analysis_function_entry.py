@@ -27,6 +27,7 @@ class AnalysisFunctionEntry(BaseModel):
     """ # noqa: E501
     binary_id: StrictInt
     debug: StrictBool
+    function_address_space: Optional[StrictStr] = Field(default=None, description="The function's address space. Absent for the binary's primary address space.")
     function_id: StrictInt
     function_name: StrictStr
     function_size: StrictInt
@@ -37,7 +38,7 @@ class AnalysisFunctionEntry(BaseModel):
     source_function_id: Optional[StrictInt] = Field(default=None, description="ID of the source function this name was transferred from, if any")
     source_type: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["binary_id", "debug", "function_id", "function_name", "function_size", "function_vaddr", "mangled_name", "source_analysis_id", "source_binary_id", "source_function_id", "source_type"]
+    __properties: ClassVar[List[str]] = ["binary_id", "debug", "function_address_space", "function_id", "function_name", "function_size", "function_vaddr", "mangled_name", "source_analysis_id", "source_binary_id", "source_function_id", "source_type"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +100,7 @@ class AnalysisFunctionEntry(BaseModel):
         _obj = cls.model_validate({
             "binary_id": obj.get("binary_id"),
             "debug": obj.get("debug"),
+            "function_address_space": obj.get("function_address_space"),
             "function_id": obj.get("function_id"),
             "function_name": obj.get("function_name"),
             "function_size": obj.get("function_size"),

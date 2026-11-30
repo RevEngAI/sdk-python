@@ -17,7 +17,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,6 +30,7 @@ class MatchedFunction(BaseModel):
     binary_name: StrictStr = Field(description="Binary name")
     confidence: Union[StrictFloat, StrictInt] = Field(description="Softmax-normalised confidence over the candidate pool")
     debug: StrictBool = Field(description="Whether the candidate's name came from debug info")
+    function_address_space: Optional[StrictStr] = Field(default=None, description="The candidate's address space. Absent for its binary's primary address space.")
     function_id: StrictInt = Field(description="Candidate function ID")
     function_name: StrictStr = Field(description="Candidate function name")
     function_vaddr: StrictInt = Field(description="Candidate's virtual address inside its binary")
@@ -37,7 +38,7 @@ class MatchedFunction(BaseModel):
     sha_256_hash: StrictStr = Field(description="SHA-256 of the candidate's binary")
     similarity: Union[StrictFloat, StrictInt] = Field(description="Cosine similarity scaled to a percentage")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["analysis_id", "binary_id", "binary_name", "confidence", "debug", "function_id", "function_name", "function_vaddr", "mangled_name", "sha_256_hash", "similarity"]
+    __properties: ClassVar[List[str]] = ["analysis_id", "binary_id", "binary_name", "confidence", "debug", "function_address_space", "function_id", "function_name", "function_vaddr", "mangled_name", "sha_256_hash", "similarity"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -102,6 +103,7 @@ class MatchedFunction(BaseModel):
             "binary_name": obj.get("binary_name"),
             "confidence": obj.get("confidence"),
             "debug": obj.get("debug"),
+            "function_address_space": obj.get("function_address_space"),
             "function_id": obj.get("function_id"),
             "function_name": obj.get("function_name"),
             "function_vaddr": obj.get("function_vaddr"),

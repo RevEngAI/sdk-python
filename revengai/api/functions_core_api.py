@@ -389,7 +389,7 @@ class FunctionsCoreApi:
     ) -> object:
         """Add a user-provided string to a function.
 
-        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -464,7 +464,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[object]:
         """Add a user-provided string to a function.
 
-        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -539,7 +539,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Add a user-provided string to a function.
 
-        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -4006,7 +4006,7 @@ class FunctionsCoreApi:
     ) -> GetMatchesOutputBody:
         """Get function-matching results for an explicit set of functions
 
-        Returns the matches blob when the matching workflow has completed. While the workflow is in progress this endpoint returns the current status with no matches; use /matches/status to poll progress.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Returns the matches blob when the matching workflow has completed. While the workflow is in progress this endpoint returns the current status with no matches; use /matches/status to poll progress. An unknown or inaccessible ID in function_ids fails the request (404).  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param match_id: Opaque token from a start-matching response. When supplied, returns that specific run instead of the latest.
         :type match_id: str
@@ -4046,7 +4046,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMatchesOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -4082,7 +4081,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[GetMatchesOutputBody]:
         """Get function-matching results for an explicit set of functions
 
-        Returns the matches blob when the matching workflow has completed. While the workflow is in progress this endpoint returns the current status with no matches; use /matches/status to poll progress.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Returns the matches blob when the matching workflow has completed. While the workflow is in progress this endpoint returns the current status with no matches; use /matches/status to poll progress. An unknown or inaccessible ID in function_ids fails the request (404).  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param match_id: Opaque token from a start-matching response. When supplied, returns that specific run instead of the latest.
         :type match_id: str
@@ -4122,7 +4121,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMatchesOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -4158,7 +4156,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Get function-matching results for an explicit set of functions
 
-        Returns the matches blob when the matching workflow has completed. While the workflow is in progress this endpoint returns the current status with no matches; use /matches/status to poll progress.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Returns the matches blob when the matching workflow has completed. While the workflow is in progress this endpoint returns the current status with no matches; use /matches/status to poll progress. An unknown or inaccessible ID in function_ids fails the request (404).  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param match_id: Opaque token from a start-matching response. When supplied, returns that specific run instead of the latest.
         :type match_id: str
@@ -4198,7 +4196,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMatchesOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -4303,7 +4300,7 @@ class FunctionsCoreApi:
     ) -> GetMatchesStatusOutputBody:
         """Get function-matching status for an explicit set of functions
 
-        Returns the matching workflow's current status for the supplied function IDs. Does not include the matches blob — use GET /matches for that.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Returns the matching workflow's current status for the supplied function IDs. Does not include the matches blob — use GET /matches for that. An unknown or inaccessible ID in function_ids fails the request (404).  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param match_id: Opaque token from a start-matching response. When supplied, returns that specific run instead of the latest.
         :type match_id: str
@@ -4343,7 +4340,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMatchesStatusOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -4379,7 +4375,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[GetMatchesStatusOutputBody]:
         """Get function-matching status for an explicit set of functions
 
-        Returns the matching workflow's current status for the supplied function IDs. Does not include the matches blob — use GET /matches for that.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Returns the matching workflow's current status for the supplied function IDs. Does not include the matches blob — use GET /matches for that. An unknown or inaccessible ID in function_ids fails the request (404).  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param match_id: Opaque token from a start-matching response. When supplied, returns that specific run instead of the latest.
         :type match_id: str
@@ -4419,7 +4415,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMatchesStatusOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -4455,7 +4450,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Get function-matching status for an explicit set of functions
 
-        Returns the matching workflow's current status for the supplied function IDs. Does not include the matches blob — use GET /matches for that.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Returns the matching workflow's current status for the supplied function IDs. Does not include the matches blob — use GET /matches for that. An unknown or inaccessible ID in function_ids fails the request (404).  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param match_id: Opaque token from a start-matching response. When supplied, returns that specific run instead of the latest.
         :type match_id: str
@@ -4495,7 +4490,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetMatchesStatusOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -5504,7 +5498,7 @@ class FunctionsCoreApi:
     ) -> StartMatchingOutputBody:
         """Start function matching for an explicit set of functions
 
-        Dispatches the function-matching workflow against the provided function IDs. Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param start_matching_for_functions_input_body: (required)
         :type start_matching_for_functions_input_body: StartMatchingForFunctionsInputBody
@@ -5541,7 +5535,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "StartMatchingOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -5576,7 +5569,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[StartMatchingOutputBody]:
         """Start function matching for an explicit set of functions
 
-        Dispatches the function-matching workflow against the provided function IDs. Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param start_matching_for_functions_input_body: (required)
         :type start_matching_for_functions_input_body: StartMatchingForFunctionsInputBody
@@ -5613,7 +5606,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "StartMatchingOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -5648,7 +5640,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Start function matching for an explicit set of functions
 
-        Dispatches the function-matching workflow against the provided function IDs. Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 
         :param start_matching_for_functions_input_body: (required)
         :type start_matching_for_functions_input_body: StartMatchingForFunctionsInputBody
@@ -5685,7 +5677,6 @@ class FunctionsCoreApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "StartMatchingOutputBody",
             '400': "APIError",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",

@@ -17,7 +17,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,6 +28,7 @@ class Technique(BaseModel):
     description: StrictStr = Field(description="How the technique appears in this binary")
     end_addr: StrictStr = Field(description="End address of the containing function, hex-encoded")
     function_addr: StrictStr = Field(description="Address of the containing function, hex-encoded")
+    function_address_space: Optional[StrictStr] = Field(default=None, description="The containing function's address space. Absent for the binary's primary address space.")
     function_id: StrictInt = Field(description="ID of the containing function")
     function_name: StrictStr = Field(description="Name of the containing function")
     start_addr: StrictStr = Field(description="Start address of the containing function, hex-encoded")
@@ -36,7 +37,7 @@ class Technique(BaseModel):
     technique_name: StrictStr = Field(description="MITRE ATT&CK technique name")
     technique_url: StrictStr = Field(description="Link to the technique in the ATT&CK catalogue")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["description", "end_addr", "function_addr", "function_id", "function_name", "start_addr", "technique_description", "technique_id", "technique_name", "technique_url"]
+    __properties: ClassVar[List[str]] = ["description", "end_addr", "function_addr", "function_address_space", "function_id", "function_name", "start_addr", "technique_description", "technique_id", "technique_name", "technique_url"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +100,7 @@ class Technique(BaseModel):
             "description": obj.get("description"),
             "end_addr": obj.get("end_addr"),
             "function_addr": obj.get("function_addr"),
+            "function_address_space": obj.get("function_address_space"),
             "function_id": obj.get("function_id"),
             "function_name": obj.get("function_name"),
             "start_addr": obj.get("start_addr"),

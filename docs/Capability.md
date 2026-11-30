@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **capability** | **str** | The capability itself | 
 **description** | **str** | What the function does to exhibit the capability | 
+**function_address_space** | **str** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **function_id** | **int** | ID of the function | 
 **function_name** | **str** | Name of the function | 
 **function_vaddr** | **str** | Virtual address of the function, hex-encoded | 

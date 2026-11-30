@@ -26,9 +26,10 @@ class GetFindingOutputBody(BaseModel):
     """
     GetFindingOutputBody
     """ # noqa: E501
-    analysis_ids: List[StrictInt] = Field(description="Analyses the finding was derived from that you are permitted to see.")
+    analysis_ids: List[StrictInt] = Field(description="Analyses the finding was derived from, including analyses you could not see on your own. Deleted analyses are left out.")
     created_at: datetime
     details: Dict[str, Any] = Field(description="Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps.")
+    evidence_ids: List[StrictInt] = Field(description="Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out.")
     finding_id: StrictInt
     finding_type: StrictStr
     investigation_id: StrictInt
@@ -37,7 +38,7 @@ class GetFindingOutputBody(BaseModel):
     summary: StrictStr
     title: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["analysis_ids", "created_at", "details", "finding_id", "finding_type", "investigation_id", "severity", "source", "summary", "title"]
+    __properties: ClassVar[List[str]] = ["analysis_ids", "created_at", "details", "evidence_ids", "finding_id", "finding_type", "investigation_id", "severity", "source", "summary", "title"]
 
     @field_validator('finding_type')
     def finding_type_validate_enum(cls, value):
@@ -114,6 +115,7 @@ class GetFindingOutputBody(BaseModel):
             "analysis_ids": obj.get("analysis_ids"),
             "created_at": obj.get("created_at"),
             "details": obj.get("details"),
+            "evidence_ids": obj.get("evidence_ids"),
             "finding_id": obj.get("finding_id"),
             "finding_type": obj.get("finding_type"),
             "investigation_id": obj.get("investigation_id"),

@@ -16,23 +16,35 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
-class Function(BaseModel):
+class EvidenceBody(BaseModel):
     """
-    Function
+    EvidenceBody
     """ # noqa: E501
-    function_id: StrictInt = Field(description="Function id")
-    function_name: StrictStr = Field(description="Demangled name of the function")
-    function_mangled_name: StrictStr = Field(description="Mangled name of the function")
-    function_vaddr: StrictInt = Field(description="Function virtual address")
-    function_size: StrictInt = Field(description="Function size")
-    debug: StrictBool = Field(description="Whether the function is debug")
+    added_at: datetime
+    analysis_id: Optional[StrictInt] = Field(default=None, description="The analysis held. Set for an analysis.")
+    can_sandbox_analyse: Optional[StrictBool] = Field(default=None, description="Whether the file's format can be run in the Windows sandbox. Describes the file only, not the reader's plan or access. Set for a file in the evidence list that is not being read as an analysis.")
+    can_static_analyse: Optional[StrictBool] = Field(default=None, description="Whether the file's format can be statically analysed. Describes the file only, not the reader's plan or access. Set for a file in the evidence list that is not being read as an analysis.")
+    evidence_id: StrictInt
+    evidence_type: StrictStr
+    mime: Optional[StrictStr] = Field(default=None, description="Media type of the file. Set whenever the evidence holds a file.")
+    name: StrictStr = Field(description="The name a file was added under, which it keeps once analysed, or else the binary's name for an analysis.")
+    sha256: Optional[StrictStr] = Field(default=None, description="SHA-256 of the file. Set whenever the evidence holds a file.")
+    size_bytes: Optional[StrictInt] = Field(default=None, description="Size of the file. Set whenever the evidence holds a file.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["function_id", "function_name", "function_mangled_name", "function_vaddr", "function_size", "debug"]
+    __properties: ClassVar[List[str]] = ["added_at", "analysis_id", "can_sandbox_analyse", "can_static_analyse", "evidence_id", "evidence_type", "mime", "name", "sha256", "size_bytes"]
+
+    @field_validator('evidence_type')
+    def evidence_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['ANALYSIS', 'FILE', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('ANALYSIS', 'FILE', 'unknown_default_open_api')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -52,7 +64,7 @@ class Function(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of Function from a JSON string"""
+        """Create an instance of EvidenceBody from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -84,7 +96,7 @@ class Function(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of Function from a dict"""
+        """Create an instance of EvidenceBody from a dict"""
         if obj is None:
             return None
 
@@ -92,12 +104,16 @@ class Function(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "function_id": obj.get("function_id"),
-            "function_name": obj.get("function_name"),
-            "function_mangled_name": obj.get("function_mangled_name"),
-            "function_vaddr": obj.get("function_vaddr"),
-            "function_size": obj.get("function_size"),
-            "debug": obj.get("debug")
+            "added_at": obj.get("added_at"),
+            "analysis_id": obj.get("analysis_id"),
+            "can_sandbox_analyse": obj.get("can_sandbox_analyse"),
+            "can_static_analyse": obj.get("can_static_analyse"),
+            "evidence_id": obj.get("evidence_id"),
+            "evidence_type": obj.get("evidence_type"),
+            "mime": obj.get("mime"),
+            "name": obj.get("name"),
+            "sha256": obj.get("sha256"),
+            "size_bytes": obj.get("size_bytes")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

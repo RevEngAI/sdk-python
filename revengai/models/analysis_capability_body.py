@@ -26,10 +26,11 @@ class AnalysisCapabilityBody(BaseModel):
     AnalysisCapabilityBody
     """ # noqa: E501
     capabilities: Optional[List[StrictStr]] = Field(description="Capabilities attributed to the function")
+    function_address_space: Optional[StrictStr] = Field(default=None, description="That function's address space. Absent for the binary's primary address space.")
     function_name: StrictStr = Field(description="Name of the function the capability was found in")
     function_vaddr: StrictInt = Field(description="Virtual address of that function")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["capabilities", "function_name", "function_vaddr"]
+    __properties: ClassVar[List[str]] = ["capabilities", "function_address_space", "function_name", "function_vaddr"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -95,6 +96,7 @@ class AnalysisCapabilityBody(BaseModel):
 
         _obj = cls.model_validate({
             "capabilities": obj.get("capabilities"),
+            "function_address_space": obj.get("function_address_space"),
             "function_name": obj.get("function_name"),
             "function_vaddr": obj.get("function_vaddr")
         })

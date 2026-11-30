@@ -15,13 +15,12 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
+from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from revengai.models.analysis_capabilities_output_body import AnalysisCapabilitiesOutputBody
 from revengai.models.analysis_tags_output_body import AnalysisTagsOutputBody
 from revengai.models.analysis_xref_output_body import AnalysisXrefOutputBody
-from revengai.models.base_response_analysis_functions import BaseResponseAnalysisFunctions
 from revengai.models.base_response_analysis_functions_list import BaseResponseAnalysisFunctionsList
 from revengai.models.base_response_analysis_tags import BaseResponseAnalysisTags
 from revengai.models.base_response_capabilities import BaseResponseCapabilities
@@ -614,376 +613,6 @@ class AnalysesResultsMetadataApi:
 
 
     @validate_call
-    def get_functions_list(
-        self,
-        analysis_id: StrictInt,
-        search_term: Optional[StrictStr] = None,
-        min_v_addr: Optional[StrictInt] = None,
-        max_v_addr: Optional[StrictInt] = None,
-        include_embeddings: Optional[StrictBool] = None,
-        page: Annotated[Optional[Annotated[int, Field(le=100000, strict=True, ge=1)]], Field(description="The page number to retrieve.")] = None,
-        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Number of items per page.")] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> BaseResponseAnalysisFunctions:
-        """(Deprecated) Gets functions from analysis
-
-        Gets the functions identified during analysis
-
-        :param analysis_id: (required)
-        :type analysis_id: int
-        :param search_term:
-        :type search_term: str
-        :param min_v_addr:
-        :type min_v_addr: int
-        :param max_v_addr:
-        :type max_v_addr: int
-        :param include_embeddings:
-        :type include_embeddings: bool
-        :param page: The page number to retrieve.
-        :type page: int
-        :param page_size: Number of items per page.
-        :type page_size: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-        warnings.warn("GET /v2/analyses/{analysis_id}/functions/list is deprecated.", DeprecationWarning)
-
-        _param = self._get_functions_list_serialize(
-            analysis_id=analysis_id,
-            search_term=search_term,
-            min_v_addr=min_v_addr,
-            max_v_addr=max_v_addr,
-            include_embeddings=include_embeddings,
-            page=page,
-            page_size=page_size,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BaseResponseAnalysisFunctions",
-            '422': "BaseResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def get_functions_list_with_http_info(
-        self,
-        analysis_id: StrictInt,
-        search_term: Optional[StrictStr] = None,
-        min_v_addr: Optional[StrictInt] = None,
-        max_v_addr: Optional[StrictInt] = None,
-        include_embeddings: Optional[StrictBool] = None,
-        page: Annotated[Optional[Annotated[int, Field(le=100000, strict=True, ge=1)]], Field(description="The page number to retrieve.")] = None,
-        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Number of items per page.")] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[BaseResponseAnalysisFunctions]:
-        """(Deprecated) Gets functions from analysis
-
-        Gets the functions identified during analysis
-
-        :param analysis_id: (required)
-        :type analysis_id: int
-        :param search_term:
-        :type search_term: str
-        :param min_v_addr:
-        :type min_v_addr: int
-        :param max_v_addr:
-        :type max_v_addr: int
-        :param include_embeddings:
-        :type include_embeddings: bool
-        :param page: The page number to retrieve.
-        :type page: int
-        :param page_size: Number of items per page.
-        :type page_size: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-        warnings.warn("GET /v2/analyses/{analysis_id}/functions/list is deprecated.", DeprecationWarning)
-
-        _param = self._get_functions_list_serialize(
-            analysis_id=analysis_id,
-            search_term=search_term,
-            min_v_addr=min_v_addr,
-            max_v_addr=max_v_addr,
-            include_embeddings=include_embeddings,
-            page=page,
-            page_size=page_size,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BaseResponseAnalysisFunctions",
-            '422': "BaseResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def get_functions_list_without_preload_content(
-        self,
-        analysis_id: StrictInt,
-        search_term: Optional[StrictStr] = None,
-        min_v_addr: Optional[StrictInt] = None,
-        max_v_addr: Optional[StrictInt] = None,
-        include_embeddings: Optional[StrictBool] = None,
-        page: Annotated[Optional[Annotated[int, Field(le=100000, strict=True, ge=1)]], Field(description="The page number to retrieve.")] = None,
-        page_size: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=1)]], Field(description="Number of items per page.")] = None,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """(Deprecated) Gets functions from analysis
-
-        Gets the functions identified during analysis
-
-        :param analysis_id: (required)
-        :type analysis_id: int
-        :param search_term:
-        :type search_term: str
-        :param min_v_addr:
-        :type min_v_addr: int
-        :param max_v_addr:
-        :type max_v_addr: int
-        :param include_embeddings:
-        :type include_embeddings: bool
-        :param page: The page number to retrieve.
-        :type page: int
-        :param page_size: Number of items per page.
-        :type page_size: int
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-        warnings.warn("GET /v2/analyses/{analysis_id}/functions/list is deprecated.", DeprecationWarning)
-
-        _param = self._get_functions_list_serialize(
-            analysis_id=analysis_id,
-            search_term=search_term,
-            min_v_addr=min_v_addr,
-            max_v_addr=max_v_addr,
-            include_embeddings=include_embeddings,
-            page=page,
-            page_size=page_size,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "BaseResponseAnalysisFunctions",
-            '422': "BaseResponse",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _get_functions_list_serialize(
-        self,
-        analysis_id,
-        search_term,
-        min_v_addr,
-        max_v_addr,
-        include_embeddings,
-        page,
-        page_size,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if analysis_id is not None:
-            _path_params['analysis_id'] = analysis_id
-        # process the query parameters
-        if search_term is not None:
-            
-            _query_params.append(('search_term', search_term))
-            
-        if min_v_addr is not None:
-            
-            _query_params.append(('min_v_addr', min_v_addr))
-            
-        if max_v_addr is not None:
-            
-            _query_params.append(('max_v_addr', max_v_addr))
-            
-        if include_embeddings is not None:
-            
-            _query_params.append(('include_embeddings', include_embeddings))
-            
-        if page is not None:
-            
-            _query_params.append(('page', page))
-            
-        if page_size is not None:
-            
-            _query_params.append(('page_size', page_size))
-            
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-            'APIKey', 
-            'bearerAuth'
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/v2/analyses/{analysis_id}/functions/list',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def get_tags(
         self,
         analysis_id: StrictInt,
@@ -1557,7 +1186,7 @@ class AnalysesResultsMetadataApi:
     ) -> AnalysisXrefOutputBody:
         """Look up xrefs by virtual address.
 
-        Returns every cross-reference into and out of a virtual address, read from the analysis' cache.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every cross-reference into and out of a virtual address, read from the analysis' cache.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1596,7 +1225,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisXrefOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -1632,7 +1260,7 @@ class AnalysesResultsMetadataApi:
     ) -> ApiResponse[AnalysisXrefOutputBody]:
         """Look up xrefs by virtual address.
 
-        Returns every cross-reference into and out of a virtual address, read from the analysis' cache.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every cross-reference into and out of a virtual address, read from the analysis' cache.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1671,7 +1299,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisXrefOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -1707,7 +1334,7 @@ class AnalysesResultsMetadataApi:
     ) -> RESTResponseType:
         """Look up xrefs by virtual address.
 
-        Returns every cross-reference into and out of a virtual address, read from the analysis' cache.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every cross-reference into and out of a virtual address, read from the analysis' cache.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1746,7 +1373,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisXrefOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -1845,7 +1471,7 @@ class AnalysesResultsMetadataApi:
     ) -> AnalysisCapabilitiesOutputBody:
         """List the capabilities found in an analysis.
 
-        Returns the capabilities the binary-analysis pipeline attributed to the analysis' functions, ordered by function address. This is the static capability set recorded against the binary, not the AI capabilities agent's findings, which are triggered by `/v3/analyses/{analysis_id}/capabilities:run`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the capabilities the binary-analysis pipeline attributed to the analysis' functions, ordered by function address. This is the static capability set recorded against the binary, not the AI capabilities agent's findings, which are triggered by `/v3/analyses/{analysis_id}/capabilities:run`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1881,7 +1507,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisCapabilitiesOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -1916,7 +1541,7 @@ class AnalysesResultsMetadataApi:
     ) -> ApiResponse[AnalysisCapabilitiesOutputBody]:
         """List the capabilities found in an analysis.
 
-        Returns the capabilities the binary-analysis pipeline attributed to the analysis' functions, ordered by function address. This is the static capability set recorded against the binary, not the AI capabilities agent's findings, which are triggered by `/v3/analyses/{analysis_id}/capabilities:run`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the capabilities the binary-analysis pipeline attributed to the analysis' functions, ordered by function address. This is the static capability set recorded against the binary, not the AI capabilities agent's findings, which are triggered by `/v3/analyses/{analysis_id}/capabilities:run`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -1952,7 +1577,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisCapabilitiesOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -1987,7 +1611,7 @@ class AnalysesResultsMetadataApi:
     ) -> RESTResponseType:
         """List the capabilities found in an analysis.
 
-        Returns the capabilities the binary-analysis pipeline attributed to the analysis' functions, ordered by function address. This is the static capability set recorded against the binary, not the AI capabilities agent's findings, which are triggered by `/v3/analyses/{analysis_id}/capabilities:run`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the capabilities the binary-analysis pipeline attributed to the analysis' functions, ordered by function address. This is the static capability set recorded against the binary, not the AI capabilities agent's findings, which are triggered by `/v3/analyses/{analysis_id}/capabilities:run`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -2023,7 +1647,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisCapabilitiesOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -2119,7 +1742,7 @@ class AnalysesResultsMetadataApi:
     ) -> AnalysisTagsOutputBody:
         """List the tags on an analysis.
 
-        Returns every tag on the analysis' binary, of any origin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every tag on the analysis' binary, of any origin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -2155,7 +1778,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisTagsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -2190,7 +1812,7 @@ class AnalysesResultsMetadataApi:
     ) -> ApiResponse[AnalysisTagsOutputBody]:
         """List the tags on an analysis.
 
-        Returns every tag on the analysis' binary, of any origin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every tag on the analysis' binary, of any origin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -2226,7 +1848,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisTagsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -2261,7 +1882,7 @@ class AnalysesResultsMetadataApi:
     ) -> RESTResponseType:
         """List the tags on an analysis.
 
-        Returns every tag on the analysis' binary, of any origin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every tag on the analysis' binary, of any origin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -2297,7 +1918,6 @@ class AnalysesResultsMetadataApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "AnalysisTagsOutputBody",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",

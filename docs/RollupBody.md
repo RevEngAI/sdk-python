@@ -8,10 +8,10 @@ Name | Type | Description | Notes
 **activity** | **List[int]** | Files added and findings recorded in each of the last 24 hours, oldest first. | 
 **agent_status** | **str** | State of the agents as a whole: queued while every run is pending, running while any is pending or running, complete otherwise. Null when no agent has run. | 
 **agents** | [**List[AgentBody]**](AgentBody.md) | Agents run on the investigation&#39;s files that you may see, each with its state across the files. Empty until an agent has run. | 
-**file_count** | **int** | Files in the investigation that you are permitted to see. | 
+**file_count** | **int** | Files in the investigation, analyses and stored files alike, including analyses you could not see on your own. | 
 **findings** | [**FindingCountsBody**](FindingCountsBody.md) |  | 
 **findings_severity** | **str** | The highest severity among the findings, independent of the investigation&#39;s own severity. Null when there are no findings. | 
-**first_file_name** | **str** | Name of the first file added that you are permitted to see. Null when there is none. | 
+**first_file_name** | **str** | Name of the first file added. Null when there is none. | 
 **last_activity_at** | **datetime** | The latest of an edit to the investigation, a file being added and a finding being recorded. | 
 
 ## Example

@@ -18,6 +18,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from revengai.models.trace_truncation_result import TraceTruncationResult
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,9 +27,21 @@ class DecompilationData(BaseModel):
     DecompilationData
     """ # noqa: E501
     decompilation: Optional[StrictStr] = Field(default=None, description="Source code with placeholders replaced")
+    source: Optional[StrictStr] = Field(default=None, description="What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model's output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model's place. Absent until a run has succeeded.")
     status: StrictStr = Field(description="Task status")
+    truncation: Optional[TraceTruncationResult] = Field(default=None, description="Set when the function was longer than the decompiler can read, so the decompilation covers only its first part. Absent when the decompiler saw the whole function, until a run has succeeded, and for runs that predate the check.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["decompilation", "status"]
+    __properties: ClassVar[List[str]] = ["decompilation", "source", "status", "truncation"]
+
+    @field_validator('source')
+    def source_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['model', 'llm_fallback', 'model_repaired_by_llm', 'llm_repaired', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('model', 'llm_fallback', 'model_repaired_by_llm', 'llm_repaired', 'unknown_default_open_api')")
+        return value
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -78,6 +91,9 @@ class DecompilationData(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of truncation
+        if self.truncation:
+            _dict['truncation'] = self.truncation.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -96,7 +112,9 @@ class DecompilationData(BaseModel):
 
         _obj = cls.model_validate({
             "decompilation": obj.get("decompilation"),
-            "status": obj.get("status")
+            "source": obj.get("source"),
+            "status": obj.get("status"),
+            "truncation": TraceTruncationResult.from_dict(obj["truncation"]) if obj.get("truncation") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -19,6 +19,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from revengai.models.registration_profile import RegistrationProfile
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -32,9 +33,10 @@ class RegisterUserInputBody(BaseModel):
     invite_code: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="Invite code from the registration email")
     last_name: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="Last name")
     password: Annotated[str, Field(min_length=10, strict=True, max_length=128)] = Field(description="Password (minimum 10 characters)")
+    profile: Optional[RegistrationProfile] = Field(default=None, description="Marketing profile pushed to the CRM. Ignored when the deployment has no CRM configured.")
     username: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="Username")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["captcha_token", "email", "first_name", "invite_code", "last_name", "password", "username"]
+    __properties: ClassVar[List[str]] = ["captcha_token", "email", "first_name", "invite_code", "last_name", "password", "profile", "username"]
 
     @field_validator('email')
     def email_validate_regular_expression(cls, value):
@@ -84,6 +86,9 @@ class RegisterUserInputBody(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of profile
+        if self.profile:
+            _dict['profile'] = self.profile.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -107,6 +112,7 @@ class RegisterUserInputBody(BaseModel):
             "invite_code": obj.get("invite_code"),
             "last_name": obj.get("last_name"),
             "password": obj.get("password"),
+            "profile": RegistrationProfile.from_dict(obj["profile"]) if obj.get("profile") is not None else None,
             "username": obj.get("username")
         })
         # store additional fields in additional_properties

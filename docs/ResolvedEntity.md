@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **addr_token** | **str** |  | 
+**address_space** | **str** |  | [optional] 
 **all_addr_tokens** | **List[str]** |  | 
 **bit_offset** | **int** |  | 
 **byte_offset** | **int** |  | 

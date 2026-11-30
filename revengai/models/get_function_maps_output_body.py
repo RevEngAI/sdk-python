@@ -17,7 +17,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -25,11 +25,12 @@ class GetFunctionMapsOutputBody(BaseModel):
     """
     GetFunctionMapsOutputBody
     """ # noqa: E501
+    address_space_map: Optional[Dict[str, StrictStr]] = Field(default=None, description="Function ID (as a string key) to address space, for functions outside the primary space only. Omitted when every function is in the primary space.")
     function_map: Dict[str, StrictInt] = Field(description="Function ID (as a string key) to virtual address, for every function in the analysis's binary.")
-    inverse_function_map: Dict[str, StrictInt] = Field(description="Virtual address (as a string key) to function ID — the inverse of function_map.")
+    inverse_function_map: Dict[str, StrictInt] = Field(description="Virtual address (as a string key) to function ID. Where functions in several address spaces share an address, it maps to the primary-space one, or is left out if none is.")
     name_map: Dict[str, StrictStr] = Field(description="Virtual address (as a string key) to mangled function name. Empty string for a function with no mangled name.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["function_map", "inverse_function_map", "name_map"]
+    __properties: ClassVar[List[str]] = ["address_space_map", "function_map", "inverse_function_map", "name_map"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,6 +90,7 @@ class GetFunctionMapsOutputBody(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "address_space_map": obj.get("address_space_map"),
             "function_map": obj.get("function_map"),
             "inverse_function_map": obj.get("inverse_function_map"),
             "name_map": obj.get("name_map")

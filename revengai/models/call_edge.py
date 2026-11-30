@@ -25,9 +25,11 @@ class CallEdge(BaseModel):
     """
     CallEdge
     """ # noqa: E501
+    callee_address_space: Optional[StrictStr] = Field(default=None, description="The callee's address space. Absent for the binary's primary address space.")
     callee_function_id: Optional[StrictInt] = None
     callee_name: Optional[StrictStr] = None
     callee_vaddr: StrictInt
+    caller_address_space: Optional[StrictStr] = Field(default=None, description="The caller's address space. Absent for the binary's primary address space.")
     caller_function_id: StrictInt
     caller_name: Optional[StrictStr] = None
     caller_vaddr: StrictInt = Field(description="Entry vaddr of the caller function (joined from function_t).")
@@ -36,7 +38,7 @@ class CallEdge(BaseModel):
     source: StrictStr = Field(description="Who found the edge: SYSTEM for the analysis, AI_AGENT for a call AI decompilation recovered that the analysis missed.")
     thunked_vaddr: Optional[StrictInt] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["callee_function_id", "callee_name", "callee_vaddr", "caller_function_id", "caller_name", "caller_vaddr", "imported_function_id", "is_external", "source", "thunked_vaddr"]
+    __properties: ClassVar[List[str]] = ["callee_address_space", "callee_function_id", "callee_name", "callee_vaddr", "caller_address_space", "caller_function_id", "caller_name", "caller_vaddr", "imported_function_id", "is_external", "source", "thunked_vaddr"]
 
     @field_validator('source')
     def source_validate_enum(cls, value):
@@ -103,9 +105,11 @@ class CallEdge(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "callee_address_space": obj.get("callee_address_space"),
             "callee_function_id": obj.get("callee_function_id"),
             "callee_name": obj.get("callee_name"),
             "callee_vaddr": obj.get("callee_vaddr"),
+            "caller_address_space": obj.get("caller_address_space"),
             "caller_function_id": obj.get("caller_function_id"),
             "caller_name": obj.get("caller_name"),
             "caller_vaddr": obj.get("caller_vaddr"),

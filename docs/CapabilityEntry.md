@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**address_space** | **str** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **capability** | **str** |  | 
 **description** | **str** |  | 
 **function_id** | **int** |  | 

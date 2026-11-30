@@ -5,9 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**callee_address_space** | **str** | The callee&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **callee_function_id** | **int** |  | [optional] 
 **callee_name** | **str** |  | [optional] 
 **callee_vaddr** | **int** |  | 
+**caller_address_space** | **str** | The caller&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **caller_function_id** | **int** |  | 
 **caller_name** | **str** |  | [optional] 
 **caller_vaddr** | **int** | Entry vaddr of the caller function (joined from function_t). | 

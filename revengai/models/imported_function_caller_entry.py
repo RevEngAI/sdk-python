@@ -17,7 +17,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -25,12 +25,13 @@ class ImportedFunctionCallerEntry(BaseModel):
     """
     ImportedFunctionCallerEntry
     """ # noqa: E501
+    function_address_space: Optional[StrictStr] = Field(default=None, description="The caller's address space. Absent for the binary's primary address space.")
     function_id: StrictInt
     function_name: StrictStr
     function_vaddr: StrictInt
     stub_vaddr: StrictInt = Field(description="The PLT/stub address this caller targets.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["function_id", "function_name", "function_vaddr", "stub_vaddr"]
+    __properties: ClassVar[List[str]] = ["function_address_space", "function_id", "function_name", "function_vaddr", "stub_vaddr"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -90,6 +91,7 @@ class ImportedFunctionCallerEntry(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "function_address_space": obj.get("function_address_space"),
             "function_id": obj.get("function_id"),
             "function_name": obj.get("function_name"),
             "function_vaddr": obj.get("function_vaddr"),

@@ -57,7 +57,7 @@ class ReportsApi:
     ) -> GeneratePDFOutputBody:
         """Start PDF report generation
 
-        Starts an asynchronous PDF report generation workflow for the given analysis. Poll status and download the resulting PDF using the same analysis ID. Idempotent: if a workflow is already running for this analysis and user, the response sets `already_running: true` and the caller rejoins the in-flight workflow.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+        Starts an asynchronous PDF report generation workflow for the given analysis. Poll status and download the resulting PDF using the same analysis ID. Idempotent: if a workflow is already running for this analysis and user, the response sets `already_running: true` and the caller rejoins the in-flight workflow. Returns 409 when the analysis is not Complete yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -95,6 +95,7 @@ class ReportsApi:
             '202': "GeneratePDFOutputBody",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -128,7 +129,7 @@ class ReportsApi:
     ) -> ApiResponse[GeneratePDFOutputBody]:
         """Start PDF report generation
 
-        Starts an asynchronous PDF report generation workflow for the given analysis. Poll status and download the resulting PDF using the same analysis ID. Idempotent: if a workflow is already running for this analysis and user, the response sets `already_running: true` and the caller rejoins the in-flight workflow.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+        Starts an asynchronous PDF report generation workflow for the given analysis. Poll status and download the resulting PDF using the same analysis ID. Idempotent: if a workflow is already running for this analysis and user, the response sets `already_running: true` and the caller rejoins the in-flight workflow. Returns 409 when the analysis is not Complete yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -166,6 +167,7 @@ class ReportsApi:
             '202': "GeneratePDFOutputBody",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -199,7 +201,7 @@ class ReportsApi:
     ) -> RESTResponseType:
         """Start PDF report generation
 
-        Starts an asynchronous PDF report generation workflow for the given analysis. Poll status and download the resulting PDF using the same analysis ID. Idempotent: if a workflow is already running for this analysis and user, the response sets `already_running: true` and the caller rejoins the in-flight workflow.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+        Starts an asynchronous PDF report generation workflow for the given analysis. Poll status and download the resulting PDF using the same analysis ID. Idempotent: if a workflow is already running for this analysis and user, the response sets `already_running: true` and the caller rejoins the in-flight workflow. Returns 409 when the analysis is not Complete yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -237,6 +239,7 @@ class ReportsApi:
             '202': "GeneratePDFOutputBody",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }

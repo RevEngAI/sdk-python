@@ -15,7 +15,12 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from datetime import datetime
+from pydantic import Field, StrictBool, StrictStr, field_validator
+from typing import List, Optional
+from typing_extensions import Annotated
 from revengai.models.get_credit_estimates_output_body import GetCreditEstimatesOutputBody
+from revengai.models.list_user_credit_transactions_output_body import ListUserCreditTransactionsOutputBody
 
 from revengai.api_client import ApiClient, RequestSerialized
 from revengai.api_response import ApiResponse
@@ -86,6 +91,7 @@ class BillingApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCreditEstimatesOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -149,6 +155,7 @@ class BillingApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCreditEstimatesOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -212,6 +219,7 @@ class BillingApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetCreditEstimatesOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -267,6 +275,453 @@ class BillingApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v3/credit-estimates',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def v3_list_user_credit_transactions(
+        self,
+        user_id: Annotated[int, Field(strict=True, ge=1, description="User whose credit history to list")],
+        page_size: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Maximum number of entries in the page")] = None,
+        next_page_token: Annotated[Optional[StrictStr], Field(description="Opaque cursor from a previous response's next_page_token. Send the same filters with it")] = None,
+        analysis_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Only entries for this analysis. Cannot be combined with without_analysis")] = None,
+        without_analysis: Annotated[Optional[StrictBool], Field(description="Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id")] = None,
+        direction: Annotated[Optional[List[StrictStr]], Field(description="Only entries in one of these directions. Leave empty for all")] = None,
+        kind: Annotated[Optional[List[StrictStr]], Field(description="Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all")] = None,
+        refund_status: Annotated[Optional[StrictStr], Field(description="refunded keeps only refunded charges and their refunds; not_refunded drops them")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Only entries at or after this time, in RFC 3339")] = None,
+        to: Annotated[Optional[datetime], Field(description="Only entries before this time, in RFC 3339. Must be after from")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ListUserCreditTransactionsOutputBody:
+        """List a user's credit transactions
+
+        Returns every movement of the user's credits, newest first: charges, refunds of charges, and balance sets such as sign-up grants, subscription payments, monthly resets and admin adjustments. Amounts and balances are in units; 1000 units are 1 credit. Only the user themself, or a superadmin, may call it.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+
+        :param user_id: User whose credit history to list (required)
+        :type user_id: int
+        :param page_size: Maximum number of entries in the page
+        :type page_size: int
+        :param next_page_token: Opaque cursor from a previous response's next_page_token. Send the same filters with it
+        :type next_page_token: str
+        :param analysis_id: Only entries for this analysis. Cannot be combined with without_analysis
+        :type analysis_id: int
+        :param without_analysis: Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id
+        :type without_analysis: bool
+        :param direction: Only entries in one of these directions. Leave empty for all
+        :type direction: List[str]
+        :param kind: Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all
+        :type kind: List[str]
+        :param refund_status: refunded keeps only refunded charges and their refunds; not_refunded drops them
+        :type refund_status: str
+        :param var_from: Only entries at or after this time, in RFC 3339
+        :type var_from: datetime
+        :param to: Only entries before this time, in RFC 3339. Must be after from
+        :type to: datetime
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._v3_list_user_credit_transactions_serialize(
+            user_id=user_id,
+            page_size=page_size,
+            next_page_token=next_page_token,
+            analysis_id=analysis_id,
+            without_analysis=without_analysis,
+            direction=direction,
+            kind=kind,
+            refund_status=refund_status,
+            var_from=var_from,
+            to=to,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListUserCreditTransactionsOutputBody",
+            '400': "APIError",
+            '403': "APIError",
+            '422': "APIError",
+            '500': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def v3_list_user_credit_transactions_with_http_info(
+        self,
+        user_id: Annotated[int, Field(strict=True, ge=1, description="User whose credit history to list")],
+        page_size: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Maximum number of entries in the page")] = None,
+        next_page_token: Annotated[Optional[StrictStr], Field(description="Opaque cursor from a previous response's next_page_token. Send the same filters with it")] = None,
+        analysis_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Only entries for this analysis. Cannot be combined with without_analysis")] = None,
+        without_analysis: Annotated[Optional[StrictBool], Field(description="Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id")] = None,
+        direction: Annotated[Optional[List[StrictStr]], Field(description="Only entries in one of these directions. Leave empty for all")] = None,
+        kind: Annotated[Optional[List[StrictStr]], Field(description="Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all")] = None,
+        refund_status: Annotated[Optional[StrictStr], Field(description="refunded keeps only refunded charges and their refunds; not_refunded drops them")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Only entries at or after this time, in RFC 3339")] = None,
+        to: Annotated[Optional[datetime], Field(description="Only entries before this time, in RFC 3339. Must be after from")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ListUserCreditTransactionsOutputBody]:
+        """List a user's credit transactions
+
+        Returns every movement of the user's credits, newest first: charges, refunds of charges, and balance sets such as sign-up grants, subscription payments, monthly resets and admin adjustments. Amounts and balances are in units; 1000 units are 1 credit. Only the user themself, or a superadmin, may call it.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+
+        :param user_id: User whose credit history to list (required)
+        :type user_id: int
+        :param page_size: Maximum number of entries in the page
+        :type page_size: int
+        :param next_page_token: Opaque cursor from a previous response's next_page_token. Send the same filters with it
+        :type next_page_token: str
+        :param analysis_id: Only entries for this analysis. Cannot be combined with without_analysis
+        :type analysis_id: int
+        :param without_analysis: Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id
+        :type without_analysis: bool
+        :param direction: Only entries in one of these directions. Leave empty for all
+        :type direction: List[str]
+        :param kind: Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all
+        :type kind: List[str]
+        :param refund_status: refunded keeps only refunded charges and their refunds; not_refunded drops them
+        :type refund_status: str
+        :param var_from: Only entries at or after this time, in RFC 3339
+        :type var_from: datetime
+        :param to: Only entries before this time, in RFC 3339. Must be after from
+        :type to: datetime
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._v3_list_user_credit_transactions_serialize(
+            user_id=user_id,
+            page_size=page_size,
+            next_page_token=next_page_token,
+            analysis_id=analysis_id,
+            without_analysis=without_analysis,
+            direction=direction,
+            kind=kind,
+            refund_status=refund_status,
+            var_from=var_from,
+            to=to,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListUserCreditTransactionsOutputBody",
+            '400': "APIError",
+            '403': "APIError",
+            '422': "APIError",
+            '500': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def v3_list_user_credit_transactions_without_preload_content(
+        self,
+        user_id: Annotated[int, Field(strict=True, ge=1, description="User whose credit history to list")],
+        page_size: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Maximum number of entries in the page")] = None,
+        next_page_token: Annotated[Optional[StrictStr], Field(description="Opaque cursor from a previous response's next_page_token. Send the same filters with it")] = None,
+        analysis_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Only entries for this analysis. Cannot be combined with without_analysis")] = None,
+        without_analysis: Annotated[Optional[StrictBool], Field(description="Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id")] = None,
+        direction: Annotated[Optional[List[StrictStr]], Field(description="Only entries in one of these directions. Leave empty for all")] = None,
+        kind: Annotated[Optional[List[StrictStr]], Field(description="Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all")] = None,
+        refund_status: Annotated[Optional[StrictStr], Field(description="refunded keeps only refunded charges and their refunds; not_refunded drops them")] = None,
+        var_from: Annotated[Optional[datetime], Field(description="Only entries at or after this time, in RFC 3339")] = None,
+        to: Annotated[Optional[datetime], Field(description="Only entries before this time, in RFC 3339. Must be after from")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List a user's credit transactions
+
+        Returns every movement of the user's credits, newest first: charges, refunds of charges, and balance sets such as sign-up grants, subscription payments, monthly resets and admin adjustments. Amounts and balances are in units; 1000 units are 1 credit. Only the user themself, or a superadmin, may call it.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+
+        :param user_id: User whose credit history to list (required)
+        :type user_id: int
+        :param page_size: Maximum number of entries in the page
+        :type page_size: int
+        :param next_page_token: Opaque cursor from a previous response's next_page_token. Send the same filters with it
+        :type next_page_token: str
+        :param analysis_id: Only entries for this analysis. Cannot be combined with without_analysis
+        :type analysis_id: int
+        :param without_analysis: Only entries with no analysis: user-level charges, their refunds, and balance sets. Cannot be combined with analysis_id
+        :type without_analysis: bool
+        :param direction: Only entries in one of these directions. Leave empty for all
+        :type direction: List[str]
+        :param kind: Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all
+        :type kind: List[str]
+        :param refund_status: refunded keeps only refunded charges and their refunds; not_refunded drops them
+        :type refund_status: str
+        :param var_from: Only entries at or after this time, in RFC 3339
+        :type var_from: datetime
+        :param to: Only entries before this time, in RFC 3339. Must be after from
+        :type to: datetime
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._v3_list_user_credit_transactions_serialize(
+            user_id=user_id,
+            page_size=page_size,
+            next_page_token=next_page_token,
+            analysis_id=analysis_id,
+            without_analysis=without_analysis,
+            direction=direction,
+            kind=kind,
+            refund_status=refund_status,
+            var_from=var_from,
+            to=to,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListUserCreditTransactionsOutputBody",
+            '400': "APIError",
+            '403': "APIError",
+            '422': "APIError",
+            '500': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _v3_list_user_credit_transactions_serialize(
+        self,
+        user_id,
+        page_size,
+        next_page_token,
+        analysis_id,
+        without_analysis,
+        direction,
+        kind,
+        refund_status,
+        var_from,
+        to,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'direction': 'csv',
+            'kind': 'csv',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if user_id is not None:
+            _path_params['user_id'] = user_id
+        # process the query parameters
+        if page_size is not None:
+            
+            _query_params.append(('page_size', page_size))
+            
+        if next_page_token is not None:
+            
+            _query_params.append(('next_page_token', next_page_token))
+            
+        if analysis_id is not None:
+            
+            _query_params.append(('analysis_id', analysis_id))
+            
+        if without_analysis is not None:
+            
+            _query_params.append(('without_analysis', without_analysis))
+            
+        if direction is not None:
+            
+            _query_params.append(('direction', direction))
+            
+        if kind is not None:
+            
+            _query_params.append(('kind', kind))
+            
+        if refund_status is not None:
+            
+            _query_params.append(('refund_status', refund_status))
+            
+        if var_from is not None:
+            if isinstance(var_from, datetime):
+                _query_params.append(
+                    (
+                        'from',
+                        var_from.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('from', var_from))
+            
+        if to is not None:
+            if isinstance(to, datetime):
+                _query_params.append(
+                    (
+                        'to',
+                        to.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('to', to))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKey', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/users/{user_id}/credit-transactions',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

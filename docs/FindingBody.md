@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created_at** | **datetime** |  | 
 **details** | **Dict[str, object]** | Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps. | 
+**evidence_ids** | **List[int]** | Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out. | 
 **finding_id** | **int** |  | 
 **finding_type** | **str** |  | 
 **investigation_id** | **int** |  | 

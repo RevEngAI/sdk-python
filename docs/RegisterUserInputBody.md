@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **invite_code** | **str** | Invite code from the registration email | [optional] 
 **last_name** | **str** | Last name | 
 **password** | **str** | Password (minimum 10 characters) | 
+**profile** | [**RegistrationProfile**](RegistrationProfile.md) | Marketing profile pushed to the CRM. Ignored when the deployment has no CRM configured. | [optional] 
 **username** | **str** | Username | 
 
 ## Example

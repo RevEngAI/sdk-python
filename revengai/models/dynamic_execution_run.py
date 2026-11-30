@@ -30,9 +30,17 @@ class DynamicExecutionRun(BaseModel):
     config: DynamicExecutionRunConfig = Field(description="Parameters the run was started with")
     created_at: datetime = Field(description="When the run was started")
     id: StrictStr = Field(description="Run ID")
+    source_type: StrictStr = Field(description="Who started the run")
     status: StrictStr = Field(description="Run status")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["config", "created_at", "id", "status"]
+    __properties: ClassVar[List[str]] = ["config", "created_at", "id", "source_type", "status"]
+
+    @field_validator('source_type')
+    def source_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['USER', 'AI_AGENT', 'SYSTEM', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('USER', 'AI_AGENT', 'SYSTEM', 'unknown_default_open_api')")
+        return value
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -105,6 +113,7 @@ class DynamicExecutionRun(BaseModel):
             "config": DynamicExecutionRunConfig.from_dict(obj["config"]) if obj.get("config") is not None else None,
             "created_at": obj.get("created_at"),
             "id": obj.get("id"),
+            "source_type": obj.get("source_type"),
             "status": obj.get("status")
         })
         # store additional fields in additional_properties

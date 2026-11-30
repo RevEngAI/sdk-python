@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **binary_id** | **int** |  | 
 **debug** | **bool** |  | 
+**function_address_space** | **str** | The function&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **function_id** | **int** |  | 
 **function_name** | **str** |  | 
 **function_size** | **int** |  | 

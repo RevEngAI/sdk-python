@@ -16,8 +16,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,9 +26,23 @@ class CapabilityImplementation(BaseModel):
     CapabilityImplementation
     """ # noqa: E501
     capability: StrictStr = Field(description="Capability this summary describes")
+    code: Optional[StrictStr] = Field(default=None, description="Lines of the listing that implement this capability. Absent when the run did not record a snippet.")
+    finish_line: Optional[StrictInt] = Field(default=None, description="Last line of the snippet in its listing, 1-based and inclusive. Absent when the run did not record a snippet.")
+    starting_line: Optional[StrictInt] = Field(default=None, description="First line of the snippet in its listing, 1-based. Absent when the run did not record a snippet.")
     summary: StrictStr = Field(description="How the function implements this capability")
+    type: Optional[StrictStr] = Field(default=None, description="Listing the snippet was taken from. Absent when the run did not record a snippet.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["capability", "summary"]
+    __properties: ClassVar[List[str]] = ["capability", "code", "finish_line", "starting_line", "summary", "type"]
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['disassembly', 'ai-decomp', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('disassembly', 'ai-decomp', 'unknown_default_open_api')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,7 +103,11 @@ class CapabilityImplementation(BaseModel):
 
         _obj = cls.model_validate({
             "capability": obj.get("capability"),
-            "summary": obj.get("summary")
+            "code": obj.get("code"),
+            "finish_line": obj.get("finish_line"),
+            "starting_line": obj.get("starting_line"),
+            "summary": obj.get("summary"),
+            "type": obj.get("type")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

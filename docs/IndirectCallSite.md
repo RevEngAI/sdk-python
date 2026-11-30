@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **callee_function_id** | **int** |  | [optional] 
 **inst_vaddr** | **int** | Vaddr of the indirect call instruction. | 
 **is_external** | **bool** |  | 
+**target_address_space** | **str** | The target&#39;s address space. Absent for the binary&#39;s primary address space. | [optional] 
 **target_name** | **str** |  | [optional] 
 **target_vaddr** | **int** | Resolved call target vaddr. | 
 

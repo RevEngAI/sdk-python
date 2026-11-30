@@ -28,10 +28,11 @@ class IndirectCallSite(BaseModel):
     callee_function_id: Optional[StrictInt] = None
     inst_vaddr: StrictInt = Field(description="Vaddr of the indirect call instruction.")
     is_external: StrictBool
+    target_address_space: Optional[StrictStr] = Field(default=None, description="The target's address space. Absent for the binary's primary address space.")
     target_name: Optional[StrictStr] = None
     target_vaddr: StrictInt = Field(description="Resolved call target vaddr.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["callee_function_id", "inst_vaddr", "is_external", "target_name", "target_vaddr"]
+    __properties: ClassVar[List[str]] = ["callee_function_id", "inst_vaddr", "is_external", "target_address_space", "target_name", "target_vaddr"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,6 +95,7 @@ class IndirectCallSite(BaseModel):
             "callee_function_id": obj.get("callee_function_id"),
             "inst_vaddr": obj.get("inst_vaddr"),
             "is_external": obj.get("is_external"),
+            "target_address_space": obj.get("target_address_space"),
             "target_name": obj.get("target_name"),
             "target_vaddr": obj.get("target_vaddr")
         })

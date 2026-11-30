@@ -1165,6 +1165,7 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserActivityOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1228,6 +1229,7 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserActivityOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1291,6 +1293,7 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetUserActivityOutputBody",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1416,6 +1419,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPrincipalsOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1483,6 +1488,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPrincipalsOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1550,6 +1557,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPrincipalsOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1680,6 +1689,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListTeamsOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1747,6 +1758,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListTeamsOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1814,6 +1827,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListTeamsOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1944,6 +1959,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPublicUsersOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2011,6 +2028,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPublicUsersOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2078,6 +2097,8 @@ class AuthenticationUsersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ListPublicUsersOutputBody",
+            '422': "APIError",
+            '500': "APIError",
         }
         response_data = self.api_client.call_api(
             *_param,

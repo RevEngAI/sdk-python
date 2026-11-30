@@ -16,7 +16,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -25,10 +25,11 @@ class AnalysisStringFunction(BaseModel):
     """
     AnalysisStringFunction
     """ # noqa: E501
+    function_address_space: Optional[StrictStr] = Field(default=None, description="The function's address space. Absent for the binary's primary address space.")
     function_id: Optional[StrictInt]
     function_vaddr: StrictInt
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["function_id", "function_vaddr"]
+    __properties: ClassVar[List[str]] = ["function_address_space", "function_id", "function_vaddr"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +94,7 @@ class AnalysisStringFunction(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "function_address_space": obj.get("function_address_space"),
             "function_id": obj.get("function_id"),
             "function_vaddr": obj.get("function_vaddr")
         })

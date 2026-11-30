@@ -5,9 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**analysis_ids** | **List[int]** | Analyses the finding was derived from that you are permitted to see. | 
+**analysis_ids** | **List[int]** | Analyses the finding was derived from, including analyses you could not see on your own. Deleted analyses are left out. | 
 **created_at** | **datetime** |  | 
 **details** | **Dict[str, object]** | Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps. | 
+**evidence_ids** | **List[int]** | Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out. | 
 **finding_id** | **int** |  | 
 **finding_type** | **str** |  | 
 **investigation_id** | **int** |  | 
