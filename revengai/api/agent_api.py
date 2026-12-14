@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictInt, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from revengai.models.base_response_capabilities_agent_response import BaseResponseCapabilitiesAgentResponse
 from revengai.models.base_response_protocols_agent_response import BaseResponseProtocolsAgentResponse
@@ -11475,7 +11476,7 @@ class AgentApi:
     ) -> OperationCryptoExplainMetadataCryptoExplainResult:
         """Run the crypto-explain agent.
 
-        Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -11548,7 +11549,7 @@ class AgentApi:
     ) -> ApiResponse[OperationCryptoExplainMetadataCryptoExplainResult]:
         """Run the crypto-explain agent.
 
-        Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -11621,7 +11622,7 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the crypto-explain agent.
 
-        Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -11740,7 +11741,7 @@ class AgentApi:
     def v3_run_crypto_scan(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_crypto_scan_input_body: TriggerCryptoScanInputBody,
+        trigger_crypto_scan_input_body: Optional[TriggerCryptoScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11756,11 +11757,11 @@ class AgentApi:
     ) -> OperationCryptoScanMetadataCryptoScanResult:
         """Run the crypto-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_crypto_scan_input_body: (required)
+        :param trigger_crypto_scan_input_body:
         :type trigger_crypto_scan_input_body: TriggerCryptoScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -11816,7 +11817,7 @@ class AgentApi:
     def v3_run_crypto_scan_with_http_info(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_crypto_scan_input_body: TriggerCryptoScanInputBody,
+        trigger_crypto_scan_input_body: Optional[TriggerCryptoScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11832,11 +11833,11 @@ class AgentApi:
     ) -> ApiResponse[OperationCryptoScanMetadataCryptoScanResult]:
         """Run the crypto-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_crypto_scan_input_body: (required)
+        :param trigger_crypto_scan_input_body:
         :type trigger_crypto_scan_input_body: TriggerCryptoScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -11892,7 +11893,7 @@ class AgentApi:
     def v3_run_crypto_scan_without_preload_content(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_crypto_scan_input_body: TriggerCryptoScanInputBody,
+        trigger_crypto_scan_input_body: Optional[TriggerCryptoScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -11908,11 +11909,11 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the crypto-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_crypto_scan_input_body: (required)
+        :param trigger_crypto_scan_input_body:
         :type trigger_crypto_scan_input_body: TriggerCryptoScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -12341,7 +12342,7 @@ class AgentApi:
     ) -> OperationExecutionExplainMetadataExecutionExplainResult:
         """Run the execution-explain agent.
 
-        Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -12418,7 +12419,7 @@ class AgentApi:
     ) -> ApiResponse[OperationExecutionExplainMetadataExecutionExplainResult]:
         """Run the execution-explain agent.
 
-        Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -12495,7 +12496,7 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the execution-explain agent.
 
-        Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -12633,7 +12634,7 @@ class AgentApi:
     def v3_run_execution_scan(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_execution_scan_input_body: TriggerExecutionScanInputBody,
+        trigger_execution_scan_input_body: Optional[TriggerExecutionScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12649,11 +12650,11 @@ class AgentApi:
     ) -> OperationExecutionScanMetadataExecutionScanResult:
         """Run the execution-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_execution_scan_input_body: (required)
+        :param trigger_execution_scan_input_body:
         :type trigger_execution_scan_input_body: TriggerExecutionScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -12709,7 +12710,7 @@ class AgentApi:
     def v3_run_execution_scan_with_http_info(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_execution_scan_input_body: TriggerExecutionScanInputBody,
+        trigger_execution_scan_input_body: Optional[TriggerExecutionScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12725,11 +12726,11 @@ class AgentApi:
     ) -> ApiResponse[OperationExecutionScanMetadataExecutionScanResult]:
         """Run the execution-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_execution_scan_input_body: (required)
+        :param trigger_execution_scan_input_body:
         :type trigger_execution_scan_input_body: TriggerExecutionScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -12785,7 +12786,7 @@ class AgentApi:
     def v3_run_execution_scan_without_preload_content(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_execution_scan_input_body: TriggerExecutionScanInputBody,
+        trigger_execution_scan_input_body: Optional[TriggerExecutionScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -12801,11 +12802,11 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the execution-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_execution_scan_input_body: (required)
+        :param trigger_execution_scan_input_body:
         :type trigger_execution_scan_input_body: TriggerExecutionScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -12954,7 +12955,7 @@ class AgentApi:
     ) -> OperationFilesystemAnalyseMetadataFilesystemAnalyseResult:
         """Run the filesystem-analyse agent.
 
-        Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -13031,7 +13032,7 @@ class AgentApi:
     ) -> ApiResponse[OperationFilesystemAnalyseMetadataFilesystemAnalyseResult]:
         """Run the filesystem-analyse agent.
 
-        Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -13108,7 +13109,7 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the filesystem-analyse agent.
 
-        Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -13246,7 +13247,7 @@ class AgentApi:
     def v3_run_filesystem_scan(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_filesystem_scan_input_body: TriggerFilesystemScanInputBody,
+        trigger_filesystem_scan_input_body: Optional[TriggerFilesystemScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13262,11 +13263,11 @@ class AgentApi:
     ) -> OperationFilesystemScanMetadataFilesystemScanResult:
         """Run the filesystem-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_filesystem_scan_input_body: (required)
+        :param trigger_filesystem_scan_input_body:
         :type trigger_filesystem_scan_input_body: TriggerFilesystemScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13322,7 +13323,7 @@ class AgentApi:
     def v3_run_filesystem_scan_with_http_info(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_filesystem_scan_input_body: TriggerFilesystemScanInputBody,
+        trigger_filesystem_scan_input_body: Optional[TriggerFilesystemScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13338,11 +13339,11 @@ class AgentApi:
     ) -> ApiResponse[OperationFilesystemScanMetadataFilesystemScanResult]:
         """Run the filesystem-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_filesystem_scan_input_body: (required)
+        :param trigger_filesystem_scan_input_body:
         :type trigger_filesystem_scan_input_body: TriggerFilesystemScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13398,7 +13399,7 @@ class AgentApi:
     def v3_run_filesystem_scan_without_preload_content(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_filesystem_scan_input_body: TriggerFilesystemScanInputBody,
+        trigger_filesystem_scan_input_body: Optional[TriggerFilesystemScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13414,11 +13415,11 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the filesystem-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_filesystem_scan_input_body: (required)
+        :param trigger_filesystem_scan_input_body:
         :type trigger_filesystem_scan_input_body: TriggerFilesystemScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13567,7 +13568,7 @@ class AgentApi:
     ) -> OperationNetworkingExplainMetadataNetworkingExplainResult:
         """Run the networking-explain agent.
 
-        Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -13644,7 +13645,7 @@ class AgentApi:
     ) -> ApiResponse[OperationNetworkingExplainMetadataNetworkingExplainResult]:
         """Run the networking-explain agent.
 
-        Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -13721,7 +13722,7 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the networking-explain agent.
 
-        Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+        Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -13859,7 +13860,7 @@ class AgentApi:
     def v3_run_networking_scan(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_networking_scan_input_body: TriggerNetworkingScanInputBody,
+        trigger_networking_scan_input_body: Optional[TriggerNetworkingScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13875,11 +13876,11 @@ class AgentApi:
     ) -> OperationNetworkingScanMetadataNetworkingScanResult:
         """Run the networking-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_networking_scan_input_body: (required)
+        :param trigger_networking_scan_input_body:
         :type trigger_networking_scan_input_body: TriggerNetworkingScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -13935,7 +13936,7 @@ class AgentApi:
     def v3_run_networking_scan_with_http_info(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_networking_scan_input_body: TriggerNetworkingScanInputBody,
+        trigger_networking_scan_input_body: Optional[TriggerNetworkingScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -13951,11 +13952,11 @@ class AgentApi:
     ) -> ApiResponse[OperationNetworkingScanMetadataNetworkingScanResult]:
         """Run the networking-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_networking_scan_input_body: (required)
+        :param trigger_networking_scan_input_body:
         :type trigger_networking_scan_input_body: TriggerNetworkingScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -14011,7 +14012,7 @@ class AgentApi:
     def v3_run_networking_scan_without_preload_content(
         self,
         analysis_id: Annotated[int, Field(strict=True, ge=1, description="Analysis ID")],
-        trigger_networking_scan_input_body: TriggerNetworkingScanInputBody,
+        trigger_networking_scan_input_body: Optional[TriggerNetworkingScanInputBody] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -14027,11 +14028,11 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the networking-scan agent.
 
-        Starts an agent that name-matches the analysis' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that name-matches the analysis' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
-        :param trigger_networking_scan_input_body: (required)
+        :param trigger_networking_scan_input_body:
         :type trigger_networking_scan_input_body: TriggerNetworkingScanInputBody
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -15300,7 +15301,7 @@ class AgentApi:
     ) -> OperationSecurityScanMetadataSecurityScanResult:
         """Run the security-scan agent.
 
-        Starts an agent that decompiles the analysis' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `max_functions_to_scan` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that decompiles the analysis' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"max_functions_to_scan\": n}` to bound the run to n functions, or `{}` to process every function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -15339,6 +15340,7 @@ class AgentApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationSecurityScanMetadataSecurityScanResult",
+            '400': "APIError",
             '402': "APIError",
             '403': "APIError",
             '404': "APIError",
@@ -15377,7 +15379,7 @@ class AgentApi:
     ) -> ApiResponse[OperationSecurityScanMetadataSecurityScanResult]:
         """Run the security-scan agent.
 
-        Starts an agent that decompiles the analysis' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `max_functions_to_scan` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that decompiles the analysis' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"max_functions_to_scan\": n}` to bound the run to n functions, or `{}` to process every function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -15416,6 +15418,7 @@ class AgentApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationSecurityScanMetadataSecurityScanResult",
+            '400': "APIError",
             '402': "APIError",
             '403': "APIError",
             '404': "APIError",
@@ -15454,7 +15457,7 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the security-scan agent.
 
-        Starts an agent that decompiles the analysis' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `max_functions_to_scan` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that decompiles the analysis' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"max_functions_to_scan\": n}` to bound the run to n functions, or `{}` to process every function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -15493,6 +15496,7 @@ class AgentApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationSecurityScanMetadataSecurityScanResult",
+            '400': "APIError",
             '402': "APIError",
             '403': "APIError",
             '404': "APIError",
@@ -15888,7 +15892,7 @@ class AgentApi:
     ) -> StatusBody:
         """Run the rename-unnamed-functions agent.
 
-        Starts an agent that renames the analysis' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `limit` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that renames the analysis' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"limit\": n}` to bound the run to n functions, or `{}` to process every unnamed function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -15927,6 +15931,7 @@ class AgentApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "StatusBody",
+            '400': "APIError",
             '402': "APIError",
             '403': "APIError",
             '404': "APIError",
@@ -15965,7 +15970,7 @@ class AgentApi:
     ) -> ApiResponse[StatusBody]:
         """Run the rename-unnamed-functions agent.
 
-        Starts an agent that renames the analysis' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `limit` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that renames the analysis' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"limit\": n}` to bound the run to n functions, or `{}` to process every unnamed function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -16004,6 +16009,7 @@ class AgentApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "StatusBody",
+            '400': "APIError",
             '402': "APIError",
             '403': "APIError",
             '404': "APIError",
@@ -16042,7 +16048,7 @@ class AgentApi:
     ) -> RESTResponseType:
         """Run the rename-unnamed-functions agent.
 
-        Starts an agent that renames the analysis' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `limit` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+        Starts an agent that renames the analysis' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"limit\": n}` to bound the run to n functions, or `{}` to process every unnamed function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -16081,6 +16087,7 @@ class AgentApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "StatusBody",
+            '400': "APIError",
             '402': "APIError",
             '403': "APIError",
             '404': "APIError",

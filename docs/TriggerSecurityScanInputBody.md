@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**max_functions_to_scan** | **int** | Stop after decompiling and scanning this many functions. Omit to process every function in the analysis. | [optional] 
+**max_functions_to_scan** | **int** | Stop after decompiling and scanning this many functions. Omit it by sending an empty object to process every function in the analysis. | [optional] 
 
 ## Example
 

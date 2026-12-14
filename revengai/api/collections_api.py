@@ -33,6 +33,7 @@ from revengai.models.create_collection_input_body import CreateCollectionInputBo
 from revengai.models.create_collection_output_body import CreateCollectionOutputBody
 from revengai.models.filters import Filters
 from revengai.models.get_collection_output_body import GetCollectionOutputBody
+from revengai.models.list_analyses_output_body import ListAnalysesOutputBody
 from revengai.models.list_collections_output_body import ListCollectionsOutputBody
 from revengai.models.order import Order
 from revengai.models.patch_collection_binaries_input_body import PatchCollectionBinariesInputBody
@@ -3411,6 +3412,507 @@ class CollectionsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v3/collections/{collection_id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def v3_list_collection_analyses(
+        self,
+        collection_id: Annotated[int, Field(strict=True, ge=1, description="Collection ID")],
+        search_term: Optional[StrictStr] = None,
+        analysis_scope: Annotated[Optional[List[StrictStr]], Field(description="Leave empty to search your own, your team's, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to")] = None,
+        status: Optional[List[StrictStr]] = None,
+        model_name: Optional[List[Optional[StrictStr]]] = None,
+        usernames: Optional[List[Optional[StrictStr]]] = None,
+        sha256_hash: Optional[StrictStr] = None,
+        binary_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort")] = None,
+        platform: Annotated[Optional[List[StrictStr]], Field(description="Restrict to binaries running on one of these operating-system platforms. Matches the uploader's override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter")] = None,
+        architecture: Annotated[Optional[List[StrictStr]], Field(description="Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter")] = None,
+        page_size: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
+        next_page_token: Annotated[Optional[StrictStr], Field(description="Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).")] = None,
+        order_by: Optional[StrictStr] = None,
+        order: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ListAnalysesOutputBody:
+        """List the analyses in a collection
+
+        Returns a page of the analyses of the collection's binaries, in the same shape and with the same filters, ordering and pagination as `GET /v3/analyses`. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+        :param collection_id: Collection ID (required)
+        :type collection_id: int
+        :param search_term:
+        :type search_term: str
+        :param analysis_scope: Leave empty to search your own, your team's, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to
+        :type analysis_scope: List[str]
+        :param status:
+        :type status: List[str]
+        :param model_name:
+        :type model_name: List[Optional[str]]
+        :param usernames:
+        :type usernames: List[Optional[str]]
+        :param sha256_hash:
+        :type sha256_hash: str
+        :param binary_id: Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort
+        :type binary_id: int
+        :param platform: Restrict to binaries running on one of these operating-system platforms. Matches the uploader's override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter
+        :type platform: List[str]
+        :param architecture: Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter
+        :type architecture: List[str]
+        :param page_size:
+        :type page_size: int
+        :param next_page_token: Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).
+        :type next_page_token: str
+        :param order_by:
+        :type order_by: str
+        :param order:
+        :type order: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._v3_list_collection_analyses_serialize(
+            collection_id=collection_id,
+            search_term=search_term,
+            analysis_scope=analysis_scope,
+            status=status,
+            model_name=model_name,
+            usernames=usernames,
+            sha256_hash=sha256_hash,
+            binary_id=binary_id,
+            platform=platform,
+            architecture=architecture,
+            page_size=page_size,
+            next_page_token=next_page_token,
+            order_by=order_by,
+            order=order,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListAnalysesOutputBody",
+            '400': "APIError",
+            '404': "APIError",
+            '422': "APIError",
+            '500': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def v3_list_collection_analyses_with_http_info(
+        self,
+        collection_id: Annotated[int, Field(strict=True, ge=1, description="Collection ID")],
+        search_term: Optional[StrictStr] = None,
+        analysis_scope: Annotated[Optional[List[StrictStr]], Field(description="Leave empty to search your own, your team's, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to")] = None,
+        status: Optional[List[StrictStr]] = None,
+        model_name: Optional[List[Optional[StrictStr]]] = None,
+        usernames: Optional[List[Optional[StrictStr]]] = None,
+        sha256_hash: Optional[StrictStr] = None,
+        binary_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort")] = None,
+        platform: Annotated[Optional[List[StrictStr]], Field(description="Restrict to binaries running on one of these operating-system platforms. Matches the uploader's override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter")] = None,
+        architecture: Annotated[Optional[List[StrictStr]], Field(description="Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter")] = None,
+        page_size: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
+        next_page_token: Annotated[Optional[StrictStr], Field(description="Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).")] = None,
+        order_by: Optional[StrictStr] = None,
+        order: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ListAnalysesOutputBody]:
+        """List the analyses in a collection
+
+        Returns a page of the analyses of the collection's binaries, in the same shape and with the same filters, ordering and pagination as `GET /v3/analyses`. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+        :param collection_id: Collection ID (required)
+        :type collection_id: int
+        :param search_term:
+        :type search_term: str
+        :param analysis_scope: Leave empty to search your own, your team's, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to
+        :type analysis_scope: List[str]
+        :param status:
+        :type status: List[str]
+        :param model_name:
+        :type model_name: List[Optional[str]]
+        :param usernames:
+        :type usernames: List[Optional[str]]
+        :param sha256_hash:
+        :type sha256_hash: str
+        :param binary_id: Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort
+        :type binary_id: int
+        :param platform: Restrict to binaries running on one of these operating-system platforms. Matches the uploader's override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter
+        :type platform: List[str]
+        :param architecture: Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter
+        :type architecture: List[str]
+        :param page_size:
+        :type page_size: int
+        :param next_page_token: Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).
+        :type next_page_token: str
+        :param order_by:
+        :type order_by: str
+        :param order:
+        :type order: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._v3_list_collection_analyses_serialize(
+            collection_id=collection_id,
+            search_term=search_term,
+            analysis_scope=analysis_scope,
+            status=status,
+            model_name=model_name,
+            usernames=usernames,
+            sha256_hash=sha256_hash,
+            binary_id=binary_id,
+            platform=platform,
+            architecture=architecture,
+            page_size=page_size,
+            next_page_token=next_page_token,
+            order_by=order_by,
+            order=order,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListAnalysesOutputBody",
+            '400': "APIError",
+            '404': "APIError",
+            '422': "APIError",
+            '500': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def v3_list_collection_analyses_without_preload_content(
+        self,
+        collection_id: Annotated[int, Field(strict=True, ge=1, description="Collection ID")],
+        search_term: Optional[StrictStr] = None,
+        analysis_scope: Annotated[Optional[List[StrictStr]], Field(description="Leave empty to search your own, your team's, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to")] = None,
+        status: Optional[List[StrictStr]] = None,
+        model_name: Optional[List[Optional[StrictStr]]] = None,
+        usernames: Optional[List[Optional[StrictStr]]] = None,
+        sha256_hash: Optional[StrictStr] = None,
+        binary_id: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort")] = None,
+        platform: Annotated[Optional[List[StrictStr]], Field(description="Restrict to binaries running on one of these operating-system platforms. Matches the uploader's override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter")] = None,
+        architecture: Annotated[Optional[List[StrictStr]], Field(description="Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter")] = None,
+        page_size: Optional[Annotated[int, Field(le=50, strict=True, ge=1)]] = None,
+        next_page_token: Annotated[Optional[StrictStr], Field(description="Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).")] = None,
+        order_by: Optional[StrictStr] = None,
+        order: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """List the analyses in a collection
+
+        Returns a page of the analyses of the collection's binaries, in the same shape and with the same filters, ordering and pagination as `GET /v3/analyses`. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+        :param collection_id: Collection ID (required)
+        :type collection_id: int
+        :param search_term:
+        :type search_term: str
+        :param analysis_scope: Leave empty to search your own, your team's, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to
+        :type analysis_scope: List[str]
+        :param status:
+        :type status: List[str]
+        :param model_name:
+        :type model_name: List[Optional[str]]
+        :param usernames:
+        :type usernames: List[Optional[str]]
+        :param sha256_hash:
+        :type sha256_hash: str
+        :param binary_id: Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort
+        :type binary_id: int
+        :param platform: Restrict to binaries running on one of these operating-system platforms. Matches the uploader's override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter
+        :type platform: List[str]
+        :param architecture: Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter
+        :type architecture: List[str]
+        :param page_size:
+        :type page_size: int
+        :param next_page_token: Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).
+        :type next_page_token: str
+        :param order_by:
+        :type order_by: str
+        :param order:
+        :type order: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._v3_list_collection_analyses_serialize(
+            collection_id=collection_id,
+            search_term=search_term,
+            analysis_scope=analysis_scope,
+            status=status,
+            model_name=model_name,
+            usernames=usernames,
+            sha256_hash=sha256_hash,
+            binary_id=binary_id,
+            platform=platform,
+            architecture=architecture,
+            page_size=page_size,
+            next_page_token=next_page_token,
+            order_by=order_by,
+            order=order,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ListAnalysesOutputBody",
+            '400': "APIError",
+            '404': "APIError",
+            '422': "APIError",
+            '500': "APIError",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _v3_list_collection_analyses_serialize(
+        self,
+        collection_id,
+        search_term,
+        analysis_scope,
+        status,
+        model_name,
+        usernames,
+        sha256_hash,
+        binary_id,
+        platform,
+        architecture,
+        page_size,
+        next_page_token,
+        order_by,
+        order,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+            'analysis_scope': 'multi',
+            'status': 'multi',
+            'model_name': 'csv',
+            'usernames': 'csv',
+            'platform': 'csv',
+            'architecture': 'csv',
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if collection_id is not None:
+            _path_params['collection_id'] = collection_id
+        # process the query parameters
+        if search_term is not None:
+            
+            _query_params.append(('search_term', search_term))
+            
+        if analysis_scope is not None:
+            
+            _query_params.append(('analysis_scope', analysis_scope))
+            
+        if status is not None:
+            
+            _query_params.append(('status', status))
+            
+        if model_name is not None:
+            
+            _query_params.append(('model_name', model_name))
+            
+        if usernames is not None:
+            
+            _query_params.append(('usernames', usernames))
+            
+        if sha256_hash is not None:
+            
+            _query_params.append(('sha256_hash', sha256_hash))
+            
+        if binary_id is not None:
+            
+            _query_params.append(('binary_id', binary_id))
+            
+        if platform is not None:
+            
+            _query_params.append(('platform', platform))
+            
+        if architecture is not None:
+            
+            _query_params.append(('architecture', architecture))
+            
+        if page_size is not None:
+            
+            _query_params.append(('page_size', page_size))
+            
+        if next_page_token is not None:
+            
+            _query_params.append(('next_page_token', next_page_token))
+            
+        if order_by is not None:
+            
+            _query_params.append(('order_by', order_by))
+            
+        if order is not None:
+            
+            _query_params.append(('order', order))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKey', 
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/collections/{collection_id}/analyses',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

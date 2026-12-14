@@ -17,8 +17,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List, Optional
-from revengai.models.global_history_entry import GlobalHistoryEntry
+from typing import Any, ClassVar, Dict, List
+from revengai.models.global_variable_version import GlobalVariableVersion
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,9 +26,9 @@ class GetGlobalHistoryOutputBody(BaseModel):
     """
     GetGlobalHistoryOutputBody
     """ # noqa: E501
-    history: Optional[List[GlobalHistoryEntry]] = Field(description="Replaced values, oldest first.")
+    versions: List[GlobalVariableVersion] = Field(description="Every version of the global, newest first. The first element is the current value, so the list is never empty; a global that has never been edited has that one element only.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["history"]
+    __properties: ClassVar[List[str]] = ["versions"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -71,22 +71,17 @@ class GetGlobalHistoryOutputBody(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in history (list)
+        # override the default output from pydantic by calling `to_dict()` of each item in versions (list)
         _items = []
-        if self.history:
-            for _item_history in self.history:
-                if _item_history:
-                    _items.append(_item_history.to_dict())
-            _dict['history'] = _items
+        if self.versions:
+            for _item_versions in self.versions:
+                if _item_versions:
+                    _items.append(_item_versions.to_dict())
+            _dict['versions'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
-
-        # set to None if history (nullable) is None
-        # and model_fields_set contains the field
-        if self.history is None and "history" in self.model_fields_set:
-            _dict['history'] = None
 
         return _dict
 
@@ -100,7 +95,7 @@ class GetGlobalHistoryOutputBody(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "history": [GlobalHistoryEntry.from_dict(_item) for _item in obj["history"]] if obj.get("history") is not None else None
+            "versions": [GlobalVariableVersion.from_dict(_item) for _item in obj["versions"]] if obj.get("versions") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

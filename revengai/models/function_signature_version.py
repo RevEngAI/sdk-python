@@ -17,7 +17,7 @@ import re  # noqa: F401
 import json
 
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from revengai.models.function_signature_entry import FunctionSignatureEntry
 from revengai.models.history_actor import HistoryActor
@@ -28,11 +28,12 @@ class FunctionSignatureVersion(BaseModel):
     """
     FunctionSignatureVersion
     """ # noqa: E501
+    source_analysis_id: Optional[StrictInt] = Field(default=None, description="ID of the analysis the source function belongs to, when it could be resolved.")
     updated_at: Optional[datetime] = Field(default=None, description="When this version was written. Absent on a version that predates the recorded history.")
     updated_by: Optional[HistoryActor] = Field(default=None, description="Who wrote this version. Absent on a version that predates the recorded history.")
     value: FunctionSignatureEntry = Field(description="The signature as it stood in this version.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["updated_at", "updated_by", "value"]
+    __properties: ClassVar[List[str]] = ["source_analysis_id", "updated_at", "updated_by", "value"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -98,6 +99,7 @@ class FunctionSignatureVersion(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "source_analysis_id": obj.get("source_analysis_id"),
             "updated_at": obj.get("updated_at"),
             "updated_by": HistoryActor.from_dict(obj["updated_by"]) if obj.get("updated_by") is not None else None,
             "value": FunctionSignatureEntry.from_dict(obj["value"]) if obj.get("value") is not None else None

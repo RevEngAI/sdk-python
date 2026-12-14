@@ -17,7 +17,6 @@ Returns the current state of the most recently triggered VirusTotal lookup for t
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
 ### Example
 
@@ -94,7 +93,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
@@ -110,7 +108,6 @@ Starts a lookup of the binary's content hash against VirusTotal, using the team'
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
 - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
 

@@ -56,7 +56,7 @@ class ExternalSourcesApi:
     ) -> OperationVirusTotalScanMetadataVirusTotalScanResult:
         """Get a VirusTotal scan operation.
 
-        Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param binary_id: Binary ID (required)
         :type binary_id: int
@@ -92,7 +92,6 @@ class ExternalSourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationVirusTotalScanMetadataVirusTotalScanResult",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -127,7 +126,7 @@ class ExternalSourcesApi:
     ) -> ApiResponse[OperationVirusTotalScanMetadataVirusTotalScanResult]:
         """Get a VirusTotal scan operation.
 
-        Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param binary_id: Binary ID (required)
         :type binary_id: int
@@ -163,7 +162,6 @@ class ExternalSourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationVirusTotalScanMetadataVirusTotalScanResult",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -198,7 +196,7 @@ class ExternalSourcesApi:
     ) -> RESTResponseType:
         """Get a VirusTotal scan operation.
 
-        Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
         :param binary_id: Binary ID (required)
         :type binary_id: int
@@ -234,7 +232,6 @@ class ExternalSourcesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "OperationVirusTotalScanMetadataVirusTotalScanResult",
-            '403': "APIError",
             '404': "APIError",
             '422': "APIError",
             '500': "APIError",
@@ -330,7 +327,7 @@ class ExternalSourcesApi:
     ) -> OperationVirusTotalScanMetadataVirusTotalScanResult:
         """Trigger a VirusTotal lookup for a binary.
 
-        Starts a lookup of the binary's content hash against VirusTotal, using the team's registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+        Starts a lookup of the binary's content hash against VirusTotal, using the team's registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
 
         :param binary_id: Binary ID (required)
         :type binary_id: int
@@ -402,7 +399,7 @@ class ExternalSourcesApi:
     ) -> ApiResponse[OperationVirusTotalScanMetadataVirusTotalScanResult]:
         """Trigger a VirusTotal lookup for a binary.
 
-        Starts a lookup of the binary's content hash against VirusTotal, using the team's registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+        Starts a lookup of the binary's content hash against VirusTotal, using the team's registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
 
         :param binary_id: Binary ID (required)
         :type binary_id: int
@@ -474,7 +471,7 @@ class ExternalSourcesApi:
     ) -> RESTResponseType:
         """Trigger a VirusTotal lookup for a binary.
 
-        Starts a lookup of the binary's content hash against VirusTotal, using the team's registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+        Starts a lookup of the binary's content hash against VirusTotal, using the team's registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
 
         :param binary_id: Binary ID (required)
         :type binary_id: int

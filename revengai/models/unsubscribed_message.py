@@ -16,22 +16,34 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
-from revengai.models.global_variable import GlobalVariable
 from typing import Optional, Set
 from typing_extensions import Self
 
-class GlobalHistoryEntry(BaseModel):
+class UnsubscribedMessage(BaseModel):
     """
-    GlobalHistoryEntry
+    UnsubscribedMessage
     """ # noqa: E501
-    previous: GlobalVariable = Field(description="The global as it stood before that edit.")
-    replaced_at: datetime = Field(description="When the value below was replaced.")
-    replaced_by_user_id: StrictInt = Field(description="Who replaced it.")
+    investigation_id: StrictInt
+    reason: StrictStr = Field(description="access_revoked: the caller can no longer see the investigation.")
+    type: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["previous", "replaced_at", "replaced_by_user_id"]
+    __properties: ClassVar[List[str]] = ["investigation_id", "reason", "type"]
+
+    @field_validator('reason')
+    def reason_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['access_revoked', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('access_revoked', 'unknown_default_open_api')")
+        return value
+
+    @field_validator('type')
+    def type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['unsubscribed', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('unsubscribed', 'unknown_default_open_api')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -51,7 +63,7 @@ class GlobalHistoryEntry(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of GlobalHistoryEntry from a JSON string"""
+        """Create an instance of UnsubscribedMessage from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -74,9 +86,6 @@ class GlobalHistoryEntry(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of previous
-        if self.previous:
-            _dict['previous'] = self.previous.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -86,7 +95,7 @@ class GlobalHistoryEntry(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of GlobalHistoryEntry from a dict"""
+        """Create an instance of UnsubscribedMessage from a dict"""
         if obj is None:
             return None
 
@@ -94,9 +103,9 @@ class GlobalHistoryEntry(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "previous": GlobalVariable.from_dict(obj["previous"]) if obj.get("previous") is not None else None,
-            "replaced_at": obj.get("replaced_at"),
-            "replaced_by_user_id": obj.get("replaced_by_user_id")
+            "investigation_id": obj.get("investigation_id"),
+            "reason": obj.get("reason"),
+            "type": obj.get("type")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

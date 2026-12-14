@@ -26,7 +26,7 @@ class TriggerSecurityScanInputBody(BaseModel):
     """
     TriggerSecurityScanInputBody
     """ # noqa: E501
-    max_functions_to_scan: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Stop after decompiling and scanning this many functions. Omit to process every function in the analysis.")
+    max_functions_to_scan: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Stop after decompiling and scanning this many functions. Omit it by sending an empty object to process every function in the analysis.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["max_functions_to_scan"]
 

@@ -26,7 +26,7 @@ class TriggerRenameUnnamedFunctionsInputBody(BaseModel):
     """
     TriggerRenameUnnamedFunctionsInputBody
     """ # noqa: E501
-    limit: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Stop after this many functions. Omit to process every unnamed function in the analysis.")
+    limit: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Stop after this many functions. Omit it by sending an empty object to process every unnamed function in the analysis.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["limit"]
 

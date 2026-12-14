@@ -28,7 +28,7 @@ class AnalyseEvidenceRequest(BaseModel):
     AnalyseEvidenceRequest
     """ # noqa: E501
     analysis_scope: Optional[StrictStr] = Field(default=None, description="Visibility of the new analysis. Defaults to TEAM for an investigation shared with a team, and to PRIVATE otherwise.")
-    operations: Annotated[List[AnalyseEvidenceOperation], Field(min_length=1)] = Field(description="Operations to run on the file. Leave out static-analysis to only run it in the sandbox. The server always adds an unpack attempt. Each operation's prerequisites must also be requested.")
+    operations: Annotated[List[AnalyseEvidenceOperation], Field(min_length=1)] = Field(description="Operations to run on the file. Leave out static-analysis to only run it in the sandbox. An unpack is always run too. Each operation's prerequisites must also be requested.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["analysis_scope", "operations"]
 
