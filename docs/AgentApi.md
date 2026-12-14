@@ -3841,13 +3841,14 @@ Name | Type | Description  | Notes
 
 Run the crypto-explain agent.
 
-Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.
+Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
 - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+- `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
 ### Example
 
@@ -3934,11 +3935,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v3_run_crypto_scan**
-> OperationCryptoScanMetadataCryptoScanResult v3_run_crypto_scan(analysis_id, trigger_crypto_scan_input_body)
+> OperationCryptoScanMetadataCryptoScanResult v3_run_crypto_scan(analysis_id, trigger_crypto_scan_input_body=trigger_crypto_scan_input_body)
 
 Run the crypto-scan agent.
 
-Starts an agent that name-matches the analysis' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.
+Starts an agent that name-matches the analysis' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -3986,11 +3987,11 @@ with revengai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = revengai.AgentApi(api_client)
     analysis_id = 56 # int | Analysis ID
-    trigger_crypto_scan_input_body = revengai.TriggerCryptoScanInputBody() # TriggerCryptoScanInputBody | 
+    trigger_crypto_scan_input_body = revengai.TriggerCryptoScanInputBody() # TriggerCryptoScanInputBody |  (optional)
 
     try:
         # Run the crypto-scan agent.
-        api_response = api_instance.v3_run_crypto_scan(analysis_id, trigger_crypto_scan_input_body)
+        api_response = api_instance.v3_run_crypto_scan(analysis_id, trigger_crypto_scan_input_body=trigger_crypto_scan_input_body)
         print("The response of AgentApi->v3_run_crypto_scan:\n")
         pprint(api_response)
     except Exception as e:
@@ -4005,7 +4006,7 @@ with revengai.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **analysis_id** | **int**| Analysis ID | 
- **trigger_crypto_scan_input_body** | [**TriggerCryptoScanInputBody**](TriggerCryptoScanInputBody.md)|  | 
+ **trigger_crypto_scan_input_body** | [**TriggerCryptoScanInputBody**](TriggerCryptoScanInputBody.md)|  | [optional] 
 
 ### Return type
 
@@ -4137,13 +4138,14 @@ Name | Type | Description  | Notes
 
 Run the execution-explain agent.
 
-Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.
+Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
 - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+- `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
 ### Example
 
@@ -4233,11 +4235,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v3_run_execution_scan**
-> OperationExecutionScanMetadataExecutionScanResult v3_run_execution_scan(analysis_id, trigger_execution_scan_input_body)
+> OperationExecutionScanMetadataExecutionScanResult v3_run_execution_scan(analysis_id, trigger_execution_scan_input_body=trigger_execution_scan_input_body)
 
 Run the execution-scan agent.
 
-Starts an agent that name-matches the analysis' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.
+Starts an agent that name-matches the analysis' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -4285,11 +4287,11 @@ with revengai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = revengai.AgentApi(api_client)
     analysis_id = 56 # int | Analysis ID
-    trigger_execution_scan_input_body = revengai.TriggerExecutionScanInputBody() # TriggerExecutionScanInputBody | 
+    trigger_execution_scan_input_body = revengai.TriggerExecutionScanInputBody() # TriggerExecutionScanInputBody |  (optional)
 
     try:
         # Run the execution-scan agent.
-        api_response = api_instance.v3_run_execution_scan(analysis_id, trigger_execution_scan_input_body)
+        api_response = api_instance.v3_run_execution_scan(analysis_id, trigger_execution_scan_input_body=trigger_execution_scan_input_body)
         print("The response of AgentApi->v3_run_execution_scan:\n")
         pprint(api_response)
     except Exception as e:
@@ -4304,7 +4306,7 @@ with revengai.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **analysis_id** | **int**| Analysis ID | 
- **trigger_execution_scan_input_body** | [**TriggerExecutionScanInputBody**](TriggerExecutionScanInputBody.md)|  | 
+ **trigger_execution_scan_input_body** | [**TriggerExecutionScanInputBody**](TriggerExecutionScanInputBody.md)|  | [optional] 
 
 ### Return type
 
@@ -4337,13 +4339,14 @@ Name | Type | Description  | Notes
 
 Run the filesystem-analyse agent.
 
-Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.
+Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
 - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+- `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
 ### Example
 
@@ -4433,11 +4436,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v3_run_filesystem_scan**
-> OperationFilesystemScanMetadataFilesystemScanResult v3_run_filesystem_scan(analysis_id, trigger_filesystem_scan_input_body)
+> OperationFilesystemScanMetadataFilesystemScanResult v3_run_filesystem_scan(analysis_id, trigger_filesystem_scan_input_body=trigger_filesystem_scan_input_body)
 
 Run the filesystem-scan agent.
 
-Starts an agent that name-matches the analysis' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.
+Starts an agent that name-matches the analysis' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -4485,11 +4488,11 @@ with revengai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = revengai.AgentApi(api_client)
     analysis_id = 56 # int | Analysis ID
-    trigger_filesystem_scan_input_body = revengai.TriggerFilesystemScanInputBody() # TriggerFilesystemScanInputBody | 
+    trigger_filesystem_scan_input_body = revengai.TriggerFilesystemScanInputBody() # TriggerFilesystemScanInputBody |  (optional)
 
     try:
         # Run the filesystem-scan agent.
-        api_response = api_instance.v3_run_filesystem_scan(analysis_id, trigger_filesystem_scan_input_body)
+        api_response = api_instance.v3_run_filesystem_scan(analysis_id, trigger_filesystem_scan_input_body=trigger_filesystem_scan_input_body)
         print("The response of AgentApi->v3_run_filesystem_scan:\n")
         pprint(api_response)
     except Exception as e:
@@ -4504,7 +4507,7 @@ with revengai.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **analysis_id** | **int**| Analysis ID | 
- **trigger_filesystem_scan_input_body** | [**TriggerFilesystemScanInputBody**](TriggerFilesystemScanInputBody.md)|  | 
+ **trigger_filesystem_scan_input_body** | [**TriggerFilesystemScanInputBody**](TriggerFilesystemScanInputBody.md)|  | [optional] 
 
 ### Return type
 
@@ -4537,13 +4540,14 @@ Name | Type | Description  | Notes
 
 Run the networking-explain agent.
 
-Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.
+Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
 - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+- `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
 ### Example
 
@@ -4633,11 +4637,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v3_run_networking_scan**
-> OperationNetworkingScanMetadataNetworkingScanResult v3_run_networking_scan(analysis_id, trigger_networking_scan_input_body)
+> OperationNetworkingScanMetadataNetworkingScanResult v3_run_networking_scan(analysis_id, trigger_networking_scan_input_body=trigger_networking_scan_input_body)
 
 Run the networking-scan agent.
 
-Starts an agent that name-matches the analysis' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.
+Starts an agent that name-matches the analysis' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -4685,11 +4689,11 @@ with revengai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = revengai.AgentApi(api_client)
     analysis_id = 56 # int | Analysis ID
-    trigger_networking_scan_input_body = revengai.TriggerNetworkingScanInputBody() # TriggerNetworkingScanInputBody | 
+    trigger_networking_scan_input_body = revengai.TriggerNetworkingScanInputBody() # TriggerNetworkingScanInputBody |  (optional)
 
     try:
         # Run the networking-scan agent.
-        api_response = api_instance.v3_run_networking_scan(analysis_id, trigger_networking_scan_input_body)
+        api_response = api_instance.v3_run_networking_scan(analysis_id, trigger_networking_scan_input_body=trigger_networking_scan_input_body)
         print("The response of AgentApi->v3_run_networking_scan:\n")
         pprint(api_response)
     except Exception as e:
@@ -4704,7 +4708,7 @@ with revengai.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **analysis_id** | **int**| Analysis ID | 
- **trigger_networking_scan_input_body** | [**TriggerNetworkingScanInputBody**](TriggerNetworkingScanInputBody.md)|  | 
+ **trigger_networking_scan_input_body** | [**TriggerNetworkingScanInputBody**](TriggerNetworkingScanInputBody.md)|  | [optional] 
 
 ### Return type
 
@@ -5133,9 +5137,10 @@ Name | Type | Description  | Notes
 
 Run the security-scan agent.
 
-Starts an agent that decompiles the analysis' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `max_functions_to_scan` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.
+Starts an agent that decompiles the analysis' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{"max_functions_to_scan": n}` to bound the run to n functions, or `{}` to process every function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.
 
 **Error codes:**
+- `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
@@ -5220,6 +5225,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**400** | Bad Request |  -  |
 **402** | Payment Required |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
@@ -5333,9 +5339,10 @@ Name | Type | Description  | Notes
 
 Run the rename-unnamed-functions agent.
 
-Starts an agent that renames the analysis' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `limit` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.
+Starts an agent that renames the analysis' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{"limit": n}` to bound the run to n functions, or `{}` to process every unnamed function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.
 
 **Error codes:**
+- `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
@@ -5420,6 +5427,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** | Accepted |  -  |
+**400** | Bad Request |  -  |
 **402** | Payment Required |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |

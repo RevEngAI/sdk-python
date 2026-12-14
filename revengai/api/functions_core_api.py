@@ -84,7 +84,7 @@ class FunctionsCoreApi:
     ) -> object:
         """Add a callee to a function
 
-        Records an outgoing call edge from the given function to a callee.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Records an outgoing call edge from the given function to a callee. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -126,6 +126,7 @@ class FunctionsCoreApi:
             '400': "APIError",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -160,7 +161,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[object]:
         """Add a callee to a function
 
-        Records an outgoing call edge from the given function to a callee.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Records an outgoing call edge from the given function to a callee. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -202,6 +203,7 @@ class FunctionsCoreApi:
             '400': "APIError",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -236,7 +238,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Add a callee to a function
 
-        Records an outgoing call edge from the given function to a callee.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Records an outgoing call edge from the given function to a callee. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -278,6 +280,7 @@ class FunctionsCoreApi:
             '400': "APIError",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -389,7 +392,7 @@ class FunctionsCoreApi:
     ) -> object:
         """Add a user-provided string to a function.
 
-        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -430,6 +433,7 @@ class FunctionsCoreApi:
             '201': "object",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -464,7 +468,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[object]:
         """Add a user-provided string to a function.
 
-        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -505,6 +509,7 @@ class FunctionsCoreApi:
             '201': "object",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -539,7 +544,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Add a user-provided string to a function.
 
-        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -580,6 +585,7 @@ class FunctionsCoreApi:
             '201': "object",
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -5498,7 +5504,7 @@ class FunctionsCoreApi:
     ) -> StartMatchingOutputBody:
         """Start function matching for an explicit set of functions
 
-        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param start_matching_for_functions_input_body: (required)
         :type start_matching_for_functions_input_body: StartMatchingForFunctionsInputBody
@@ -5536,6 +5542,7 @@ class FunctionsCoreApi:
             '202': "StartMatchingOutputBody",
             '400': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -5569,7 +5576,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[StartMatchingOutputBody]:
         """Start function matching for an explicit set of functions
 
-        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param start_matching_for_functions_input_body: (required)
         :type start_matching_for_functions_input_body: StartMatchingForFunctionsInputBody
@@ -5607,6 +5614,7 @@ class FunctionsCoreApi:
             '202': "StartMatchingOutputBody",
             '400': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -5640,7 +5648,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Start function matching for an explicit set of functions
 
-        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+        Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param start_matching_for_functions_input_body: (required)
         :type start_matching_for_functions_input_body: StartMatchingForFunctionsInputBody
@@ -5678,6 +5686,7 @@ class FunctionsCoreApi:
             '202': "StartMatchingOutputBody",
             '400': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -5785,7 +5794,7 @@ class FunctionsCoreApi:
     ) -> CanonicalizeNamesOutputBody:
         """Canonicalize a batch of function names
 
-        Accepts up to 25 raw function names and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
+        Accepts up to 25 raw function names, 256 KiB in all, and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
 
         :param canonicalize_names_input_body: (required)
         :type canonicalize_names_input_body: CanonicalizeNamesInputBody
@@ -5856,7 +5865,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[CanonicalizeNamesOutputBody]:
         """Canonicalize a batch of function names
 
-        Accepts up to 25 raw function names and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
+        Accepts up to 25 raw function names, 256 KiB in all, and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
 
         :param canonicalize_names_input_body: (required)
         :type canonicalize_names_input_body: CanonicalizeNamesInputBody
@@ -5927,7 +5936,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Canonicalize a batch of function names
 
-        Accepts up to 25 raw function names and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
+        Accepts up to 25 raw function names, 256 KiB in all, and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
 
         :param canonicalize_names_input_body: (required)
         :type canonicalize_names_input_body: CanonicalizeNamesInputBody
@@ -7232,7 +7241,7 @@ class FunctionsCoreApi:
     ) -> None:
         """Record feedback on a function.
 
-        Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -7276,6 +7285,7 @@ class FunctionsCoreApi:
             '204': None,
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -7311,7 +7321,7 @@ class FunctionsCoreApi:
     ) -> ApiResponse[None]:
         """Record feedback on a function.
 
-        Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -7355,6 +7365,7 @@ class FunctionsCoreApi:
             '204': None,
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }
@@ -7390,7 +7401,7 @@ class FunctionsCoreApi:
     ) -> RESTResponseType:
         """Record feedback on a function.
 
-        Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
 
         :param function_id: Function ID (required)
         :type function_id: int
@@ -7434,6 +7445,7 @@ class FunctionsCoreApi:
             '204': None,
             '403': "APIError",
             '404': "APIError",
+            '409': "APIError",
             '422': "APIError",
             '500': "APIError",
         }

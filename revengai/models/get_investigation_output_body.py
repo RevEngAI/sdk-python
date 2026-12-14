@@ -32,6 +32,7 @@ class GetInvestigationOutputBody(BaseModel):
     budget: BudgetBody
     case_type: StrictStr
     created_at: datetime
+    head_seq: StrictInt = Field(description="Highest seq of the investigation's event stream, or 0 when it has none. Subscribe to live events after it.")
     investigation_id: StrictInt
     name: StrictStr
     owner_id: StrictInt
@@ -43,7 +44,7 @@ class GetInvestigationOutputBody(BaseModel):
     team_id: StrictInt = Field(description="Team the investigation belongs to; 0 when its owner had no team")
     updated_at: datetime
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["analysis_ids", "budget", "case_type", "created_at", "investigation_id", "name", "owner_id", "owner_username", "rollup", "scope", "severity", "status", "team_id", "updated_at"]
+    __properties: ClassVar[List[str]] = ["analysis_ids", "budget", "case_type", "created_at", "head_seq", "investigation_id", "name", "owner_id", "owner_username", "rollup", "scope", "severity", "status", "team_id", "updated_at"]
 
     @field_validator('case_type')
     def case_type_validate_enum(cls, value):
@@ -141,6 +142,7 @@ class GetInvestigationOutputBody(BaseModel):
             "budget": BudgetBody.from_dict(obj["budget"]) if obj.get("budget") is not None else None,
             "case_type": obj.get("case_type"),
             "created_at": obj.get("created_at"),
+            "head_seq": obj.get("head_seq"),
             "investigation_id": obj.get("investigation_id"),
             "name": obj.get("name"),
             "owner_id": obj.get("owner_id"),

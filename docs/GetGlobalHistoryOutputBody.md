@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**history** | [**List[GlobalHistoryEntry]**](GlobalHistoryEntry.md) | Replaced values, oldest first. | 
+**versions** | [**List[GlobalVariableVersion]**](GlobalVariableVersion.md) | Every version of the global, newest first. The first element is the current value, so the list is never empty; a global that has never been edited has that one element only. | 
 
 ## Example
 

@@ -31,7 +31,7 @@ Method | HTTP request | Description
 [**v3_get_analysis_auto_unstrip_status**](AnalysesCoreApi.md#v3_get_analysis_auto_unstrip_status) | **GET** /v3/analyses/{analysis_id}/auto-unstrip/status | Get the auto-unstrip status for an analysis.
 [**v3_get_analysis_functions_progress**](AnalysesCoreApi.md#v3_get_analysis_functions_progress) | **GET** /v3/analyses/{analysis_id}/progress/functions | Get function embedding progress for an analysis.
 [**v3_get_analysis_global**](AnalysesCoreApi.md#v3_get_analysis_global) | **GET** /v3/analyses/{analysis_id}/globals/{vaddr} | Get one global variable.
-[**v3_get_analysis_global_history**](AnalysesCoreApi.md#v3_get_analysis_global_history) | **GET** /v3/analyses/{analysis_id}/globals/{vaddr}/history | List a global variable&#39;s replaced values.
+[**v3_get_analysis_global_history**](AnalysesCoreApi.md#v3_get_analysis_global_history) | **GET** /v3/analyses/{analysis_id}/globals/{vaddr}/history | List a global variable&#39;s versions.
 [**v3_get_analysis_logs**](AnalysesCoreApi.md#v3_get_analysis_logs) | **GET** /v3/analyses/{analysis_id}/logs | Get the Analysis log
 [**v3_get_analysis_operation**](AnalysesCoreApi.md#v3_get_analysis_operation) | **GET** /v3/operations/analyses/{analysis_id} | Get an Analysis-creation operation
 [**v3_get_analysis_strings**](AnalysesCoreApi.md#v3_get_analysis_strings) | **GET** /v3/analyses/{analysis_id}/functions/strings | List strings for an analysis.
@@ -2564,9 +2564,9 @@ Name | Type | Description  | Notes
 # **v3_get_analysis_global_history**
 > GetGlobalHistoryOutputBody v3_get_analysis_global_history(analysis_id, vaddr)
 
-List a global variable's replaced values.
+List a global variable's versions.
 
-Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.
+Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -2613,7 +2613,7 @@ with revengai.ApiClient(configuration) as api_client:
     vaddr = 56 # int | Virtual address of the global variable.
 
     try:
-        # List a global variable's replaced values.
+        # List a global variable's versions.
         api_response = api_instance.v3_get_analysis_global_history(analysis_id, vaddr)
         print("The response of AnalysesCoreApi->v3_get_analysis_global_history:\n")
         pprint(api_response)

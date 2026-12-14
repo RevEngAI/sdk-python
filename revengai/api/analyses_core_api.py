@@ -8008,9 +8008,9 @@ class AnalysesCoreApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> GetGlobalHistoryOutputBody:
-        """List a global variable's replaced values.
+        """List a global variable's versions.
 
-        Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -8083,9 +8083,9 @@ class AnalysesCoreApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[GetGlobalHistoryOutputBody]:
-        """List a global variable's replaced values.
+        """List a global variable's versions.
 
-        Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int
@@ -8158,9 +8158,9 @@ class AnalysesCoreApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List a global variable's replaced values.
+        """List a global variable's versions.
 
-        Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+        Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
         :param analysis_id: Analysis ID (required)
         :type analysis_id: int

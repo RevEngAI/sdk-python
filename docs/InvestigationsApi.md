@@ -10,17 +10,24 @@ Method | HTTP request | Description
 [**v3_delete_investigation**](InvestigationsApi.md#v3_delete_investigation) | **DELETE** /v3/investigations/{investigation_id} | Delete an investigation.
 [**v3_delete_investigation_evidence**](InvestigationsApi.md#v3_delete_investigation_evidence) | **DELETE** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Remove a piece of evidence from an investigation.
 [**v3_download_investigation_evidence**](InvestigationsApi.md#v3_download_investigation_evidence) | **GET** /v3/investigations/{investigation_id}/evidence/{evidence_id}/download | Download a piece of evidence of an investigation.
+[**v3_download_investigation_export**](InvestigationsApi.md#v3_download_investigation_export) | **GET** /v3/investigations/{investigation_id}/export/{task_id} | Download an investigation export.
+[**v3_extract_investigation_evidence**](InvestigationsApi.md#v3_extract_investigation_evidence) | **POST** /v3/investigations/{investigation_id}/evidence/{evidence_id}/extract | Extract an archive held as evidence of an investigation.
 [**v3_get_investigation**](InvestigationsApi.md#v3_get_investigation) | **GET** /v3/investigations/{investigation_id} | Get an investigation.
+[**v3_get_investigation_evidence**](InvestigationsApi.md#v3_get_investigation_evidence) | **GET** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Get one piece of evidence of an investigation.
+[**v3_get_investigation_export_operation**](InvestigationsApi.md#v3_get_investigation_export_operation) | **GET** /v3/operations/investigation-export/{task_id} | Get an investigation export operation.
 [**v3_get_investigation_finding**](InvestigationsApi.md#v3_get_investigation_finding) | **GET** /v3/investigations/{investigation_id}/findings/{finding_id} | Get a finding of an investigation.
 [**v3_list_investigation_agent_runs**](InvestigationsApi.md#v3_list_investigation_agent_runs) | **GET** /v3/investigations/agent-runs | List agent runs on investigations.
 [**v3_list_investigation_conversations**](InvestigationsApi.md#v3_list_investigation_conversations) | **GET** /v3/investigations/{investigation_id}/conversations | List the conversations of an investigation.
+[**v3_list_investigation_events**](InvestigationsApi.md#v3_list_investigation_events) | **GET** /v3/investigations/{investigation_id}/events | List an investigation&#39;s events.
 [**v3_list_investigation_evidence**](InvestigationsApi.md#v3_list_investigation_evidence) | **GET** /v3/investigations/{investigation_id}/evidence | List the evidence of an investigation.
 [**v3_list_investigation_findings**](InvestigationsApi.md#v3_list_investigation_findings) | **GET** /v3/investigations/{investigation_id}/findings | List the findings of an investigation.
 [**v3_list_investigation_spend**](InvestigationsApi.md#v3_list_investigation_spend) | **GET** /v3/investigations/{investigation_id}/spend | List what an investigation spent.
 [**v3_list_investigations**](InvestigationsApi.md#v3_list_investigations) | **GET** /v3/investigations | List investigations.
 [**v3_patch_investigation**](InvestigationsApi.md#v3_patch_investigation) | **PATCH** /v3/investigations/{investigation_id} | Update an investigation.
+[**v3_queue_investigation_export**](InvestigationsApi.md#v3_queue_investigation_export) | **POST** /v3/investigations/{investigation_id}:export | Start exporting an investigation.
 [**v3_set_investigation_budget**](InvestigationsApi.md#v3_set_investigation_budget) | **PUT** /v3/investigations/{investigation_id}/budget | Set the budget of an investigation.
 [**v3_upload_investigation_evidence**](InvestigationsApi.md#v3_upload_investigation_evidence) | **POST** /v3/investigations/{investigation_id}/evidence | Upload a file as evidence of an investigation.
+[**v3_websocket**](InvestigationsApi.md#v3_websocket) | **GET** /v3/ws | Open the WebSocket.
 
 
 # **v3_analyse_investigation_evidence**
@@ -28,7 +35,7 @@ Method | HTTP request | Description
 
 Analyse a file held as evidence of an investigation.
 
-Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. The server always adds an unpack attempt and uses the current model. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless `analysis_scope` says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.
+Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. An unpack is always run too, and anything it unpacks is added as evidence under this one. The current model is used. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless `analysis_scope` says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.
 
 **Error codes:**
 - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
@@ -320,7 +327,7 @@ Name | Type | Description  | Notes
 
 Delete an investigation.
 
-Deletes an investigation and its links to analyses. The analyses themselves are not deleted. Only the owner can delete an investigation.
+Deletes an investigation with its evidence, findings and conversations. The analyses it held are not deleted. Only the owner can delete an investigation.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -410,7 +417,7 @@ void (empty response body)
 
 Remove a piece of evidence from an investigation.
 
-Takes an analysis or file out of the investigation. The analysis and the file's stored content are not deleted. Findings that cite the evidence are kept and no longer refer to it. Only the owner can remove evidence.
+Takes an analysis or file out of the investigation, together with any evidence derived from it, such as the files extracted from an archive. Analyses are not deleted. Findings that cite removed evidence are kept and no longer refer to it. Only the owner can remove evidence.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -502,7 +509,7 @@ void (empty response body)
 
 Download a piece of evidence of an investigation.
 
-Streams the evidence's content as a zip protected with the password `infected`, holding one entry named after the file or the analysis's binary. A file can be downloaded by anyone who can see the investigation. An analysis's binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.
+Streams the evidence's content as a zip protected with the password `infected`, holding one entry named after the file or the analysis's binary. Evidence that holds a file, analysed or not, can be downloaded by anyone who can see the investigation. Any other analysis's binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -589,6 +596,195 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **v3_download_investigation_export**
+> v3_download_investigation_export(investigation_id, task_id)
+
+Download an investigation export.
+
+Downloads a finished export as `investigation-{investigation_id}.zip`, protected with the password `infected`. Returns 404 if the export isn't finished, isn't yours or is no longer available; start the export again if it is gone.
+
+**Error codes:**
+- `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.InvestigationsApi(api_client)
+    investigation_id = 56 # int | 
+    task_id = 'task_id_example' # str | Task ID returned by starting the export
+
+    try:
+        # Download an investigation export.
+        api_instance.v3_download_investigation_export(investigation_id, task_id)
+    except Exception as e:
+        print("Exception when calling InvestigationsApi->v3_download_investigation_export: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigation_id** | **int**|  | 
+ **task_id** | **str**| Task ID returned by starting the export | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **v3_extract_investigation_evidence**
+> v3_extract_investigation_evidence(investigation_id, evidence_id, extract_evidence_input_body=extract_evidence_input_body)
+
+Extract an archive held as evidence of an investigation.
+
+Starts extracting a .zip, .7z, .rar, .tar, .tgz, .tar.gz, .tar.xz or .tar.bz2 archive held as evidence and returns at once, setting the evidence's `extraction_status` to EXTRACTING. Each file inside, including those in nested archives, is added as file evidence under the archive; files it already has are not added again. An archive with over 500 files, or a file over the evidence size limit, adds nothing and ends TOO_LARGE. Give `password` for an archive that needs one; without it, the archive is tried with no password and then with the password `infected`. When it ends, `extraction_status` says how it went and you receive an INVESTIGATION.EVIDENCE_UPDATED notification. An archive can be extracted again whatever its status, except while it is being extracted. Only the owner can extract evidence, and only evidence with `can_extract` set.
+
+**Error codes:**
+- `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+- `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+- `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.extract_evidence_input_body import ExtractEvidenceInputBody
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.InvestigationsApi(api_client)
+    investigation_id = 56 # int | 
+    evidence_id = 56 # int | 
+    extract_evidence_input_body = revengai.ExtractEvidenceInputBody() # ExtractEvidenceInputBody |  (optional)
+
+    try:
+        # Extract an archive held as evidence of an investigation.
+        api_instance.v3_extract_investigation_evidence(investigation_id, evidence_id, extract_evidence_input_body=extract_evidence_input_body)
+    except Exception as e:
+        print("Exception when calling InvestigationsApi->v3_extract_investigation_evidence: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigation_id** | **int**|  | 
+ **evidence_id** | **int**|  | 
+ **extract_evidence_input_body** | [**ExtractEvidenceInputBody**](ExtractEvidenceInputBody.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted |  -  |
+**400** | Bad Request |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**409** | Conflict |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **v3_get_investigation**
 > GetInvestigationOutputBody v3_get_investigation(investigation_id)
 
@@ -659,6 +855,190 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetInvestigationOutputBody**](GetInvestigationOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **v3_get_investigation_evidence**
+> EvidenceBody v3_get_investigation_evidence(investigation_id, evidence_id)
+
+Get one piece of evidence of an investigation.
+
+Returns one analysis or file held as evidence by the investigation, as the evidence list shows it. Visible to anyone who can see the investigation. Evidence that holds only a deleted analysis is not found.
+
+**Error codes:**
+- `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.evidence_body import EvidenceBody
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.InvestigationsApi(api_client)
+    investigation_id = 56 # int | 
+    evidence_id = 56 # int | 
+
+    try:
+        # Get one piece of evidence of an investigation.
+        api_response = api_instance.v3_get_investigation_evidence(investigation_id, evidence_id)
+        print("The response of InvestigationsApi->v3_get_investigation_evidence:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InvestigationsApi->v3_get_investigation_evidence: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigation_id** | **int**|  | 
+ **evidence_id** | **int**|  | 
+
+### Return type
+
+[**EvidenceBody**](EvidenceBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **v3_get_investigation_export_operation**
+> OperationInvestigationExportMetadataInvestigationExportResult v3_get_investigation_export_operation(task_id)
+
+Get an investigation export operation.
+
+Returns the state of an export you started. `done` is the only readiness signal: while false, poll again; once true, exactly one of `response` or `error` is set. Returns 404 for an export that isn't yours or is no longer available; start the export again in that case.
+
+**Error codes:**
+- `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.operation_investigation_export_metadata_investigation_export_result import OperationInvestigationExportMetadataInvestigationExportResult
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.InvestigationsApi(api_client)
+    task_id = 'task_id_example' # str | Task ID returned by starting the export
+
+    try:
+        # Get an investigation export operation.
+        api_response = api_instance.v3_get_investigation_export_operation(task_id)
+        print("The response of InvestigationsApi->v3_get_investigation_export_operation:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InvestigationsApi->v3_get_investigation_export_operation: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **task_id** | **str**| Task ID returned by starting the export | 
+
+### Return type
+
+[**OperationInvestigationExportMetadataInvestigationExportResult**](OperationInvestigationExportMetadataInvestigationExportResult.md)
 
 ### Authorization
 
@@ -950,6 +1330,102 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ListConversationsOutputBody**](ListConversationsOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **v3_list_investigation_events**
+> ListEventsOutputBody v3_list_investigation_events(investigation_id, after=after, limit=limit)
+
+List an investigation's events.
+
+Lists the events of an investigation with a seq greater than after, in ascending seq. Events about analyses you can't see are left out, so seq can have gaps. Follow next_after to page through the rest; it is absent on the last page.
+
+**Error codes:**
+- `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+- `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.list_events_output_body import ListEventsOutputBody
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.InvestigationsApi(api_client)
+    investigation_id = 56 # int | 
+    after = 0 # int | Return events with a seq greater than this. Pass the previous page's next_after; 0 starts at the first event. (optional) (default to 0)
+    limit = 100 # int | Most events to return. (optional) (default to 100)
+
+    try:
+        # List an investigation's events.
+        api_response = api_instance.v3_list_investigation_events(investigation_id, after=after, limit=limit)
+        print("The response of InvestigationsApi->v3_list_investigation_events:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InvestigationsApi->v3_list_investigation_events: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigation_id** | **int**|  | 
+ **after** | **int**| Return events with a seq greater than this. Pass the previous page&#39;s next_after; 0 starts at the first event. | [optional] [default to 0]
+ **limit** | **int**| Most events to return. | [optional] [default to 100]
+
+### Return type
+
+[**ListEventsOutputBody**](ListEventsOutputBody.md)
 
 ### Authorization
 
@@ -1461,6 +1937,97 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **v3_queue_investigation_export**
+> OperationInvestigationExportMetadataInvestigationExportResult v3_queue_investigation_export(investigation_id)
+
+Start exporting an investigation.
+
+Starts preparing the investigation's export in the background and returns the operation to poll for it. The export is one zip protected with the password `infected`. It holds the evidence you can download, a PDF report for each analysis when your plan includes PDF reports, a transcript of each of the investigation's chats and a summary of them. Poll `GET /v3/{name}` with the returned operation's `name` until `done` is true, then download the zip from `GET /v3/investigations/{investigation_id}/export/{task_id}`. Starting again while your export of the investigation is still being prepared returns the same operation.
+
+**Error codes:**
+- `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.operation_investigation_export_metadata_investigation_export_result import OperationInvestigationExportMetadataInvestigationExportResult
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.InvestigationsApi(api_client)
+    investigation_id = 56 # int | 
+
+    try:
+        # Start exporting an investigation.
+        api_response = api_instance.v3_queue_investigation_export(investigation_id)
+        print("The response of InvestigationsApi->v3_queue_investigation_export:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InvestigationsApi->v3_queue_investigation_export: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigation_id** | **int**|  | 
+
+### Return type
+
+[**OperationInvestigationExportMetadataInvestigationExportResult**](OperationInvestigationExportMetadataInvestigationExportResult.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **v3_set_investigation_budget**
 > BudgetBody v3_set_investigation_budget(investigation_id, set_budget_input_body)
 
@@ -1563,7 +2130,7 @@ Name | Type | Description  | Notes
 
 Upload a file as evidence of an investigation.
 
-Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The server hashes the file and detects its media type. The same content can be added again, each time as new evidence. Only the owner can upload evidence.
+Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The response gives the file's SHA-256 and media type. The same content can be added again, each time as new evidence. An archive with `can_extract` set starts extracting straight away, as with POST /v3/investigations/{investigation_id}/evidence/{evidence_id}/extract, and is returned with `extraction_status` EXTRACTING, or FAILED if its extraction could not start. Only the owner can upload evidence.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -1655,6 +2222,93 @@ Name | Type | Description  | Notes
 **413** | Request Entity Too Large |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **v3_websocket**
+> v3_websocket(ws_client_message=ws_client_message)
+
+Open the WebSocket.
+
+Opens the caller's WebSocket. This operation only documents the frames: the endpoint is a WebSocket upgrade, so the request body is the set of frames a client sends and the 101 response the set of frames the server sends about investigation subscriptions.
+
+On connect the server sends `{"type":"auth_success"}`, then forwards the caller's notifications as they happen (`uuid`, `timestamp`, `event`, `data`). Neither is part of the documented unions.
+
+`subscribe` sends every event of the investigation after `after_seq` in ascending seq, then `subscribed`, then each new event once as it happens. A connection holds at most 10 subscriptions. On reconnect, subscribe again with the last seq received.
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.ws_client_message import WSClientMessage
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.InvestigationsApi(api_client)
+    ws_client_message = revengai.WSClientMessage() # WSClientMessage |  (optional)
+
+    try:
+        # Open the WebSocket.
+        api_instance.v3_websocket(ws_client_message=ws_client_message)
+    except Exception as e:
+        print("Exception when calling InvestigationsApi->v3_websocket: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ws_client_message** | [**WSClientMessage**](WSClientMessage.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**101** | Switching Protocols |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -19,7 +19,10 @@ Method | HTTP request | Description
 [**v3_get_binary_externals**](BinariesApi.md#v3_get_binary_externals) | **GET** /v3/binaries/{binary_id}/externals | Get third-party threat-intel lookups for a binary.
 [**v3_get_binary_related**](BinariesApi.md#v3_get_binary_related) | **GET** /v3/binaries/{binary_id}/related | Get the binaries related to this one by unpacking.
 [**v3_get_binary_related_status**](BinariesApi.md#v3_get_binary_related_status) | **GET** /v3/binaries/{binary_id}/related/status | Get the archive-unpacking status for a binary.
+[**v3_list_libraries**](BinariesApi.md#v3_list_libraries) | **GET** /v3/libraries | Look up the libraries of binaries in the RevEng.AI library corpus.
 [**v3_list_malware_families**](BinariesApi.md#v3_list_malware_families) | **GET** /v3/malware-families | Look up the malware families of binaries in the RevEng.AI malware corpus.
+[**v3_list_top_libraries**](BinariesApi.md#v3_list_top_libraries) | **GET** /v3/libraries/top | List the libraries most matched in the last 7 days.
+[**v3_list_top_malware_families**](BinariesApi.md#v3_list_top_malware_families) | **GET** /v3/malware-families/top | List the malware families most matched in the last 7 days.
 [**v3_search_binaries**](BinariesApi.md#v3_search_binaries) | **GET** /v3/binaries | Search binaries
 [**v3_upload_file**](BinariesApi.md#v3_upload_file) | **POST** /v3/upload | Upload a file.
 
@@ -200,7 +203,6 @@ Returns structured metadata extracted by the additional-details pipeline for the
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
 ### Example
 
@@ -277,7 +279,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
@@ -377,7 +378,6 @@ Returns the status of the additional-details extraction task. One of `UNINITIALI
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
 ### Example
 
@@ -454,7 +454,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
@@ -887,7 +886,7 @@ Name | Type | Description  | Notes
 
 Download a binary as a password-protected zip.
 
-Streams the binary's uploaded file back as a zip archive, encrypted with a fixed password (`infected`) that deters antivirus scanning in transit rather than protecting confidentiality. Only the binary's owner, or an admin/superadmin, may download it; an internally-managed account's binary can only be downloaded by a superadmin.
+Streams the binary's uploaded file back as a zip archive, encrypted with a fixed password (`infected`) that deters antivirus scanning in transit rather than protecting confidentiality. Callers who cannot read the binary get 404, as if it did not exist. Of those who can read it, only its owner or an admin/superadmin may download it; an internally-managed account's binary can only be downloaded by a superadmin.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -981,7 +980,6 @@ Returns the signatures Detect It Easy recognised in the binary — packers, comp
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
 ### Example
 
@@ -1058,7 +1056,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
@@ -1074,7 +1071,6 @@ Returns VirusTotal and MalwareBazaar lookup results for the binary's content has
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
 ### Example
 
@@ -1151,7 +1147,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
@@ -1167,7 +1162,6 @@ Returns the binaries unpacked out of this one, and the archive it came out of wh
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
 ### Example
 
@@ -1244,7 +1238,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
@@ -1260,7 +1253,6 @@ Returns the status of the task that unpacks an archive into its contents, which 
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
-- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
 
 ### Example
 
@@ -1337,8 +1329,94 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**403** | Forbidden |  -  |
 **404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **v3_list_libraries**
+> ListLibrariesOutputBody v3_list_libraries(binary_ids)
+
+Look up the libraries of binaries in the RevEng.AI library corpus.
+
+Returns the library of each given binary that belongs to the RevEng.AI library corpus, with every corpus binary of that library. Library names are derived from binary names: lowercased, without directory, extension (`.dll`, `.so`, …), version or platform tags, with underscores as hyphens. Binaries outside the corpus are ignored.
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.list_libraries_output_body import ListLibrariesOutputBody
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.BinariesApi(api_client)
+    binary_ids = [56] # List[int] | Binaries to look up, typically those a function-matching run found in the library corpus.
+
+    try:
+        # Look up the libraries of binaries in the RevEng.AI library corpus.
+        api_response = api_instance.v3_list_libraries(binary_ids)
+        print("The response of BinariesApi->v3_list_libraries:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BinariesApi->v3_list_libraries: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **binary_ids** | [**List[int]**](int.md)| Binaries to look up, typically those a function-matching run found in the library corpus. | 
+
+### Return type
+
+[**ListLibrariesOutputBody**](ListLibrariesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
 
@@ -1349,7 +1427,7 @@ Name | Type | Description  | Notes
 
 Look up the malware families of binaries in the RevEng.AI malware corpus.
 
-Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Family names are lowercase without punctuation, with known aliases merged. Binaries outside the corpus or without a family are ignored.
+Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Families come from the tag each corpus binary was ingested with. Binaries outside the corpus or without a family are ignored.
 
 ### Example
 
@@ -1431,12 +1509,186 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **v3_list_top_libraries**
+> ListTopLibrariesOutputBody v3_list_top_libraries(limit=limit)
+
+List the libraries most matched in the last 7 days.
+
+Ranks the libraries of the RevEng.AI library corpus by how many analyses' function matching found them in the last 7 days, counting each analysis once per library and only matches in the "match" confidence band or above. Analyses of library corpus binaries do not count. Figures are recomputed daily; `computed_at` says when, and is null when no library has matches.
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.list_top_libraries_output_body import ListTopLibrariesOutputBody
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.BinariesApi(api_client)
+    limit = 8 # int | Number of families to return. (optional) (default to 8)
+
+    try:
+        # List the libraries most matched in the last 7 days.
+        api_response = api_instance.v3_list_top_libraries(limit=limit)
+        print("The response of BinariesApi->v3_list_top_libraries:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BinariesApi->v3_list_top_libraries: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int**| Number of families to return. | [optional] [default to 8]
+
+### Return type
+
+[**ListTopLibrariesOutputBody**](ListTopLibrariesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **v3_list_top_malware_families**
+> ListTopFamiliesOutputBody v3_list_top_malware_families(limit=limit)
+
+List the malware families most matched in the last 7 days.
+
+Ranks the families of the RevEng.AI malware corpus by how many analyses' function matching found them in the last 7 days, counting each analysis once per family and only matches in the "match" confidence band or above. Analyses of malware corpus binaries do not count. Figures are recomputed daily; `computed_at` says when, and is null when no family has matches.
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.list_top_families_output_body import ListTopFamiliesOutputBody
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.BinariesApi(api_client)
+    limit = 8 # int | Number of families to return. (optional) (default to 8)
+
+    try:
+        # List the malware families most matched in the last 7 days.
+        api_response = api_instance.v3_list_top_malware_families(limit=limit)
+        print("The response of BinariesApi->v3_list_top_malware_families:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling BinariesApi->v3_list_top_malware_families: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int**| Number of families to return. | [optional] [default to 8]
+
+### Return type
+
+[**ListTopFamiliesOutputBody**](ListTopFamiliesOutputBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **v3_search_binaries**
-> SearchBinariesOutputBody v3_search_binaries(partial_name=partial_name, partial_sha256=partial_sha256, tags=tags, model_name=model_name, user_files_only=user_files_only, exclude_binary_id=exclude_binary_id, user_ids=user_ids, limit=limit, offset=offset)
+> SearchBinariesOutputBody v3_search_binaries(partial_name=partial_name, exact_name=exact_name, partial_sha256=partial_sha256, tags=tags, model_name=model_name, user_files_only=user_files_only, exclude_binary_id=exclude_binary_id, user_ids=user_ids, limit=limit, offset=offset)
 
 Search binaries
 
-Searches for binaries visible to the caller. At least one of partial_name, partial_sha256, tags, or model_name must be provided.
+Searches for binaries visible to the caller. At least one of partial_name, exact_name, partial_sha256, tags, or model_name must be provided.
 
 **Error codes:**
 - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
@@ -1479,6 +1731,7 @@ with revengai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = revengai.BinariesApi(api_client)
     partial_name = 'partial_name_example' # str | Partial or full binary name to search for (optional)
+    exact_name = 'exact_name_example' # str | Full binary name to match, ignoring case (optional)
     partial_sha256 = 'partial_sha256_example' # str | Partial or full SHA-256 hash to search for (optional)
     tags = ['tags_example'] # List[Optional[str]] | Restrict results to binaries carrying at least one of these tags (optional)
     model_name = 'model_name_example' # str | Restrict results to binaries analysed with this model (optional)
@@ -1490,7 +1743,7 @@ with revengai.ApiClient(configuration) as api_client:
 
     try:
         # Search binaries
-        api_response = api_instance.v3_search_binaries(partial_name=partial_name, partial_sha256=partial_sha256, tags=tags, model_name=model_name, user_files_only=user_files_only, exclude_binary_id=exclude_binary_id, user_ids=user_ids, limit=limit, offset=offset)
+        api_response = api_instance.v3_search_binaries(partial_name=partial_name, exact_name=exact_name, partial_sha256=partial_sha256, tags=tags, model_name=model_name, user_files_only=user_files_only, exclude_binary_id=exclude_binary_id, user_ids=user_ids, limit=limit, offset=offset)
         print("The response of BinariesApi->v3_search_binaries:\n")
         pprint(api_response)
     except Exception as e:
@@ -1505,6 +1758,7 @@ with revengai.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **partial_name** | **str**| Partial or full binary name to search for | [optional] 
+ **exact_name** | **str**| Full binary name to match, ignoring case | [optional] 
  **partial_sha256** | **str**| Partial or full SHA-256 hash to search for | [optional] 
  **tags** | [**List[Optional[str]]**](str.md)| Restrict results to binaries carrying at least one of these tags | [optional] 
  **model_name** | **str**| Restrict results to binaries analysed with this model | [optional] 

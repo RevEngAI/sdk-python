@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **budget** | [**BudgetBody**](BudgetBody.md) |  | 
 **case_type** | **str** |  | 
 **created_at** | **datetime** |  | 
+**head_seq** | **int** | Highest seq of the investigation&#39;s event stream, or 0 when it has none. Subscribe to live events after it. | 
 **investigation_id** | **int** |  | 
 **name** | **str** |  | 
 **owner_id** | **int** |  | 

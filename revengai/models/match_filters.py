@@ -18,6 +18,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,12 +31,13 @@ class MatchFilters(BaseModel):
     collection_ids: Optional[List[StrictInt]] = Field(default=None, description="Restrict the candidate pool to binaries in these collection IDs.")
     debug: Optional[StrictBool] = Field(default=None, description="Restrict matches to candidates with auto/system debug symbols. Multi-platform models only; rejected for single-architecture models.")
     debug_types: Optional[List[Optional[StrictStr]]] = Field(default=None, description="Restrict matches to candidates with these debug source types. Accepted: SYSTEM, USER.")
+    function_group_ids: Optional[Annotated[List[StrictInt], Field(max_length=100)]] = Field(default=None, description="Restrict the candidate pool to functions in any of these function groups of yours. A group that is empty, missing or not yours matches nothing. A request with function groups is never served from an earlier run.")
     function_ids: Optional[List[StrictInt]] = Field(default=None, description="Restrict the candidate pool to these function IDs.")
     include_user_debug: Optional[StrictBool] = Field(default=None, description="When debug is set, also match user-named functions (not only auto/system debug). No effect unless debug is true.")
     platforms: Optional[List[StrictStr]] = Field(default=None, description="Restrict matches to candidates whose binary was detected as one of these platforms. Matches all platforms if omitted; a binary whose detection has not run is never matched by a non-empty filter.")
     user_ids: Optional[List[StrictInt]] = Field(default=None, description="Restrict the candidate pool to functions owned by these user IDs.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["architectures", "binary_ids", "collection_ids", "debug", "debug_types", "function_ids", "include_user_debug", "platforms", "user_ids"]
+    __properties: ClassVar[List[str]] = ["architectures", "binary_ids", "collection_ids", "debug", "debug_types", "function_group_ids", "function_ids", "include_user_debug", "platforms", "user_ids"]
 
     @field_validator('architectures')
     def architectures_validate_enum(cls, value):
@@ -125,6 +127,11 @@ class MatchFilters(BaseModel):
         if self.debug_types is None and "debug_types" in self.model_fields_set:
             _dict['debug_types'] = None
 
+        # set to None if function_group_ids (nullable) is None
+        # and model_fields_set contains the field
+        if self.function_group_ids is None and "function_group_ids" in self.model_fields_set:
+            _dict['function_group_ids'] = None
+
         # set to None if function_ids (nullable) is None
         # and model_fields_set contains the field
         if self.function_ids is None and "function_ids" in self.model_fields_set:
@@ -157,6 +164,7 @@ class MatchFilters(BaseModel):
             "collection_ids": obj.get("collection_ids"),
             "debug": obj.get("debug"),
             "debug_types": obj.get("debug_types"),
+            "function_group_ids": obj.get("function_group_ids"),
             "function_ids": obj.get("function_ids"),
             "include_user_debug": obj.get("include_user_debug"),
             "platforms": obj.get("platforms"),

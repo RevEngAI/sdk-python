@@ -28,22 +28,46 @@ class EvidenceBody(BaseModel):
     """ # noqa: E501
     added_at: datetime
     analysis_id: Optional[StrictInt] = Field(default=None, description="The analysis held. Set for an analysis.")
+    can_extract: Optional[StrictBool] = Field(default=None, description="Whether the file is an archive that can be extracted into its files. Describes the file only, not the reader's access. Set whenever the evidence holds a file.")
     can_sandbox_analyse: Optional[StrictBool] = Field(default=None, description="Whether the file's format can be run in the Windows sandbox. Describes the file only, not the reader's plan or access. Set for a file in the evidence list that is not being read as an analysis.")
     can_static_analyse: Optional[StrictBool] = Field(default=None, description="Whether the file's format can be statically analysed. Describes the file only, not the reader's plan or access. Set for a file in the evidence list that is not being read as an analysis.")
     evidence_id: StrictInt
     evidence_type: StrictStr
+    extraction_status: Optional[StrictStr] = Field(default=None, description="How the latest extraction of the archive went: EXTRACTING while it runs, EXTRACTED once its files are added, or why it stopped: PASSWORD_REQUIRED (no password opened it), UNSUPPORTED (not an archive that can be read), TOO_LARGE (over 500 files, a file over the evidence size limit, or too large once unpacked), each adding no files, or FAILED, which may have added some. Set once the archive has started extracting.")
     mime: Optional[StrictStr] = Field(default=None, description="Media type of the file. Set whenever the evidence holds a file.")
     name: StrictStr = Field(description="The name a file was added under, which it keeps once analysed, or else the binary's name for an analysis.")
+    parent_evidence_id: Optional[StrictInt] = Field(default=None, description="The evidence this was derived from, in the same investigation. Set only for derived evidence.")
+    relation_kind: Optional[StrictStr] = Field(default=None, description="How it was derived from its parent. Set whenever parent_evidence_id is.")
     sha256: Optional[StrictStr] = Field(default=None, description="SHA-256 of the file. Set whenever the evidence holds a file.")
     size_bytes: Optional[StrictInt] = Field(default=None, description="Size of the file. Set whenever the evidence holds a file.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["added_at", "analysis_id", "can_sandbox_analyse", "can_static_analyse", "evidence_id", "evidence_type", "mime", "name", "sha256", "size_bytes"]
+    __properties: ClassVar[List[str]] = ["added_at", "analysis_id", "can_extract", "can_sandbox_analyse", "can_static_analyse", "evidence_id", "evidence_type", "extraction_status", "mime", "name", "parent_evidence_id", "relation_kind", "sha256", "size_bytes"]
 
     @field_validator('evidence_type')
     def evidence_type_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['ANALYSIS', 'FILE', 'unknown_default_open_api']):
             raise ValueError("must be one of enum values ('ANALYSIS', 'FILE', 'unknown_default_open_api')")
+        return value
+
+    @field_validator('extraction_status')
+    def extraction_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['EXTRACTING', 'EXTRACTED', 'PASSWORD_REQUIRED', 'UNSUPPORTED', 'TOO_LARGE', 'FAILED', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('EXTRACTING', 'EXTRACTED', 'PASSWORD_REQUIRED', 'UNSUPPORTED', 'TOO_LARGE', 'FAILED', 'unknown_default_open_api')")
+        return value
+
+    @field_validator('relation_kind')
+    def relation_kind_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['UNPACKED', 'ARCHIVE_MEMBER', 'SANDBOX_DROPPED', 'SANDBOX_MEMDUMP', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('UNPACKED', 'ARCHIVE_MEMBER', 'SANDBOX_DROPPED', 'SANDBOX_MEMDUMP', 'unknown_default_open_api')")
         return value
 
     model_config = ConfigDict(
@@ -106,12 +130,16 @@ class EvidenceBody(BaseModel):
         _obj = cls.model_validate({
             "added_at": obj.get("added_at"),
             "analysis_id": obj.get("analysis_id"),
+            "can_extract": obj.get("can_extract"),
             "can_sandbox_analyse": obj.get("can_sandbox_analyse"),
             "can_static_analyse": obj.get("can_static_analyse"),
             "evidence_id": obj.get("evidence_id"),
             "evidence_type": obj.get("evidence_type"),
+            "extraction_status": obj.get("extraction_status"),
             "mime": obj.get("mime"),
             "name": obj.get("name"),
+            "parent_evidence_id": obj.get("parent_evidence_id"),
+            "relation_kind": obj.get("relation_kind"),
             "sha256": obj.get("sha256"),
             "size_bytes": obj.get("size_bytes")
         })

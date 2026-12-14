@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**source_analysis_id** | **int** | ID of the analysis the source function belongs to, when it could be resolved. | [optional] 
 **updated_at** | **datetime** | When this version was written. Absent on a version that predates the recorded history. | [optional] 
 **updated_by** | [**HistoryActor**](HistoryActor.md) | Who wrote this version. Absent on a version that predates the recorded history. | [optional] 
 **value** | [**FunctionSignatureEntry**](FunctionSignatureEntry.md) | The signature as it stood in this version. | 

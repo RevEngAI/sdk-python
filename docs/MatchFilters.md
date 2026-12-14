@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **collection_ids** | **List[int]** | Restrict the candidate pool to binaries in these collection IDs. | [optional] 
 **debug** | **bool** | Restrict matches to candidates with auto/system debug symbols. Multi-platform models only; rejected for single-architecture models. | [optional] 
 **debug_types** | **List[Optional[str]]** | Restrict matches to candidates with these debug source types. Accepted: SYSTEM, USER. | [optional] 
+**function_group_ids** | **List[int]** | Restrict the candidate pool to functions in any of these function groups of yours. A group that is empty, missing or not yours matches nothing. A request with function groups is never served from an earlier run. | [optional] 
 **function_ids** | **List[int]** | Restrict the candidate pool to these function IDs. | [optional] 
 **include_user_debug** | **bool** | When debug is set, also match user-named functions (not only auto/system debug). No effect unless debug is true. | [optional] 
 **platforms** | **List[str]** | Restrict matches to candidates whose binary was detected as one of these platforms. Matches all platforms if omitted; a binary whose detection has not run is never matched by a non-empty filter. | [optional] 

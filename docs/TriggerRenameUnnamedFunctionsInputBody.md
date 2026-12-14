@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**limit** | **int** | Stop after this many functions. Omit to process every unnamed function in the analysis. | [optional] 
+**limit** | **int** | Stop after this many functions. Omit it by sending an empty object to process every unnamed function in the analysis. | [optional] 
 
 ## Example
 

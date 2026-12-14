@@ -32,14 +32,19 @@ class Example(BaseModel):
     binary_name: StrictStr = Field(description="Binary filename")
     binary_size: StrictInt = Field(description="Binary size in bytes")
     creation: datetime = Field(description="When the analysis was created")
+    detected_architecture: StrictStr = Field(description="Detected instruction-set architecture; empty when unavailable")
+    detected_binary_type: StrictStr = Field(description="Detected operating-system platform; empty when unavailable")
     is_owner: StrictBool = Field(description="True when the caller owns the analysis")
     model_id: StrictInt = Field(description="Model ID")
+    model_name: StrictStr = Field(description="Model name")
     sha_256_hash: StrictStr = Field(description="SHA-256 hash of the binary")
     status: StrictStr = Field(description="Analysis status")
+    supplied_architecture: StrictStr = Field(description="User-supplied instruction-set architecture; \"AUTO\" when not overridden")
+    supplied_binary_type: StrictStr = Field(description="User-supplied operating-system platform; \"AUTO\" when not overridden")
     tags: Optional[List[Optional[StrictStr]]] = Field(description="Tags associated with this binary")
     username: StrictStr = Field(description="Username of the analysis owner")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["analysis_id", "analysis_scope", "binary_id", "binary_name", "binary_size", "creation", "is_owner", "model_id", "sha_256_hash", "status", "tags", "username"]
+    __properties: ClassVar[List[str]] = ["analysis_id", "analysis_scope", "binary_id", "binary_name", "binary_size", "creation", "detected_architecture", "detected_binary_type", "is_owner", "model_id", "model_name", "sha_256_hash", "status", "supplied_architecture", "supplied_binary_type", "tags", "username"]
 
     @field_validator('analysis_scope')
     def analysis_scope_validate_enum(cls, value):
@@ -117,10 +122,15 @@ class Example(BaseModel):
             "binary_name": obj.get("binary_name"),
             "binary_size": obj.get("binary_size"),
             "creation": obj.get("creation"),
+            "detected_architecture": obj.get("detected_architecture"),
+            "detected_binary_type": obj.get("detected_binary_type"),
             "is_owner": obj.get("is_owner"),
             "model_id": obj.get("model_id"),
+            "model_name": obj.get("model_name"),
             "sha_256_hash": obj.get("sha_256_hash"),
             "status": obj.get("status"),
+            "supplied_architecture": obj.get("supplied_architecture"),
+            "supplied_binary_type": obj.get("supplied_binary_type"),
             "tags": obj.get("tags"),
             "username": obj.get("username")
         })
