@@ -6,8 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **failure_reason** | **str** |  | 
-**new** | **str** |  | 
-**old** | **str** |  | 
+**status** | **str** |  | 
 **task_name** | **str** |  | 
 
 ## Example

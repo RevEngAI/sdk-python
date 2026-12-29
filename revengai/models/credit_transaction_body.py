@@ -26,6 +26,7 @@ class CreditTransactionBody(BaseModel):
     """
     CreditTransactionBody
     """ # noqa: E501
+    agent_type: Optional[StrictStr] = Field(description="The agent an agent-run charge paid for, such as TRIAGE or SECRETS. Null for other kinds, and once the analysed binary has been purged")
     amount: Optional[StrictInt] = Field(description="Units charged or refunded (1000 units = 1 credit). Null for a set")
     analysis_deleted: StrictBool = Field(description="True when the analysis the charge paid for has been deleted, whether or not it has been purged yet")
     analysis_id: Optional[StrictInt] = Field(description="Analysis the charge paid for. Null for user-level charges and sets")
@@ -40,7 +41,7 @@ class CreditTransactionBody(BaseModel):
     refunded_at: Optional[datetime] = Field(description="When the charge was refunded. Null unless refunded")
     transaction_id: StrictInt = Field(description="Ledger entry ID. A refund carries the ID of the charge it refunds")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["amount", "analysis_deleted", "analysis_id", "analysis_name", "balance_after", "balance_before", "balance_change", "direction", "kind", "occurred_at", "refunded", "refunded_at", "transaction_id"]
+    __properties: ClassVar[List[str]] = ["agent_type", "amount", "analysis_deleted", "analysis_id", "analysis_name", "balance_after", "balance_before", "balance_change", "direction", "kind", "occurred_at", "refunded", "refunded_at", "transaction_id"]
 
     @field_validator('direction')
     def direction_validate_enum(cls, value):
@@ -52,8 +53,8 @@ class CreditTransactionBody(BaseModel):
     @field_validator('kind')
     def kind_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['binary-analysis', 'ai-decomp', 'agent-run', 'chat', 'opening-balance', 'signup-grant', 'admin-set', 'tier-reset', 'stripe-invoice', 'stripe-subscription', 'stripe-cancellation', 'unknown_default_open_api']):
-            raise ValueError("must be one of enum values ('binary-analysis', 'ai-decomp', 'agent-run', 'chat', 'opening-balance', 'signup-grant', 'admin-set', 'tier-reset', 'stripe-invoice', 'stripe-subscription', 'stripe-cancellation', 'unknown_default_open_api')")
+        if value not in set(['binary-analysis', 'ai-decomp', 'agent-run', 'chat', 'opening-balance', 'signup-grant', 'admin-set', 'tier-reset', 'stripe-invoice', 'stripe-subscription', 'stripe-cancellation', 'trial-grant', 'trial-end', 'unknown_default_open_api']):
+            raise ValueError("must be one of enum values ('binary-analysis', 'ai-decomp', 'agent-run', 'chat', 'opening-balance', 'signup-grant', 'admin-set', 'tier-reset', 'stripe-invoice', 'stripe-subscription', 'stripe-cancellation', 'trial-grant', 'trial-end', 'unknown_default_open_api')")
         return value
 
     model_config = ConfigDict(
@@ -102,6 +103,11 @@ class CreditTransactionBody(BaseModel):
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
 
+        # set to None if agent_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.agent_type is None and "agent_type" in self.model_fields_set:
+            _dict['agent_type'] = None
+
         # set to None if amount (nullable) is None
         # and model_fields_set contains the field
         if self.amount is None and "amount" in self.model_fields_set:
@@ -149,6 +155,7 @@ class CreditTransactionBody(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "agent_type": obj.get("agent_type"),
             "amount": obj.get("amount"),
             "analysis_deleted": obj.get("analysis_deleted"),
             "analysis_id": obj.get("analysis_id"),

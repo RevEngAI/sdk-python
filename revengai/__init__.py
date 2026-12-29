@@ -13,7 +13,7 @@
 """  # noqa: E501
 
 
-__version__ = "v5.0.0"
+__version__ = "v5.1.0"
 
 # Define package exports
 __all__ = [
@@ -59,9 +59,11 @@ __all__ = [
     "ActivityBody",
     "AddCalleeInputBody",
     "AddCollectionBinariesInputBody",
+    "AddIOCInputBody",
     "AddIssuerDomainInputBody",
     "AddOwnerInputBody",
     "AddTeamMemberInputBody",
+    "AddTrialMembersInputBody",
     "AddUserStringInputBody",
     "AddUserStringToFunctionInputBody",
     "AdditionalDetailsStatusResponse",
@@ -79,6 +81,7 @@ __all__ = [
     "AgentStatusCountsBody",
     "AgentWorkflowUsageOutputBody",
     "AiDecompilationRating",
+    "AllAnalysesRecordBody",
     "AnalyseEvidenceOperation",
     "AnalyseEvidenceRequest",
     "AnalysisAccessBody",
@@ -100,6 +103,7 @@ __all__ = [
     "AnalysisFunctionEntry",
     "AnalysisFunctionMapping",
     "AnalysisFunctionsList",
+    "AnalysisIOC",
     "AnalysisLogEntry",
     "AnalysisLogMessage",
     "AnalysisLogs",
@@ -237,6 +241,18 @@ __all__ = [
     "Capability",
     "CapabilityEntry",
     "CapabilityImplementation",
+    "ChangeTrialEndsAtInputBody",
+    "ChatDelta",
+    "ChatMessageData",
+    "ChatMessageEvent",
+    "ChatRunData",
+    "ChatRunEvent",
+    "ChatToolCallData",
+    "ChatToolCallEvent",
+    "ChatToolConfirmationData",
+    "ChatToolConfirmationEvent",
+    "ChatToolResultData",
+    "ChatToolResultEvent",
     "ChildBinariesResponse",
     "CodeSignatureModel",
     "CollectionBinariesUpdateRequest",
@@ -391,12 +407,20 @@ __all__ = [
     "EventTOOLCALLPROGRESS",
     "EventTOOLCALLRESULT",
     "EventTOOLCALLSTART",
+    "EventTOOLCONFIRMATIONANSWERED",
     "EventTOOLCONFIRMATIONREQUIRED",
     "EventTypesApplied",
     "EventTypesSuggested",
     "EventWarning",
+    "EvidenceAddedEvent",
+    "EvidenceAnalysisAttachedEvent",
     "EvidenceBody",
     "EvidenceEffect",
+    "EvidenceExtractionChangedData",
+    "EvidenceExtractionChangedEvent",
+    "EvidenceRemovedEvent",
+    "EvidenceRenamedData",
+    "EvidenceRenamedEvent",
     "EvidenceSandboxConfig",
     "EvidenceStrength",
     "Example",
@@ -431,6 +455,8 @@ __all__ = [
     "FilesystemVerification",
     "Filters",
     "Finding",
+    "FindingAddedData",
+    "FindingAddedEvent",
     "FindingBody",
     "FindingCountsBody",
     "FindingEvidenceInner",
@@ -547,6 +573,7 @@ __all__ = [
     "LineAttributionsData",
     "ListAccessRulesOutputBody",
     "ListAgentRunsOutputBody",
+    "ListAllAnalysesOutputBody",
     "ListAnalysesOutputBody",
     "ListAnalysisDataTypesOutputBody",
     "ListAnalysisFunctionsOutputBody",
@@ -567,6 +594,7 @@ __all__ = [
     "ListFunctionSignaturesOutputBody",
     "ListFunctionStringsOutputBody",
     "ListGlobalFunctionsOutputBody",
+    "ListIOCsOutputBody",
     "ListImportedFunctionsOutputBody",
     "ListInvestigationsOutputBody",
     "ListLibrariesOutputBody",
@@ -579,8 +607,11 @@ __all__ = [
     "ListTeamsOutputBody",
     "ListTopFamiliesOutputBody",
     "ListTopLibrariesOutputBody",
+    "ListTrialsOutputBody",
     "ListUserCreditTransactionsOutputBody",
     "ListUsersOutputBody",
+    "ListedTeam",
+    "LiveMessage",
     "LocationOutputBody",
     "Logs",
     "LookupAnalysisByBinaryIDOutputBody",
@@ -655,6 +686,7 @@ __all__ = [
     "PatchCollectionTagsInputBody",
     "PatchCollectionTagsOutputBody",
     "PatchCommentBody",
+    "PatchEvidenceInputBody",
     "PatchInvestigationInputBody",
     "PcapBodyInfo",
     "Permissions",
@@ -738,6 +770,8 @@ __all__ = [
     "SSOProvidersOutputBody",
     "SandboxConfig",
     "SandboxOptions",
+    "SandboxRunUpdatedData",
+    "SandboxRunUpdatedEvent",
     "SandboxStartMethod",
     "SandboxTimeout",
     "ScheduledTaskEntry",
@@ -789,11 +823,13 @@ __all__ = [
     "SseEventToolCallProgressData",
     "SseEventToolCallResultData",
     "SseEventToolCallStartData",
+    "SseEventToolConfirmationAnsweredData",
     "SseEventToolConfirmationRequiredData",
     "StartBatchMatchingInputBody",
     "StartMatchingForAnalysisInputBody",
     "StartMatchingForFunctionsInputBody",
     "StartMatchingOutputBody",
+    "StartTrialInputBody",
     "StartupInfo",
     "Status",
     "StatusBody",
@@ -850,6 +886,7 @@ __all__ = [
     "ToolCallProgressData",
     "ToolCallResultData",
     "ToolCallStartData",
+    "ToolConfirmationAnsweredData",
     "ToolConfirmationRequiredData",
     "TopFamily",
     "TraceTruncationResult",
@@ -857,6 +894,10 @@ __all__ = [
     "TriageFunctionResponse",
     "TriageReportResponse",
     "TriageResult",
+    "Trial",
+    "TrialMember",
+    "TrialSummary",
+    "TrialWithMembers",
     "TriggerCryptoScanInputBody",
     "TriggerExecutionExplainInputBody",
     "TriggerExecutionScanInputBody",
@@ -887,6 +928,7 @@ __all__ = [
     "UpdateEnumDataType",
     "UpdateFunctionDataType",
     "UpdateFunctionSignatureInputBody",
+    "UpdateIOCInputBody",
     "UpdateIssuerInputBody",
     "UpdateOrganisationInputBody",
     "UpdatePasswordInputBody",
@@ -979,9 +1021,11 @@ from revengai.models.access_rule_body import AccessRuleBody as AccessRuleBody
 from revengai.models.activity_body import ActivityBody as ActivityBody
 from revengai.models.add_callee_input_body import AddCalleeInputBody as AddCalleeInputBody
 from revengai.models.add_collection_binaries_input_body import AddCollectionBinariesInputBody as AddCollectionBinariesInputBody
+from revengai.models.add_ioc_input_body import AddIOCInputBody as AddIOCInputBody
 from revengai.models.add_issuer_domain_input_body import AddIssuerDomainInputBody as AddIssuerDomainInputBody
 from revengai.models.add_owner_input_body import AddOwnerInputBody as AddOwnerInputBody
 from revengai.models.add_team_member_input_body import AddTeamMemberInputBody as AddTeamMemberInputBody
+from revengai.models.add_trial_members_input_body import AddTrialMembersInputBody as AddTrialMembersInputBody
 from revengai.models.add_user_string_input_body import AddUserStringInputBody as AddUserStringInputBody
 from revengai.models.add_user_string_to_function_input_body import AddUserStringToFunctionInputBody as AddUserStringToFunctionInputBody
 from revengai.models.additional_details_status_response import AdditionalDetailsStatusResponse as AdditionalDetailsStatusResponse
@@ -999,6 +1043,7 @@ from revengai.models.agent_run_updated_event import AgentRunUpdatedEvent as Agen
 from revengai.models.agent_status_counts_body import AgentStatusCountsBody as AgentStatusCountsBody
 from revengai.models.agent_workflow_usage_output_body import AgentWorkflowUsageOutputBody as AgentWorkflowUsageOutputBody
 from revengai.models.ai_decompilation_rating import AiDecompilationRating as AiDecompilationRating
+from revengai.models.all_analyses_record_body import AllAnalysesRecordBody as AllAnalysesRecordBody
 from revengai.models.analyse_evidence_operation import AnalyseEvidenceOperation as AnalyseEvidenceOperation
 from revengai.models.analyse_evidence_request import AnalyseEvidenceRequest as AnalyseEvidenceRequest
 from revengai.models.analysis_access_body import AnalysisAccessBody as AnalysisAccessBody
@@ -1020,6 +1065,7 @@ from revengai.models.analysis_detail_response import AnalysisDetailResponse as A
 from revengai.models.analysis_function_entry import AnalysisFunctionEntry as AnalysisFunctionEntry
 from revengai.models.analysis_function_mapping import AnalysisFunctionMapping as AnalysisFunctionMapping
 from revengai.models.analysis_functions_list import AnalysisFunctionsList as AnalysisFunctionsList
+from revengai.models.analysis_ioc import AnalysisIOC as AnalysisIOC
 from revengai.models.analysis_log_entry import AnalysisLogEntry as AnalysisLogEntry
 from revengai.models.analysis_log_message import AnalysisLogMessage as AnalysisLogMessage
 from revengai.models.analysis_logs import AnalysisLogs as AnalysisLogs
@@ -1157,6 +1203,18 @@ from revengai.models.capabilities_result import CapabilitiesResult as Capabiliti
 from revengai.models.capability import Capability as Capability
 from revengai.models.capability_entry import CapabilityEntry as CapabilityEntry
 from revengai.models.capability_implementation import CapabilityImplementation as CapabilityImplementation
+from revengai.models.change_trial_ends_at_input_body import ChangeTrialEndsAtInputBody as ChangeTrialEndsAtInputBody
+from revengai.models.chat_delta import ChatDelta as ChatDelta
+from revengai.models.chat_message_data import ChatMessageData as ChatMessageData
+from revengai.models.chat_message_event import ChatMessageEvent as ChatMessageEvent
+from revengai.models.chat_run_data import ChatRunData as ChatRunData
+from revengai.models.chat_run_event import ChatRunEvent as ChatRunEvent
+from revengai.models.chat_tool_call_data import ChatToolCallData as ChatToolCallData
+from revengai.models.chat_tool_call_event import ChatToolCallEvent as ChatToolCallEvent
+from revengai.models.chat_tool_confirmation_data import ChatToolConfirmationData as ChatToolConfirmationData
+from revengai.models.chat_tool_confirmation_event import ChatToolConfirmationEvent as ChatToolConfirmationEvent
+from revengai.models.chat_tool_result_data import ChatToolResultData as ChatToolResultData
+from revengai.models.chat_tool_result_event import ChatToolResultEvent as ChatToolResultEvent
 from revengai.models.child_binaries_response import ChildBinariesResponse as ChildBinariesResponse
 from revengai.models.code_signature_model import CodeSignatureModel as CodeSignatureModel
 from revengai.models.collection_binaries_update_request import CollectionBinariesUpdateRequest as CollectionBinariesUpdateRequest
@@ -1311,12 +1369,20 @@ from revengai.models.event_toolcallend import EventTOOLCALLEND as EventTOOLCALLE
 from revengai.models.event_toolcallprogress import EventTOOLCALLPROGRESS as EventTOOLCALLPROGRESS
 from revengai.models.event_toolcallresult import EventTOOLCALLRESULT as EventTOOLCALLRESULT
 from revengai.models.event_toolcallstart import EventTOOLCALLSTART as EventTOOLCALLSTART
+from revengai.models.event_toolconfirmationanswered import EventTOOLCONFIRMATIONANSWERED as EventTOOLCONFIRMATIONANSWERED
 from revengai.models.event_toolconfirmationrequired import EventTOOLCONFIRMATIONREQUIRED as EventTOOLCONFIRMATIONREQUIRED
 from revengai.models.event_types_applied import EventTypesApplied as EventTypesApplied
 from revengai.models.event_types_suggested import EventTypesSuggested as EventTypesSuggested
 from revengai.models.event_warning import EventWarning as EventWarning
+from revengai.models.evidence_added_event import EvidenceAddedEvent as EvidenceAddedEvent
+from revengai.models.evidence_analysis_attached_event import EvidenceAnalysisAttachedEvent as EvidenceAnalysisAttachedEvent
 from revengai.models.evidence_body import EvidenceBody as EvidenceBody
 from revengai.models.evidence_effect import EvidenceEffect as EvidenceEffect
+from revengai.models.evidence_extraction_changed_data import EvidenceExtractionChangedData as EvidenceExtractionChangedData
+from revengai.models.evidence_extraction_changed_event import EvidenceExtractionChangedEvent as EvidenceExtractionChangedEvent
+from revengai.models.evidence_removed_event import EvidenceRemovedEvent as EvidenceRemovedEvent
+from revengai.models.evidence_renamed_data import EvidenceRenamedData as EvidenceRenamedData
+from revengai.models.evidence_renamed_event import EvidenceRenamedEvent as EvidenceRenamedEvent
 from revengai.models.evidence_sandbox_config import EvidenceSandboxConfig as EvidenceSandboxConfig
 from revengai.models.evidence_strength import EvidenceStrength as EvidenceStrength
 from revengai.models.example import Example as Example
@@ -1351,6 +1417,8 @@ from revengai.models.filesystem_scan_result import FilesystemScanResult as Files
 from revengai.models.filesystem_verification import FilesystemVerification as FilesystemVerification
 from revengai.models.filters import Filters as Filters
 from revengai.models.finding import Finding as Finding
+from revengai.models.finding_added_data import FindingAddedData as FindingAddedData
+from revengai.models.finding_added_event import FindingAddedEvent as FindingAddedEvent
 from revengai.models.finding_body import FindingBody as FindingBody
 from revengai.models.finding_counts_body import FindingCountsBody as FindingCountsBody
 from revengai.models.finding_evidence_inner import FindingEvidenceInner as FindingEvidenceInner
@@ -1467,6 +1535,7 @@ from revengai.models.library import Library as Library
 from revengai.models.line_attributions_data import LineAttributionsData as LineAttributionsData
 from revengai.models.list_access_rules_output_body import ListAccessRulesOutputBody as ListAccessRulesOutputBody
 from revengai.models.list_agent_runs_output_body import ListAgentRunsOutputBody as ListAgentRunsOutputBody
+from revengai.models.list_all_analyses_output_body import ListAllAnalysesOutputBody as ListAllAnalysesOutputBody
 from revengai.models.list_analyses_output_body import ListAnalysesOutputBody as ListAnalysesOutputBody
 from revengai.models.list_analysis_data_types_output_body import ListAnalysisDataTypesOutputBody as ListAnalysisDataTypesOutputBody
 from revengai.models.list_analysis_functions_output_body import ListAnalysisFunctionsOutputBody as ListAnalysisFunctionsOutputBody
@@ -1487,6 +1556,7 @@ from revengai.models.list_function_groups_output_body import ListFunctionGroupsO
 from revengai.models.list_function_signatures_output_body import ListFunctionSignaturesOutputBody as ListFunctionSignaturesOutputBody
 from revengai.models.list_function_strings_output_body import ListFunctionStringsOutputBody as ListFunctionStringsOutputBody
 from revengai.models.list_global_functions_output_body import ListGlobalFunctionsOutputBody as ListGlobalFunctionsOutputBody
+from revengai.models.list_iocs_output_body import ListIOCsOutputBody as ListIOCsOutputBody
 from revengai.models.list_imported_functions_output_body import ListImportedFunctionsOutputBody as ListImportedFunctionsOutputBody
 from revengai.models.list_investigations_output_body import ListInvestigationsOutputBody as ListInvestigationsOutputBody
 from revengai.models.list_libraries_output_body import ListLibrariesOutputBody as ListLibrariesOutputBody
@@ -1499,8 +1569,11 @@ from revengai.models.list_spend_output_body import ListSpendOutputBody as ListSp
 from revengai.models.list_teams_output_body import ListTeamsOutputBody as ListTeamsOutputBody
 from revengai.models.list_top_families_output_body import ListTopFamiliesOutputBody as ListTopFamiliesOutputBody
 from revengai.models.list_top_libraries_output_body import ListTopLibrariesOutputBody as ListTopLibrariesOutputBody
+from revengai.models.list_trials_output_body import ListTrialsOutputBody as ListTrialsOutputBody
 from revengai.models.list_user_credit_transactions_output_body import ListUserCreditTransactionsOutputBody as ListUserCreditTransactionsOutputBody
 from revengai.models.list_users_output_body import ListUsersOutputBody as ListUsersOutputBody
+from revengai.models.listed_team import ListedTeam as ListedTeam
+from revengai.models.live_message import LiveMessage as LiveMessage
 from revengai.models.location_output_body import LocationOutputBody as LocationOutputBody
 from revengai.models.logs import Logs as Logs
 from revengai.models.lookup_analysis_by_binary_id_output_body import LookupAnalysisByBinaryIDOutputBody as LookupAnalysisByBinaryIDOutputBody
@@ -1575,6 +1648,7 @@ from revengai.models.patch_collection_output_body import PatchCollectionOutputBo
 from revengai.models.patch_collection_tags_input_body import PatchCollectionTagsInputBody as PatchCollectionTagsInputBody
 from revengai.models.patch_collection_tags_output_body import PatchCollectionTagsOutputBody as PatchCollectionTagsOutputBody
 from revengai.models.patch_comment_body import PatchCommentBody as PatchCommentBody
+from revengai.models.patch_evidence_input_body import PatchEvidenceInputBody as PatchEvidenceInputBody
 from revengai.models.patch_investigation_input_body import PatchInvestigationInputBody as PatchInvestigationInputBody
 from revengai.models.pcap_body_info import PcapBodyInfo as PcapBodyInfo
 from revengai.models.permissions import Permissions as Permissions
@@ -1658,6 +1732,8 @@ from revengai.models.sso_provider import SSOProvider as SSOProvider
 from revengai.models.sso_providers_output_body import SSOProvidersOutputBody as SSOProvidersOutputBody
 from revengai.models.sandbox_config import SandboxConfig as SandboxConfig
 from revengai.models.sandbox_options import SandboxOptions as SandboxOptions
+from revengai.models.sandbox_run_updated_data import SandboxRunUpdatedData as SandboxRunUpdatedData
+from revengai.models.sandbox_run_updated_event import SandboxRunUpdatedEvent as SandboxRunUpdatedEvent
 from revengai.models.sandbox_start_method import SandboxStartMethod as SandboxStartMethod
 from revengai.models.sandbox_timeout import SandboxTimeout as SandboxTimeout
 from revengai.models.scheduled_task_entry import ScheduledTaskEntry as ScheduledTaskEntry
@@ -1709,11 +1785,13 @@ from revengai.models.sse_event_tool_call_end_data import SseEventToolCallEndData
 from revengai.models.sse_event_tool_call_progress_data import SseEventToolCallProgressData as SseEventToolCallProgressData
 from revengai.models.sse_event_tool_call_result_data import SseEventToolCallResultData as SseEventToolCallResultData
 from revengai.models.sse_event_tool_call_start_data import SseEventToolCallStartData as SseEventToolCallStartData
+from revengai.models.sse_event_tool_confirmation_answered_data import SseEventToolConfirmationAnsweredData as SseEventToolConfirmationAnsweredData
 from revengai.models.sse_event_tool_confirmation_required_data import SseEventToolConfirmationRequiredData as SseEventToolConfirmationRequiredData
 from revengai.models.start_batch_matching_input_body import StartBatchMatchingInputBody as StartBatchMatchingInputBody
 from revengai.models.start_matching_for_analysis_input_body import StartMatchingForAnalysisInputBody as StartMatchingForAnalysisInputBody
 from revengai.models.start_matching_for_functions_input_body import StartMatchingForFunctionsInputBody as StartMatchingForFunctionsInputBody
 from revengai.models.start_matching_output_body import StartMatchingOutputBody as StartMatchingOutputBody
+from revengai.models.start_trial_input_body import StartTrialInputBody as StartTrialInputBody
 from revengai.models.startup_info import StartupInfo as StartupInfo
 from revengai.models.status import Status as Status
 from revengai.models.status_body import StatusBody as StatusBody
@@ -1770,6 +1848,7 @@ from revengai.models.tool_call_end_data import ToolCallEndData as ToolCallEndDat
 from revengai.models.tool_call_progress_data import ToolCallProgressData as ToolCallProgressData
 from revengai.models.tool_call_result_data import ToolCallResultData as ToolCallResultData
 from revengai.models.tool_call_start_data import ToolCallStartData as ToolCallStartData
+from revengai.models.tool_confirmation_answered_data import ToolConfirmationAnsweredData as ToolConfirmationAnsweredData
 from revengai.models.tool_confirmation_required_data import ToolConfirmationRequiredData as ToolConfirmationRequiredData
 from revengai.models.top_family import TopFamily as TopFamily
 from revengai.models.trace_truncation_result import TraceTruncationResult as TraceTruncationResult
@@ -1777,6 +1856,10 @@ from revengai.models.triage_function import TriageFunction as TriageFunction
 from revengai.models.triage_function_response import TriageFunctionResponse as TriageFunctionResponse
 from revengai.models.triage_report_response import TriageReportResponse as TriageReportResponse
 from revengai.models.triage_result import TriageResult as TriageResult
+from revengai.models.trial import Trial as Trial
+from revengai.models.trial_member import TrialMember as TrialMember
+from revengai.models.trial_summary import TrialSummary as TrialSummary
+from revengai.models.trial_with_members import TrialWithMembers as TrialWithMembers
 from revengai.models.trigger_crypto_scan_input_body import TriggerCryptoScanInputBody as TriggerCryptoScanInputBody
 from revengai.models.trigger_execution_explain_input_body import TriggerExecutionExplainInputBody as TriggerExecutionExplainInputBody
 from revengai.models.trigger_execution_scan_input_body import TriggerExecutionScanInputBody as TriggerExecutionScanInputBody
@@ -1807,6 +1890,7 @@ from revengai.models.update_data_type_entry import UpdateDataTypeEntry as Update
 from revengai.models.update_enum_data_type import UpdateEnumDataType as UpdateEnumDataType
 from revengai.models.update_function_data_type import UpdateFunctionDataType as UpdateFunctionDataType
 from revengai.models.update_function_signature_input_body import UpdateFunctionSignatureInputBody as UpdateFunctionSignatureInputBody
+from revengai.models.update_ioc_input_body import UpdateIOCInputBody as UpdateIOCInputBody
 from revengai.models.update_issuer_input_body import UpdateIssuerInputBody as UpdateIssuerInputBody
 from revengai.models.update_organisation_input_body import UpdateOrganisationInputBody as UpdateOrganisationInputBody
 from revengai.models.update_password_input_body import UpdatePasswordInputBody as UpdatePasswordInputBody

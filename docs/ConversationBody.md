@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **conversation_uuid** | **str** | Use with the /v2/conversations endpoints to read, stream and send messages. | 
 **created_at** | **datetime** |  | 
 **investigation_id** | **int** |  | 
-**starter_id** | **int** | The user who started the conversation, and the only one who can send messages in it. | 
+**starter_id** | **int** | The user who started the conversation. | 
 **starter_username** | **str** |  | 
 **title** | **str** |  | 
 **updated_at** | **datetime** | When the conversation was last active: its newest message or event, or a change such as a new title. | 

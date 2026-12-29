@@ -59,8 +59,10 @@ Class | Method | HTTP request | Description
 *AgentApi* | [**get_report_analysis_result_v2_analyses_analysis_id_agent_report_analysis_get**](docs/AgentApi.md#get_report_analysis_result_v2_analyses_analysis_id_agent_report_analysis_get) | **GET** /v2/analyses/{analysis_id}/agent/report-analysis | Get Report Analysis Result
 *AgentApi* | [**get_secrets_result_v2_analyses_analysis_id_agent_secrets_get**](docs/AgentApi.md#get_secrets_result_v2_analyses_analysis_id_agent_secrets_get) | **GET** /v2/analyses/{analysis_id}/agent/secrets | Get Secrets Result
 *AgentApi* | [**get_triage_result_v2_analyses_analysis_id_agent_triage_get**](docs/AgentApi.md#get_triage_result_v2_analyses_analysis_id_agent_triage_get) | **GET** /v2/analyses/{analysis_id}/agent/triage | Get Triage Result
+*AgentApi* | [**v3_add_analysis_ioc**](docs/AgentApi.md#v3_add_analysis_ioc) | **POST** /v3/analyses/{analysis_id}/iocs | Add an indicator of compromise to an analysis.
 *AgentApi* | [**v3_cancel_rename_unnamed_functions**](docs/AgentApi.md#v3_cancel_rename_unnamed_functions) | **POST** /v3/analyses/{analysis_id}/agents/rename-unnamed-functions/cancel | Cancel the rename-unnamed-functions agent.
 *AgentApi* | [**v3_cancel_security_scan_operation**](docs/AgentApi.md#v3_cancel_security_scan_operation) | **POST** /v3/operations/security-scan/{analysis_id}:cancel | Cancel a security-scan operation.
+*AgentApi* | [**v3_delete_analysis_ioc**](docs/AgentApi.md#v3_delete_analysis_ioc) | **DELETE** /v3/analyses/{analysis_id}/iocs/{ioc_id} | Delete a user-added indicator of compromise.
 *AgentApi* | [**v3_get_binary_agent_feedback**](docs/AgentApi.md#v3_get_binary_agent_feedback) | **GET** /v3/analyses/{analysis_id}/agents/{agent}/feedback | Get the caller&#39;s feedback on an agent&#39;s output.
 *AgentApi* | [**v3_get_capabilities_operation**](docs/AgentApi.md#v3_get_capabilities_operation) | **GET** /v3/operations/capabilities/{analysis_id} | Get a capabilities operation.
 *AgentApi* | [**v3_get_crypto_explain_operation**](docs/AgentApi.md#v3_get_crypto_explain_operation) | **GET** /v3/operations/crypto-explain/{function_id} | Get a crypto-explain operation.
@@ -68,6 +70,7 @@ Class | Method | HTTP request | Description
 *AgentApi* | [**v3_get_cryptography_operation**](docs/AgentApi.md#v3_get_cryptography_operation) | **GET** /v3/operations/cryptography/{analysis_id} | Get a cryptography operation.
 *AgentApi* | [**v3_get_execution_explain_operation**](docs/AgentApi.md#v3_get_execution_explain_operation) | **GET** /v3/operations/execution-explain/{function_id} | Get an execution-explain operation.
 *AgentApi* | [**v3_get_execution_scan_operation**](docs/AgentApi.md#v3_get_execution_scan_operation) | **GET** /v3/operations/execution-scan/{analysis_id} | Get an execution-scan operation.
+*AgentApi* | [**v3_get_fileio_operation**](docs/AgentApi.md#v3_get_fileio_operation) | **GET** /v3/operations/fileio/{analysis_id} | Get a fileio operation.
 *AgentApi* | [**v3_get_filesystem_analyse_operation**](docs/AgentApi.md#v3_get_filesystem_analyse_operation) | **GET** /v3/operations/filesystem-analyse/{function_id} | Get a filesystem-analyse operation.
 *AgentApi* | [**v3_get_filesystem_scan_operation**](docs/AgentApi.md#v3_get_filesystem_scan_operation) | **GET** /v3/operations/filesystem-scan/{analysis_id} | Get a filesystem-scan operation.
 *AgentApi* | [**v3_get_networking_explain_operation**](docs/AgentApi.md#v3_get_networking_explain_operation) | **GET** /v3/operations/networking-explain/{function_id} | Get a networking-explain operation.
@@ -81,6 +84,7 @@ Class | Method | HTTP request | Description
 *AgentApi* | [**v3_get_secrets_operation**](docs/AgentApi.md#v3_get_secrets_operation) | **GET** /v3/operations/secrets/{analysis_id} | Get a secrets operation.
 *AgentApi* | [**v3_get_security_scan_operation**](docs/AgentApi.md#v3_get_security_scan_operation) | **GET** /v3/operations/security-scan/{analysis_id} | Get a security-scan operation.
 *AgentApi* | [**v3_get_triage_operation**](docs/AgentApi.md#v3_get_triage_operation) | **GET** /v3/operations/triage/{analysis_id} | Get a triage operation.
+*AgentApi* | [**v3_list_analysis_iocs**](docs/AgentApi.md#v3_list_analysis_iocs) | **GET** /v3/analyses/{analysis_id}/iocs | List an analysis&#39;s indicators of compromise.
 *AgentApi* | [**v3_list_operation_prerequisites**](docs/AgentApi.md#v3_list_operation_prerequisites) | **GET** /v3/operation-prerequisites | List operation prerequisites.
 *AgentApi* | [**v3_run_capabilities**](docs/AgentApi.md#v3_run_capabilities) | **POST** /v3/analyses/{analysis_id}/capabilities:run | Run the capabilities agent.
 *AgentApi* | [**v3_run_crypto_explain**](docs/AgentApi.md#v3_run_crypto_explain) | **POST** /v3/functions/{function_id}/crypto-explain:run | Run the crypto-explain agent.
@@ -88,6 +92,7 @@ Class | Method | HTTP request | Description
 *AgentApi* | [**v3_run_cryptography**](docs/AgentApi.md#v3_run_cryptography) | **POST** /v3/analyses/{analysis_id}/cryptography:run | Run the cryptography agent.
 *AgentApi* | [**v3_run_execution_explain**](docs/AgentApi.md#v3_run_execution_explain) | **POST** /v3/functions/{function_id}/execution-explain:run | Run the execution-explain agent.
 *AgentApi* | [**v3_run_execution_scan**](docs/AgentApi.md#v3_run_execution_scan) | **POST** /v3/analyses/{analysis_id}/execution-scan:run | Run the execution-scan agent.
+*AgentApi* | [**v3_run_fileio**](docs/AgentApi.md#v3_run_fileio) | **POST** /v3/analyses/{analysis_id}/fileio:run | Run the fileio agent.
 *AgentApi* | [**v3_run_filesystem_analyse**](docs/AgentApi.md#v3_run_filesystem_analyse) | **POST** /v3/functions/{function_id}/filesystem-analyse:run | Run the filesystem-analyse agent.
 *AgentApi* | [**v3_run_filesystem_scan**](docs/AgentApi.md#v3_run_filesystem_scan) | **POST** /v3/analyses/{analysis_id}/filesystem-scan:run | Run the filesystem-scan agent.
 *AgentApi* | [**v3_run_networking_explain**](docs/AgentApi.md#v3_run_networking_explain) | **POST** /v3/functions/{function_id}/networking-explain:run | Run the networking-explain agent.
@@ -99,6 +104,7 @@ Class | Method | HTTP request | Description
 *AgentApi* | [**v3_run_security_scan**](docs/AgentApi.md#v3_run_security_scan) | **POST** /v3/analyses/{analysis_id}/security-scan:run | Run the security-scan agent.
 *AgentApi* | [**v3_run_triage**](docs/AgentApi.md#v3_run_triage) | **POST** /v3/analyses/{analysis_id}/triage:run | Run the triage agent.
 *AgentApi* | [**v3_trigger_rename_unnamed_functions**](docs/AgentApi.md#v3_trigger_rename_unnamed_functions) | **POST** /v3/analyses/{analysis_id}/agents/rename-unnamed-functions | Run the rename-unnamed-functions agent.
+*AgentApi* | [**v3_update_analysis_ioc**](docs/AgentApi.md#v3_update_analysis_ioc) | **PATCH** /v3/analyses/{analysis_id}/iocs/{ioc_id} | Edit a user-added indicator of compromise.
 *AgentApi* | [**v3_upsert_binary_agent_feedback**](docs/AgentApi.md#v3_upsert_binary_agent_feedback) | **PUT** /v3/analyses/{analysis_id}/agents/{agent}/feedback | Record feedback on an agent&#39;s output.
 *AnalysesBulkActionsApi* | [**bulk_add_analysis_tags**](docs/AnalysesBulkActionsApi.md#bulk_add_analysis_tags) | **PATCH** /v2/analyses/tags/add | Bulk Add Analysis Tags
 *AnalysesBulkActionsApi* | [**bulk_delete_analyses**](docs/AnalysesBulkActionsApi.md#bulk_delete_analyses) | **PATCH** /v2/analyses/delete | Bulk Delete Analyses
@@ -320,7 +326,7 @@ Class | Method | HTTP request | Description
 *IAMUsersApi* | [**get_my_permissions**](docs/IAMUsersApi.md#get_my_permissions) | **GET** /v2/iam/me/permissions | Get current user permissions
 *InvestigationsApi* | [**v3_analyse_investigation_evidence**](docs/InvestigationsApi.md#v3_analyse_investigation_evidence) | **POST** /v3/investigations/{investigation_id}/evidence/{evidence_id}/analyse | Analyse a file held as evidence of an investigation.
 *InvestigationsApi* | [**v3_create_investigation**](docs/InvestigationsApi.md#v3_create_investigation) | **POST** /v3/investigations | Create an investigation.
-*InvestigationsApi* | [**v3_create_investigation_conversation**](docs/InvestigationsApi.md#v3_create_investigation_conversation) | **POST** /v3/investigations/{investigation_id}/conversations | Start a conversation in an investigation.
+*InvestigationsApi* | [**v3_create_investigation_conversation**](docs/InvestigationsApi.md#v3_create_investigation_conversation) | **POST** /v3/investigations/{investigation_id}/conversations | Get or start the conversation of an investigation.
 *InvestigationsApi* | [**v3_delete_investigation**](docs/InvestigationsApi.md#v3_delete_investigation) | **DELETE** /v3/investigations/{investigation_id} | Delete an investigation.
 *InvestigationsApi* | [**v3_delete_investigation_evidence**](docs/InvestigationsApi.md#v3_delete_investigation_evidence) | **DELETE** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Remove a piece of evidence from an investigation.
 *InvestigationsApi* | [**v3_download_investigation_evidence**](docs/InvestigationsApi.md#v3_download_investigation_evidence) | **GET** /v3/investigations/{investigation_id}/evidence/{evidence_id}/download | Download a piece of evidence of an investigation.
@@ -338,6 +344,7 @@ Class | Method | HTTP request | Description
 *InvestigationsApi* | [**v3_list_investigation_spend**](docs/InvestigationsApi.md#v3_list_investigation_spend) | **GET** /v3/investigations/{investigation_id}/spend | List what an investigation spent.
 *InvestigationsApi* | [**v3_list_investigations**](docs/InvestigationsApi.md#v3_list_investigations) | **GET** /v3/investigations | List investigations.
 *InvestigationsApi* | [**v3_patch_investigation**](docs/InvestigationsApi.md#v3_patch_investigation) | **PATCH** /v3/investigations/{investigation_id} | Update an investigation.
+*InvestigationsApi* | [**v3_patch_investigation_evidence**](docs/InvestigationsApi.md#v3_patch_investigation_evidence) | **PATCH** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Rename a piece of evidence of an investigation.
 *InvestigationsApi* | [**v3_queue_investigation_export**](docs/InvestigationsApi.md#v3_queue_investigation_export) | **POST** /v3/investigations/{investigation_id}:export | Start exporting an investigation.
 *InvestigationsApi* | [**v3_set_investigation_budget**](docs/InvestigationsApi.md#v3_set_investigation_budget) | **PUT** /v3/investigations/{investigation_id}/budget | Set the budget of an investigation.
 *InvestigationsApi* | [**v3_upload_investigation_evidence**](docs/InvestigationsApi.md#v3_upload_investigation_evidence) | **POST** /v3/investigations/{investigation_id}/evidence | Upload a file as evidence of an investigation.
@@ -364,9 +371,11 @@ Class | Method | HTTP request | Description
  - [ActivityBody](docs/ActivityBody.md)
  - [AddCalleeInputBody](docs/AddCalleeInputBody.md)
  - [AddCollectionBinariesInputBody](docs/AddCollectionBinariesInputBody.md)
+ - [AddIOCInputBody](docs/AddIOCInputBody.md)
  - [AddIssuerDomainInputBody](docs/AddIssuerDomainInputBody.md)
  - [AddOwnerInputBody](docs/AddOwnerInputBody.md)
  - [AddTeamMemberInputBody](docs/AddTeamMemberInputBody.md)
+ - [AddTrialMembersInputBody](docs/AddTrialMembersInputBody.md)
  - [AddUserStringInputBody](docs/AddUserStringInputBody.md)
  - [AddUserStringToFunctionInputBody](docs/AddUserStringToFunctionInputBody.md)
  - [AdditionalDetailsStatusResponse](docs/AdditionalDetailsStatusResponse.md)
@@ -384,6 +393,7 @@ Class | Method | HTTP request | Description
  - [AgentStatusCountsBody](docs/AgentStatusCountsBody.md)
  - [AgentWorkflowUsageOutputBody](docs/AgentWorkflowUsageOutputBody.md)
  - [AiDecompilationRating](docs/AiDecompilationRating.md)
+ - [AllAnalysesRecordBody](docs/AllAnalysesRecordBody.md)
  - [AnalyseEvidenceOperation](docs/AnalyseEvidenceOperation.md)
  - [AnalyseEvidenceRequest](docs/AnalyseEvidenceRequest.md)
  - [AnalysisAccessBody](docs/AnalysisAccessBody.md)
@@ -405,6 +415,7 @@ Class | Method | HTTP request | Description
  - [AnalysisFunctionEntry](docs/AnalysisFunctionEntry.md)
  - [AnalysisFunctionMapping](docs/AnalysisFunctionMapping.md)
  - [AnalysisFunctionsList](docs/AnalysisFunctionsList.md)
+ - [AnalysisIOC](docs/AnalysisIOC.md)
  - [AnalysisLogEntry](docs/AnalysisLogEntry.md)
  - [AnalysisLogMessage](docs/AnalysisLogMessage.md)
  - [AnalysisLogs](docs/AnalysisLogs.md)
@@ -542,6 +553,18 @@ Class | Method | HTTP request | Description
  - [Capability](docs/Capability.md)
  - [CapabilityEntry](docs/CapabilityEntry.md)
  - [CapabilityImplementation](docs/CapabilityImplementation.md)
+ - [ChangeTrialEndsAtInputBody](docs/ChangeTrialEndsAtInputBody.md)
+ - [ChatDelta](docs/ChatDelta.md)
+ - [ChatMessageData](docs/ChatMessageData.md)
+ - [ChatMessageEvent](docs/ChatMessageEvent.md)
+ - [ChatRunData](docs/ChatRunData.md)
+ - [ChatRunEvent](docs/ChatRunEvent.md)
+ - [ChatToolCallData](docs/ChatToolCallData.md)
+ - [ChatToolCallEvent](docs/ChatToolCallEvent.md)
+ - [ChatToolConfirmationData](docs/ChatToolConfirmationData.md)
+ - [ChatToolConfirmationEvent](docs/ChatToolConfirmationEvent.md)
+ - [ChatToolResultData](docs/ChatToolResultData.md)
+ - [ChatToolResultEvent](docs/ChatToolResultEvent.md)
  - [ChildBinariesResponse](docs/ChildBinariesResponse.md)
  - [CodeSignatureModel](docs/CodeSignatureModel.md)
  - [CollectionBinariesUpdateRequest](docs/CollectionBinariesUpdateRequest.md)
@@ -696,12 +719,20 @@ Class | Method | HTTP request | Description
  - [EventTOOLCALLPROGRESS](docs/EventTOOLCALLPROGRESS.md)
  - [EventTOOLCALLRESULT](docs/EventTOOLCALLRESULT.md)
  - [EventTOOLCALLSTART](docs/EventTOOLCALLSTART.md)
+ - [EventTOOLCONFIRMATIONANSWERED](docs/EventTOOLCONFIRMATIONANSWERED.md)
  - [EventTOOLCONFIRMATIONREQUIRED](docs/EventTOOLCONFIRMATIONREQUIRED.md)
  - [EventTypesApplied](docs/EventTypesApplied.md)
  - [EventTypesSuggested](docs/EventTypesSuggested.md)
  - [EventWarning](docs/EventWarning.md)
+ - [EvidenceAddedEvent](docs/EvidenceAddedEvent.md)
+ - [EvidenceAnalysisAttachedEvent](docs/EvidenceAnalysisAttachedEvent.md)
  - [EvidenceBody](docs/EvidenceBody.md)
  - [EvidenceEffect](docs/EvidenceEffect.md)
+ - [EvidenceExtractionChangedData](docs/EvidenceExtractionChangedData.md)
+ - [EvidenceExtractionChangedEvent](docs/EvidenceExtractionChangedEvent.md)
+ - [EvidenceRemovedEvent](docs/EvidenceRemovedEvent.md)
+ - [EvidenceRenamedData](docs/EvidenceRenamedData.md)
+ - [EvidenceRenamedEvent](docs/EvidenceRenamedEvent.md)
  - [EvidenceSandboxConfig](docs/EvidenceSandboxConfig.md)
  - [EvidenceStrength](docs/EvidenceStrength.md)
  - [Example](docs/Example.md)
@@ -736,6 +767,8 @@ Class | Method | HTTP request | Description
  - [FilesystemVerification](docs/FilesystemVerification.md)
  - [Filters](docs/Filters.md)
  - [Finding](docs/Finding.md)
+ - [FindingAddedData](docs/FindingAddedData.md)
+ - [FindingAddedEvent](docs/FindingAddedEvent.md)
  - [FindingBody](docs/FindingBody.md)
  - [FindingCountsBody](docs/FindingCountsBody.md)
  - [FindingEvidenceInner](docs/FindingEvidenceInner.md)
@@ -852,6 +885,7 @@ Class | Method | HTTP request | Description
  - [LineAttributionsData](docs/LineAttributionsData.md)
  - [ListAccessRulesOutputBody](docs/ListAccessRulesOutputBody.md)
  - [ListAgentRunsOutputBody](docs/ListAgentRunsOutputBody.md)
+ - [ListAllAnalysesOutputBody](docs/ListAllAnalysesOutputBody.md)
  - [ListAnalysesOutputBody](docs/ListAnalysesOutputBody.md)
  - [ListAnalysisDataTypesOutputBody](docs/ListAnalysisDataTypesOutputBody.md)
  - [ListAnalysisFunctionsOutputBody](docs/ListAnalysisFunctionsOutputBody.md)
@@ -872,6 +906,7 @@ Class | Method | HTTP request | Description
  - [ListFunctionSignaturesOutputBody](docs/ListFunctionSignaturesOutputBody.md)
  - [ListFunctionStringsOutputBody](docs/ListFunctionStringsOutputBody.md)
  - [ListGlobalFunctionsOutputBody](docs/ListGlobalFunctionsOutputBody.md)
+ - [ListIOCsOutputBody](docs/ListIOCsOutputBody.md)
  - [ListImportedFunctionsOutputBody](docs/ListImportedFunctionsOutputBody.md)
  - [ListInvestigationsOutputBody](docs/ListInvestigationsOutputBody.md)
  - [ListLibrariesOutputBody](docs/ListLibrariesOutputBody.md)
@@ -884,8 +919,11 @@ Class | Method | HTTP request | Description
  - [ListTeamsOutputBody](docs/ListTeamsOutputBody.md)
  - [ListTopFamiliesOutputBody](docs/ListTopFamiliesOutputBody.md)
  - [ListTopLibrariesOutputBody](docs/ListTopLibrariesOutputBody.md)
+ - [ListTrialsOutputBody](docs/ListTrialsOutputBody.md)
  - [ListUserCreditTransactionsOutputBody](docs/ListUserCreditTransactionsOutputBody.md)
  - [ListUsersOutputBody](docs/ListUsersOutputBody.md)
+ - [ListedTeam](docs/ListedTeam.md)
+ - [LiveMessage](docs/LiveMessage.md)
  - [LocationOutputBody](docs/LocationOutputBody.md)
  - [Logs](docs/Logs.md)
  - [LookupAnalysisByBinaryIDOutputBody](docs/LookupAnalysisByBinaryIDOutputBody.md)
@@ -960,6 +998,7 @@ Class | Method | HTTP request | Description
  - [PatchCollectionTagsInputBody](docs/PatchCollectionTagsInputBody.md)
  - [PatchCollectionTagsOutputBody](docs/PatchCollectionTagsOutputBody.md)
  - [PatchCommentBody](docs/PatchCommentBody.md)
+ - [PatchEvidenceInputBody](docs/PatchEvidenceInputBody.md)
  - [PatchInvestigationInputBody](docs/PatchInvestigationInputBody.md)
  - [PcapBodyInfo](docs/PcapBodyInfo.md)
  - [Permissions](docs/Permissions.md)
@@ -1043,6 +1082,8 @@ Class | Method | HTTP request | Description
  - [SSOProvidersOutputBody](docs/SSOProvidersOutputBody.md)
  - [SandboxConfig](docs/SandboxConfig.md)
  - [SandboxOptions](docs/SandboxOptions.md)
+ - [SandboxRunUpdatedData](docs/SandboxRunUpdatedData.md)
+ - [SandboxRunUpdatedEvent](docs/SandboxRunUpdatedEvent.md)
  - [SandboxStartMethod](docs/SandboxStartMethod.md)
  - [SandboxTimeout](docs/SandboxTimeout.md)
  - [ScheduledTaskEntry](docs/ScheduledTaskEntry.md)
@@ -1094,11 +1135,13 @@ Class | Method | HTTP request | Description
  - [SseEventToolCallProgressData](docs/SseEventToolCallProgressData.md)
  - [SseEventToolCallResultData](docs/SseEventToolCallResultData.md)
  - [SseEventToolCallStartData](docs/SseEventToolCallStartData.md)
+ - [SseEventToolConfirmationAnsweredData](docs/SseEventToolConfirmationAnsweredData.md)
  - [SseEventToolConfirmationRequiredData](docs/SseEventToolConfirmationRequiredData.md)
  - [StartBatchMatchingInputBody](docs/StartBatchMatchingInputBody.md)
  - [StartMatchingForAnalysisInputBody](docs/StartMatchingForAnalysisInputBody.md)
  - [StartMatchingForFunctionsInputBody](docs/StartMatchingForFunctionsInputBody.md)
  - [StartMatchingOutputBody](docs/StartMatchingOutputBody.md)
+ - [StartTrialInputBody](docs/StartTrialInputBody.md)
  - [StartupInfo](docs/StartupInfo.md)
  - [Status](docs/Status.md)
  - [StatusBody](docs/StatusBody.md)
@@ -1155,6 +1198,7 @@ Class | Method | HTTP request | Description
  - [ToolCallProgressData](docs/ToolCallProgressData.md)
  - [ToolCallResultData](docs/ToolCallResultData.md)
  - [ToolCallStartData](docs/ToolCallStartData.md)
+ - [ToolConfirmationAnsweredData](docs/ToolConfirmationAnsweredData.md)
  - [ToolConfirmationRequiredData](docs/ToolConfirmationRequiredData.md)
  - [TopFamily](docs/TopFamily.md)
  - [TraceTruncationResult](docs/TraceTruncationResult.md)
@@ -1162,6 +1206,10 @@ Class | Method | HTTP request | Description
  - [TriageFunctionResponse](docs/TriageFunctionResponse.md)
  - [TriageReportResponse](docs/TriageReportResponse.md)
  - [TriageResult](docs/TriageResult.md)
+ - [Trial](docs/Trial.md)
+ - [TrialMember](docs/TrialMember.md)
+ - [TrialSummary](docs/TrialSummary.md)
+ - [TrialWithMembers](docs/TrialWithMembers.md)
  - [TriggerCryptoScanInputBody](docs/TriggerCryptoScanInputBody.md)
  - [TriggerExecutionExplainInputBody](docs/TriggerExecutionExplainInputBody.md)
  - [TriggerExecutionScanInputBody](docs/TriggerExecutionScanInputBody.md)
@@ -1192,6 +1240,7 @@ Class | Method | HTTP request | Description
  - [UpdateEnumDataType](docs/UpdateEnumDataType.md)
  - [UpdateFunctionDataType](docs/UpdateFunctionDataType.md)
  - [UpdateFunctionSignatureInputBody](docs/UpdateFunctionSignatureInputBody.md)
+ - [UpdateIOCInputBody](docs/UpdateIOCInputBody.md)
  - [UpdateIssuerInputBody](docs/UpdateIssuerInputBody.md)
  - [UpdateOrganisationInputBody](docs/UpdateOrganisationInputBody.md)
  - [UpdatePasswordInputBody](docs/UpdatePasswordInputBody.md)

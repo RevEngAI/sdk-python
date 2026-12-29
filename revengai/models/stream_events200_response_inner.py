@@ -33,12 +33,13 @@ from revengai.models.event_toolcallend import EventTOOLCALLEND
 from revengai.models.event_toolcallprogress import EventTOOLCALLPROGRESS
 from revengai.models.event_toolcallresult import EventTOOLCALLRESULT
 from revengai.models.event_toolcallstart import EventTOOLCALLSTART
+from revengai.models.event_toolconfirmationanswered import EventTOOLCONFIRMATIONANSWERED
 from revengai.models.event_toolconfirmationrequired import EventTOOLCONFIRMATIONREQUIRED
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-STREAMEVENTS200RESPONSEINNER_ONE_OF_SCHEMAS = ["EventAGENTRUNUPDATE", "EventCONTEXTCOMPACTED", "EventRUNCANCELLED", "EventRUNERROR", "EventRUNFINISHED", "EventRUNSTARTED", "EventSTEPFINISHED", "EventSTEPSTARTED", "EventTEXTMESSAGECONTENT", "EventTEXTMESSAGEEND", "EventTEXTMESSAGESTART", "EventTITLEUPDATED", "EventTOOLCALLARGSDELTA", "EventTOOLCALLEND", "EventTOOLCALLPROGRESS", "EventTOOLCALLRESULT", "EventTOOLCALLSTART", "EventTOOLCONFIRMATIONREQUIRED"]
+STREAMEVENTS200RESPONSEINNER_ONE_OF_SCHEMAS = ["EventAGENTRUNUPDATE", "EventCONTEXTCOMPACTED", "EventRUNCANCELLED", "EventRUNERROR", "EventRUNFINISHED", "EventRUNSTARTED", "EventSTEPFINISHED", "EventSTEPSTARTED", "EventTEXTMESSAGECONTENT", "EventTEXTMESSAGEEND", "EventTEXTMESSAGESTART", "EventTITLEUPDATED", "EventTOOLCALLARGSDELTA", "EventTOOLCALLEND", "EventTOOLCALLPROGRESS", "EventTOOLCALLRESULT", "EventTOOLCALLSTART", "EventTOOLCONFIRMATIONANSWERED", "EventTOOLCONFIRMATIONREQUIRED"]
 
 class StreamEvents200ResponseInner(BaseModel):
     """
@@ -78,10 +79,12 @@ class StreamEvents200ResponseInner(BaseModel):
     oneof_schema_16_validator: Optional[EventTOOLCALLRESULT] = None
     # data type: EventTOOLCALLSTART
     oneof_schema_17_validator: Optional[EventTOOLCALLSTART] = None
+    # data type: EventTOOLCONFIRMATIONANSWERED
+    oneof_schema_18_validator: Optional[EventTOOLCONFIRMATIONANSWERED] = None
     # data type: EventTOOLCONFIRMATIONREQUIRED
-    oneof_schema_18_validator: Optional[EventTOOLCONFIRMATIONREQUIRED] = None
-    actual_instance: Optional[Union[EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED]] = None
-    one_of_schemas: Set[str] = { "EventAGENTRUNUPDATE", "EventCONTEXTCOMPACTED", "EventRUNCANCELLED", "EventRUNERROR", "EventRUNFINISHED", "EventRUNSTARTED", "EventSTEPFINISHED", "EventSTEPSTARTED", "EventTEXTMESSAGECONTENT", "EventTEXTMESSAGEEND", "EventTEXTMESSAGESTART", "EventTITLEUPDATED", "EventTOOLCALLARGSDELTA", "EventTOOLCALLEND", "EventTOOLCALLPROGRESS", "EventTOOLCALLRESULT", "EventTOOLCALLSTART", "EventTOOLCONFIRMATIONREQUIRED" }
+    oneof_schema_19_validator: Optional[EventTOOLCONFIRMATIONREQUIRED] = None
+    actual_instance: Optional[Union[EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED]] = None
+    one_of_schemas: Set[str] = { "EventAGENTRUNUPDATE", "EventCONTEXTCOMPACTED", "EventRUNCANCELLED", "EventRUNERROR", "EventRUNFINISHED", "EventRUNSTARTED", "EventSTEPFINISHED", "EventSTEPSTARTED", "EventTEXTMESSAGECONTENT", "EventTEXTMESSAGEEND", "EventTEXTMESSAGESTART", "EventTITLEUPDATED", "EventTOOLCALLARGSDELTA", "EventTOOLCALLEND", "EventTOOLCALLPROGRESS", "EventTOOLCALLRESULT", "EventTOOLCALLSTART", "EventTOOLCONFIRMATIONANSWERED", "EventTOOLCONFIRMATIONREQUIRED" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -189,6 +192,11 @@ class StreamEvents200ResponseInner(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `EventTOOLCALLSTART`")
         else:
             match += 1
+        # validate data type: EventTOOLCONFIRMATIONANSWERED
+        if not isinstance(v, EventTOOLCONFIRMATIONANSWERED):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EventTOOLCONFIRMATIONANSWERED`")
+        else:
+            match += 1
         # validate data type: EventTOOLCONFIRMATIONREQUIRED
         if not isinstance(v, EventTOOLCONFIRMATIONREQUIRED):
             error_messages.append(f"Error! Input type `{type(v)}` is not `EventTOOLCONFIRMATIONREQUIRED`")
@@ -196,10 +204,10 @@ class StreamEvents200ResponseInner(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in StreamEvents200ResponseInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in StreamEvents200ResponseInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in StreamEvents200ResponseInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in StreamEvents200ResponseInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -316,6 +324,12 @@ class StreamEvents200ResponseInner(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into EventTOOLCONFIRMATIONANSWERED
+        try:
+            instance.actual_instance = EventTOOLCONFIRMATIONANSWERED.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into EventTOOLCONFIRMATIONREQUIRED
         try:
             instance.actual_instance = EventTOOLCONFIRMATIONREQUIRED.from_json(json_str)
@@ -325,10 +339,10 @@ class StreamEvents200ResponseInner(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into StreamEvents200ResponseInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into StreamEvents200ResponseInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into StreamEvents200ResponseInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into StreamEvents200ResponseInner with oneOf schemas: EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -342,7 +356,7 @@ class StreamEvents200ResponseInner(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONREQUIRED]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], EventAGENTRUNUPDATE, EventCONTEXTCOMPACTED, EventRUNCANCELLED, EventRUNERROR, EventRUNFINISHED, EventRUNSTARTED, EventSTEPFINISHED, EventSTEPSTARTED, EventTEXTMESSAGECONTENT, EventTEXTMESSAGEEND, EventTEXTMESSAGESTART, EventTITLEUPDATED, EventTOOLCALLARGSDELTA, EventTOOLCALLEND, EventTOOLCALLPROGRESS, EventTOOLCALLRESULT, EventTOOLCALLSTART, EventTOOLCONFIRMATIONANSWERED, EventTOOLCONFIRMATIONREQUIRED]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

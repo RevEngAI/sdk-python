@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**analysis_requirements** | [**List[AnalysisRequirement]**](AnalysisRequirement.md) | Ways to unblock POST /v3/analyses for this file if it cannot be statically analysed as-is; empty if no requirement applies, null if they could not be determined. | 
 **filename** | **str** | Original filename inside the upload | 
 **sha_256_hash** | **str** | Content hash of the recovered file | 
 **size** | **int** | File size (in bytes) | 

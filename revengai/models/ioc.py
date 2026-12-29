@@ -28,7 +28,7 @@ class IOC(BaseModel):
     description: StrictStr = Field(description="What the indicator means")
     function_id: Optional[StrictInt] = Field(description="ID of the function it was found in. Null when the source does not resolve to one.")
     function_name: Optional[StrictStr] = Field(description="Name of the function it was found in. Null when the source does not resolve to one.")
-    source: Optional[StrictStr] = Field(description="Where in the binary it was found, usually a hex address. Null when the agent did not report one.")
+    source: Optional[StrictStr] = Field(description="Where in the binary it was found, usually a hex address. Null when none was recorded.")
     type: StrictStr = Field(description="Indicator type")
     value: StrictStr = Field(description="The indicator itself")
     additional_properties: Dict[str, Any] = {}

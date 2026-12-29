@@ -30,7 +30,7 @@ class ConversationBody(BaseModel):
     conversation_uuid: StrictStr = Field(description="Use with the /v2/conversations endpoints to read, stream and send messages.")
     created_at: datetime
     investigation_id: StrictInt
-    starter_id: StrictInt = Field(description="The user who started the conversation, and the only one who can send messages in it.")
+    starter_id: StrictInt = Field(description="The user who started the conversation.")
     starter_username: StrictStr
     title: StrictStr
     updated_at: datetime = Field(description="When the conversation was last active: its newest message or event, or a change such as a new title.")

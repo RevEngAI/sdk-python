@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**agent_type** | **str** | The agent an agent-run charge paid for, such as TRIAGE or SECRETS. Null for other kinds, and once the analysed binary has been purged | 
 **amount** | **int** | Units charged or refunded (1000 units &#x3D; 1 credit). Null for a set | 
 **analysis_deleted** | **bool** | True when the analysis the charge paid for has been deleted, whether or not it has been purged yet | 
 **analysis_id** | **int** | Analysis the charge paid for. Null for user-level charges and sets | 

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **cryptography_binary** | [**AgentCompletedBody**](AgentCompletedBody.md) | CRYPTOGRAPHY_BINARY agent-task stats for the day | 
 **var_date** | **str** | Day this entry covers | 
 **execution_scan** | [**AgentCompletedBody**](AgentCompletedBody.md) | EXECUTION agent-task stats for the day | 
+**fileio** | [**AgentCompletedBody**](AgentCompletedBody.md) | FILEIO agent-task stats for the day | 
 **filesystem_scan** | [**AgentCompletedBody**](AgentCompletedBody.md) | FILESYSTEM agent-task stats for the day | 
 **networking_scan** | [**AgentCompletedBody**](AgentCompletedBody.md) | NETWORKING agent-task stats for the day | 
 **protocols** | [**AgentCompletedBody**](AgentCompletedBody.md) | PROTOCOLS agent-task stats for the day | 

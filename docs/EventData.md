@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **message_id** | **str** |  | [optional] 
 **delta** | **str** |  | [optional] 
 **tool_args** | **str** |  | [optional] 
-**tool_call_id** | **str** |  | [optional] 
+**tool_call_id** | **str** |  | 
 **tool_name** | **str** |  | [optional] 
 **binary_name** | **str** |  | 
 **function_name** | **str** |  | [optional] 
@@ -37,6 +37,7 @@ Name | Type | Description | Notes
 **investigation_id** | **int** |  | 
 **task_id** | **str** |  | 
 **updated_at** | **datetime** |  | 
+**approved** | **bool** |  | 
 
 ## Example
 

@@ -16,7 +16,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,9 @@ class EventActorBody(BaseModel):
     kind: StrictStr
     task_id: Optional[StrictStr] = None
     user_id: Optional[StrictInt] = None
+    username: Optional[StrictStr] = Field(default=None, description="The username of the user in user_id. Absent when there is no user, or the user no longer exists.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["kind", "task_id", "user_id"]
+    __properties: ClassVar[List[str]] = ["kind", "task_id", "user_id", "username"]
 
     @field_validator('kind')
     def kind_validate_enum(cls, value):
@@ -98,7 +99,8 @@ class EventActorBody(BaseModel):
         _obj = cls.model_validate({
             "kind": obj.get("kind"),
             "task_id": obj.get("task_id"),
-            "user_id": obj.get("user_id")
+            "user_id": obj.get("user_id"),
+            "username": obj.get("username")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

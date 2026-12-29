@@ -30,7 +30,7 @@ class CreateUserInputBody(BaseModel):
     email: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="Email address")
     first_name: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="First name")
     last_name: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Last name")
-    password: Annotated[str, Field(min_length=8, strict=True, max_length=128)] = Field(description="Initial password")
+    password: Annotated[str, Field(min_length=10, strict=True, max_length=1024)] = Field(description="Initial password")
     role: Optional[StrictStr] = Field(default=None, description="User role (defaults to USER)")
     team_id: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Existing team to add the user to, which also becomes their default team")
     tier: Optional[StrictStr] = Field(default=None, description="User tier (defaults to ENTHUSIAST)")

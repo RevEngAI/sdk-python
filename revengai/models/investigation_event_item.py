@@ -17,17 +17,29 @@ import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
 from revengai.models.agent_run_updated_event import AgentRunUpdatedEvent
+from revengai.models.chat_message_event import ChatMessageEvent
+from revengai.models.chat_run_event import ChatRunEvent
+from revengai.models.chat_tool_call_event import ChatToolCallEvent
+from revengai.models.chat_tool_confirmation_event import ChatToolConfirmationEvent
+from revengai.models.chat_tool_result_event import ChatToolResultEvent
+from revengai.models.evidence_added_event import EvidenceAddedEvent
+from revengai.models.evidence_analysis_attached_event import EvidenceAnalysisAttachedEvent
+from revengai.models.evidence_extraction_changed_event import EvidenceExtractionChangedEvent
+from revengai.models.evidence_removed_event import EvidenceRemovedEvent
+from revengai.models.evidence_renamed_event import EvidenceRenamedEvent
+from revengai.models.finding_added_event import FindingAddedEvent
 from revengai.models.investigation_case_type_changed_event import InvestigationCaseTypeChangedEvent
 from revengai.models.investigation_created_event import InvestigationCreatedEvent
 from revengai.models.investigation_name_changed_event import InvestigationNameChangedEvent
 from revengai.models.investigation_scope_changed_event import InvestigationScopeChangedEvent
 from revengai.models.investigation_severity_changed_event import InvestigationSeverityChangedEvent
 from revengai.models.investigation_status_changed_event import InvestigationStatusChangedEvent
+from revengai.models.sandbox_run_updated_event import SandboxRunUpdatedEvent
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-INVESTIGATIONEVENTITEM_ONE_OF_SCHEMAS = ["AgentRunUpdatedEvent", "InvestigationCaseTypeChangedEvent", "InvestigationCreatedEvent", "InvestigationNameChangedEvent", "InvestigationScopeChangedEvent", "InvestigationSeverityChangedEvent", "InvestigationStatusChangedEvent"]
+INVESTIGATIONEVENTITEM_ONE_OF_SCHEMAS = ["AgentRunUpdatedEvent", "ChatMessageEvent", "ChatRunEvent", "ChatToolCallEvent", "ChatToolConfirmationEvent", "ChatToolResultEvent", "EvidenceAddedEvent", "EvidenceAnalysisAttachedEvent", "EvidenceExtractionChangedEvent", "EvidenceRemovedEvent", "EvidenceRenamedEvent", "FindingAddedEvent", "InvestigationCaseTypeChangedEvent", "InvestigationCreatedEvent", "InvestigationNameChangedEvent", "InvestigationScopeChangedEvent", "InvestigationSeverityChangedEvent", "InvestigationStatusChangedEvent", "SandboxRunUpdatedEvent"]
 
 class InvestigationEventItem(BaseModel):
     """
@@ -47,8 +59,32 @@ class InvestigationEventItem(BaseModel):
     oneof_schema_6_validator: Optional[InvestigationNameChangedEvent] = None
     # data type: AgentRunUpdatedEvent
     oneof_schema_7_validator: Optional[AgentRunUpdatedEvent] = None
-    actual_instance: Optional[Union[AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent]] = None
-    one_of_schemas: Set[str] = { "AgentRunUpdatedEvent", "InvestigationCaseTypeChangedEvent", "InvestigationCreatedEvent", "InvestigationNameChangedEvent", "InvestigationScopeChangedEvent", "InvestigationSeverityChangedEvent", "InvestigationStatusChangedEvent" }
+    # data type: SandboxRunUpdatedEvent
+    oneof_schema_8_validator: Optional[SandboxRunUpdatedEvent] = None
+    # data type: FindingAddedEvent
+    oneof_schema_9_validator: Optional[FindingAddedEvent] = None
+    # data type: EvidenceAddedEvent
+    oneof_schema_10_validator: Optional[EvidenceAddedEvent] = None
+    # data type: EvidenceAnalysisAttachedEvent
+    oneof_schema_11_validator: Optional[EvidenceAnalysisAttachedEvent] = None
+    # data type: EvidenceExtractionChangedEvent
+    oneof_schema_12_validator: Optional[EvidenceExtractionChangedEvent] = None
+    # data type: EvidenceRemovedEvent
+    oneof_schema_13_validator: Optional[EvidenceRemovedEvent] = None
+    # data type: EvidenceRenamedEvent
+    oneof_schema_14_validator: Optional[EvidenceRenamedEvent] = None
+    # data type: ChatRunEvent
+    oneof_schema_15_validator: Optional[ChatRunEvent] = None
+    # data type: ChatMessageEvent
+    oneof_schema_16_validator: Optional[ChatMessageEvent] = None
+    # data type: ChatToolCallEvent
+    oneof_schema_17_validator: Optional[ChatToolCallEvent] = None
+    # data type: ChatToolResultEvent
+    oneof_schema_18_validator: Optional[ChatToolResultEvent] = None
+    # data type: ChatToolConfirmationEvent
+    oneof_schema_19_validator: Optional[ChatToolConfirmationEvent] = None
+    actual_instance: Optional[Union[AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent]] = None
+    one_of_schemas: Set[str] = { "AgentRunUpdatedEvent", "ChatMessageEvent", "ChatRunEvent", "ChatToolCallEvent", "ChatToolConfirmationEvent", "ChatToolResultEvent", "EvidenceAddedEvent", "EvidenceAnalysisAttachedEvent", "EvidenceExtractionChangedEvent", "EvidenceRemovedEvent", "EvidenceRenamedEvent", "FindingAddedEvent", "InvestigationCaseTypeChangedEvent", "InvestigationCreatedEvent", "InvestigationNameChangedEvent", "InvestigationScopeChangedEvent", "InvestigationSeverityChangedEvent", "InvestigationStatusChangedEvent", "SandboxRunUpdatedEvent" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -109,12 +145,72 @@ class InvestigationEventItem(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `AgentRunUpdatedEvent`")
         else:
             match += 1
+        # validate data type: SandboxRunUpdatedEvent
+        if not isinstance(v, SandboxRunUpdatedEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SandboxRunUpdatedEvent`")
+        else:
+            match += 1
+        # validate data type: FindingAddedEvent
+        if not isinstance(v, FindingAddedEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `FindingAddedEvent`")
+        else:
+            match += 1
+        # validate data type: EvidenceAddedEvent
+        if not isinstance(v, EvidenceAddedEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EvidenceAddedEvent`")
+        else:
+            match += 1
+        # validate data type: EvidenceAnalysisAttachedEvent
+        if not isinstance(v, EvidenceAnalysisAttachedEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EvidenceAnalysisAttachedEvent`")
+        else:
+            match += 1
+        # validate data type: EvidenceExtractionChangedEvent
+        if not isinstance(v, EvidenceExtractionChangedEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EvidenceExtractionChangedEvent`")
+        else:
+            match += 1
+        # validate data type: EvidenceRemovedEvent
+        if not isinstance(v, EvidenceRemovedEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EvidenceRemovedEvent`")
+        else:
+            match += 1
+        # validate data type: EvidenceRenamedEvent
+        if not isinstance(v, EvidenceRenamedEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `EvidenceRenamedEvent`")
+        else:
+            match += 1
+        # validate data type: ChatRunEvent
+        if not isinstance(v, ChatRunEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ChatRunEvent`")
+        else:
+            match += 1
+        # validate data type: ChatMessageEvent
+        if not isinstance(v, ChatMessageEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ChatMessageEvent`")
+        else:
+            match += 1
+        # validate data type: ChatToolCallEvent
+        if not isinstance(v, ChatToolCallEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ChatToolCallEvent`")
+        else:
+            match += 1
+        # validate data type: ChatToolResultEvent
+        if not isinstance(v, ChatToolResultEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ChatToolResultEvent`")
+        else:
+            match += 1
+        # validate data type: ChatToolConfirmationEvent
+        if not isinstance(v, ChatToolConfirmationEvent):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ChatToolConfirmationEvent`")
+        else:
+            match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -171,13 +267,85 @@ class InvestigationEventItem(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into SandboxRunUpdatedEvent
+        try:
+            instance.actual_instance = SandboxRunUpdatedEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into FindingAddedEvent
+        try:
+            instance.actual_instance = FindingAddedEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EvidenceAddedEvent
+        try:
+            instance.actual_instance = EvidenceAddedEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EvidenceAnalysisAttachedEvent
+        try:
+            instance.actual_instance = EvidenceAnalysisAttachedEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EvidenceExtractionChangedEvent
+        try:
+            instance.actual_instance = EvidenceExtractionChangedEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EvidenceRemovedEvent
+        try:
+            instance.actual_instance = EvidenceRemovedEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into EvidenceRenamedEvent
+        try:
+            instance.actual_instance = EvidenceRenamedEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ChatRunEvent
+        try:
+            instance.actual_instance = ChatRunEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ChatMessageEvent
+        try:
+            instance.actual_instance = ChatMessageEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ChatToolCallEvent
+        try:
+            instance.actual_instance = ChatToolCallEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ChatToolResultEvent
+        try:
+            instance.actual_instance = ChatToolResultEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into ChatToolConfirmationEvent
+        try:
+            instance.actual_instance = ChatToolConfirmationEvent.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into InvestigationEventItem with oneOf schemas: AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -191,7 +359,7 @@ class InvestigationEventItem(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AgentRunUpdatedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AgentRunUpdatedEvent, ChatMessageEvent, ChatRunEvent, ChatToolCallEvent, ChatToolConfirmationEvent, ChatToolResultEvent, EvidenceAddedEvent, EvidenceAnalysisAttachedEvent, EvidenceExtractionChangedEvent, EvidenceRemovedEvent, EvidenceRenamedEvent, FindingAddedEvent, InvestigationCaseTypeChangedEvent, InvestigationCreatedEvent, InvestigationNameChangedEvent, InvestigationScopeChangedEvent, InvestigationSeverityChangedEvent, InvestigationStatusChangedEvent, SandboxRunUpdatedEvent]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

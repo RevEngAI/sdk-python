@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **evidence_type** | **str** |  | 
 **extraction_status** | **str** | How the latest extraction of the archive went: EXTRACTING while it runs, EXTRACTED once its files are added, or why it stopped: PASSWORD_REQUIRED (no password opened it), UNSUPPORTED (not an archive that can be read), TOO_LARGE (over 500 files, a file over the evidence size limit, or too large once unpacked), each adding no files, or FAILED, which may have added some. Set once the archive has started extracting. | [optional] 
 **mime** | **str** | Media type of the file. Set whenever the evidence holds a file. | [optional] 
-**name** | **str** | The name a file was added under, which it keeps once analysed, or else the binary&#39;s name for an analysis. | 
+**name** | **str** | The file&#39;s name when the evidence holds a file, analysed or not: the name it was added under, or the one the owner gave it since. Otherwise the name of the analysis&#39;s binary. | 
 **parent_evidence_id** | **int** | The evidence this was derived from, in the same investigation. Set only for derived evidence. | [optional] 
 **relation_kind** | **str** | How it was derived from its parent. Set whenever parent_evidence_id is. | [optional] 
 **sha256** | **str** | SHA-256 of the file. Set whenever the evidence holds a file. | [optional] 

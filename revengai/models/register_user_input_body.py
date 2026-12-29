@@ -32,7 +32,7 @@ class RegisterUserInputBody(BaseModel):
     first_name: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="First name")
     invite_code: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="Invite code from the registration email")
     last_name: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="Last name")
-    password: Annotated[str, Field(min_length=10, strict=True, max_length=128)] = Field(description="Password (minimum 10 characters)")
+    password: Annotated[str, Field(min_length=10, strict=True, max_length=1024)] = Field(description="Password (minimum 10 characters)")
     profile: Optional[RegistrationProfile] = Field(default=None, description="Marketing profile pushed to the CRM. Ignored when the deployment has no CRM configured.")
     username: Annotated[str, Field(min_length=1, strict=True, max_length=255)] = Field(description="Username")
     additional_properties: Dict[str, Any] = {}

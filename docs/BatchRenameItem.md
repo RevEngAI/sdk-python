@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **function_id** | **int** | Function ID to rename | 
 **new_mangled_name** | **str** | New mangled function name | [optional] 
 **new_name** | **str** | New function name | 
+**source_function_id** | **int** | ID of the function this name was transferred from. The caller must be able to read it. | [optional] 
 
 ## Example
 

@@ -32,6 +32,7 @@ class WorkflowDayBody(BaseModel):
     cryptography_binary: AgentCompletedBody = Field(description="CRYPTOGRAPHY_BINARY agent-task stats for the day")
     var_date: StrictStr = Field(description="Day this entry covers", alias="date")
     execution_scan: AgentCompletedBody = Field(description="EXECUTION agent-task stats for the day")
+    fileio: AgentCompletedBody = Field(description="FILEIO agent-task stats for the day")
     filesystem_scan: AgentCompletedBody = Field(description="FILESYSTEM agent-task stats for the day")
     networking_scan: AgentCompletedBody = Field(description="NETWORKING agent-task stats for the day")
     protocols: AgentCompletedBody = Field(description="PROTOCOLS agent-task stats for the day")
@@ -42,7 +43,7 @@ class WorkflowDayBody(BaseModel):
     security_scan: AgentCompletedBody = Field(description="SECURITY_SCAN agent-task stats for the day")
     triage: AgentCompletedBody = Field(description="TRIAGE agent-task stats for the day")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["analyse_capabilities", "crypto_scan", "cryptography_binary", "date", "execution_scan", "filesystem_scan", "networking_scan", "protocols", "remediation", "rename_unnamed_functions", "report_analysis", "secrets", "security_scan", "triage"]
+    __properties: ClassVar[List[str]] = ["analyse_capabilities", "crypto_scan", "cryptography_binary", "date", "execution_scan", "fileio", "filesystem_scan", "networking_scan", "protocols", "remediation", "rename_unnamed_functions", "report_analysis", "secrets", "security_scan", "triage"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,6 +98,9 @@ class WorkflowDayBody(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of execution_scan
         if self.execution_scan:
             _dict['execution_scan'] = self.execution_scan.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of fileio
+        if self.fileio:
+            _dict['fileio'] = self.fileio.to_dict()
         # override the default output from pydantic by calling `to_dict()` of filesystem_scan
         if self.filesystem_scan:
             _dict['filesystem_scan'] = self.filesystem_scan.to_dict()
@@ -146,6 +150,7 @@ class WorkflowDayBody(BaseModel):
             "cryptography_binary": AgentCompletedBody.from_dict(obj["cryptography_binary"]) if obj.get("cryptography_binary") is not None else None,
             "date": obj.get("date"),
             "execution_scan": AgentCompletedBody.from_dict(obj["execution_scan"]) if obj.get("execution_scan") is not None else None,
+            "fileio": AgentCompletedBody.from_dict(obj["fileio"]) if obj.get("fileio") is not None else None,
             "filesystem_scan": AgentCompletedBody.from_dict(obj["filesystem_scan"]) if obj.get("filesystem_scan") is not None else None,
             "networking_scan": AgentCompletedBody.from_dict(obj["networking_scan"]) if obj.get("networking_scan") is not None else None,
             "protocols": AgentCompletedBody.from_dict(obj["protocols"]) if obj.get("protocols") is not None else None,
