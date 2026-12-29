@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **renews_at** | **datetime** | Next billing date (ACTIVE only). | [optional] 
 **status** | **str** | Subscription state. | 
 **tier** | **str** | User&#39;s effective tier. | 
+**trial** | [**TrialSummary**](TrialSummary.md) | The user&#39;s active trial (NONE only). | [optional] 
 
 ## Example
 

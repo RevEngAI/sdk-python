@@ -18,13 +18,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, f
 from typing import Any, List, Optional
 from revengai.models.error_message import ErrorMessage
 from revengai.models.event_message import EventMessage
+from revengai.models.live_message import LiveMessage
 from revengai.models.subscribed_message import SubscribedMessage
 from revengai.models.unsubscribed_message import UnsubscribedMessage
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-WSSERVERMESSAGE_ONE_OF_SCHEMAS = ["ErrorMessage", "EventMessage", "SubscribedMessage", "UnsubscribedMessage"]
+WSSERVERMESSAGE_ONE_OF_SCHEMAS = ["ErrorMessage", "EventMessage", "LiveMessage", "SubscribedMessage", "UnsubscribedMessage"]
 
 class WSServerMessage(BaseModel):
     """
@@ -34,12 +35,14 @@ class WSServerMessage(BaseModel):
     oneof_schema_1_validator: Optional[EventMessage] = None
     # data type: SubscribedMessage
     oneof_schema_2_validator: Optional[SubscribedMessage] = None
+    # data type: LiveMessage
+    oneof_schema_3_validator: Optional[LiveMessage] = None
     # data type: UnsubscribedMessage
-    oneof_schema_3_validator: Optional[UnsubscribedMessage] = None
+    oneof_schema_4_validator: Optional[UnsubscribedMessage] = None
     # data type: ErrorMessage
-    oneof_schema_4_validator: Optional[ErrorMessage] = None
-    actual_instance: Optional[Union[ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage]] = None
-    one_of_schemas: Set[str] = { "ErrorMessage", "EventMessage", "SubscribedMessage", "UnsubscribedMessage" }
+    oneof_schema_5_validator: Optional[ErrorMessage] = None
+    actual_instance: Optional[Union[ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage]] = None
+    one_of_schemas: Set[str] = { "ErrorMessage", "EventMessage", "LiveMessage", "SubscribedMessage", "UnsubscribedMessage" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -75,6 +78,11 @@ class WSServerMessage(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `SubscribedMessage`")
         else:
             match += 1
+        # validate data type: LiveMessage
+        if not isinstance(v, LiveMessage):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `LiveMessage`")
+        else:
+            match += 1
         # validate data type: UnsubscribedMessage
         if not isinstance(v, UnsubscribedMessage):
             error_messages.append(f"Error! Input type `{type(v)}` is not `UnsubscribedMessage`")
@@ -87,10 +95,10 @@ class WSServerMessage(BaseModel):
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -117,6 +125,12 @@ class WSServerMessage(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # deserialize data into LiveMessage
+        try:
+            instance.actual_instance = LiveMessage.from_json(json_str)
+            match += 1
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         # deserialize data into UnsubscribedMessage
         try:
             instance.actual_instance = UnsubscribedMessage.from_json(json_str)
@@ -132,10 +146,10 @@ class WSServerMessage(BaseModel):
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into WSServerMessage with oneOf schemas: ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -149,7 +163,7 @@ class WSServerMessage(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], ErrorMessage, EventMessage, SubscribedMessage, UnsubscribedMessage]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], ErrorMessage, EventMessage, LiveMessage, SubscribedMessage, UnsubscribedMessage]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

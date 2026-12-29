@@ -26,25 +26,14 @@ class AgentRunUpdatedData(BaseModel):
     AgentRunUpdatedData
     """ # noqa: E501
     failure_reason: Optional[StrictStr]
-    new: StrictStr
-    old: Optional[StrictStr]
+    status: StrictStr
     task_name: StrictStr
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["failure_reason", "new", "old", "task_name"]
+    __properties: ClassVar[List[str]] = ["failure_reason", "status", "task_name"]
 
-    @field_validator('new')
-    def new_validate_enum(cls, value):
+    @field_validator('status')
+    def status_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['PENDING', 'RUNNING', 'COMPLETED', 'FAILED', 'unknown_default_open_api']):
-            raise ValueError("must be one of enum values ('PENDING', 'RUNNING', 'COMPLETED', 'FAILED', 'unknown_default_open_api')")
-        return value
-
-    @field_validator('old')
-    def old_validate_enum(cls, value):
-        """Validates the enum"""
-        if value is None:
-            return value
-
         if value not in set(['PENDING', 'RUNNING', 'COMPLETED', 'FAILED', 'unknown_default_open_api']):
             raise ValueError("must be one of enum values ('PENDING', 'RUNNING', 'COMPLETED', 'FAILED', 'unknown_default_open_api')")
         return value
@@ -100,11 +89,6 @@ class AgentRunUpdatedData(BaseModel):
         if self.failure_reason is None and "failure_reason" in self.model_fields_set:
             _dict['failure_reason'] = None
 
-        # set to None if old (nullable) is None
-        # and model_fields_set contains the field
-        if self.old is None and "old" in self.model_fields_set:
-            _dict['old'] = None
-
         return _dict
 
     @classmethod
@@ -118,8 +102,7 @@ class AgentRunUpdatedData(BaseModel):
 
         _obj = cls.model_validate({
             "failure_reason": obj.get("failure_reason"),
-            "new": obj.get("new"),
-            "old": obj.get("old"),
+            "status": obj.get("status"),
             "task_name": obj.get("task_name")
         })
         # store additional fields in additional_properties

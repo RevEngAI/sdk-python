@@ -35,12 +35,13 @@ from revengai.models.tool_call_end_data import ToolCallEndData
 from revengai.models.tool_call_progress_data import ToolCallProgressData
 from revengai.models.tool_call_result_data import ToolCallResultData
 from revengai.models.tool_call_start_data import ToolCallStartData
+from revengai.models.tool_confirmation_answered_data import ToolConfirmationAnsweredData
 from revengai.models.tool_confirmation_required_data import ToolConfirmationRequiredData
 from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
 from pydantic import Field
 
-EVENTDATA_ANY_OF_SCHEMAS = ["AgentRunUpdateData", "ContextCompactedData", "RunCancelledData", "RunErrorData", "RunFinishedData", "RunStartedData", "StepFinishedData", "StepStartedData", "TextMessageContentData", "TextMessageEndData", "TextMessageStartData", "TitleUpdatedData", "ToolCallArgsDeltaData", "ToolCallEndData", "ToolCallProgressData", "ToolCallResultData", "ToolCallStartData", "ToolConfirmationRequiredData"]
+EVENTDATA_ANY_OF_SCHEMAS = ["AgentRunUpdateData", "ContextCompactedData", "RunCancelledData", "RunErrorData", "RunFinishedData", "RunStartedData", "StepFinishedData", "StepStartedData", "TextMessageContentData", "TextMessageEndData", "TextMessageStartData", "TitleUpdatedData", "ToolCallArgsDeltaData", "ToolCallEndData", "ToolCallProgressData", "ToolCallResultData", "ToolCallStartData", "ToolConfirmationAnsweredData", "ToolConfirmationRequiredData"]
 
 class EventData(BaseModel):
     """
@@ -83,11 +84,13 @@ class EventData(BaseModel):
     anyof_schema_17_validator: Optional[ToolCallProgressData] = None
     # data type: AgentRunUpdateData
     anyof_schema_18_validator: Optional[AgentRunUpdateData] = None
+    # data type: ToolConfirmationAnsweredData
+    anyof_schema_19_validator: Optional[ToolConfirmationAnsweredData] = None
     if TYPE_CHECKING:
-        actual_instance: Optional[Union[AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData]] = None
+        actual_instance: Optional[Union[AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData]] = None
     else:
         actual_instance: Any = None
-    any_of_schemas: Set[str] = { "AgentRunUpdateData", "ContextCompactedData", "RunCancelledData", "RunErrorData", "RunFinishedData", "RunStartedData", "StepFinishedData", "StepStartedData", "TextMessageContentData", "TextMessageEndData", "TextMessageStartData", "TitleUpdatedData", "ToolCallArgsDeltaData", "ToolCallEndData", "ToolCallProgressData", "ToolCallResultData", "ToolCallStartData", "ToolConfirmationRequiredData" }
+    any_of_schemas: Set[str] = { "AgentRunUpdateData", "ContextCompactedData", "RunCancelledData", "RunErrorData", "RunFinishedData", "RunStartedData", "StepFinishedData", "StepStartedData", "TextMessageContentData", "TextMessageEndData", "TextMessageStartData", "TitleUpdatedData", "ToolCallArgsDeltaData", "ToolCallEndData", "ToolCallProgressData", "ToolCallResultData", "ToolCallStartData", "ToolConfirmationAnsweredData", "ToolConfirmationRequiredData" }
 
     model_config = {
         "validate_assignment": True,
@@ -216,9 +219,15 @@ class EventData(BaseModel):
         else:
             return v
 
+        # validate data type: ToolConfirmationAnsweredData
+        if not isinstance(v, ToolConfirmationAnsweredData):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ToolConfirmationAnsweredData`")
+        else:
+            return v
+
         if error_messages:
             # no match
-            raise ValueError("No match found when setting the actual_instance in EventData with anyOf schemas: AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting the actual_instance in EventData with anyOf schemas: AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -339,10 +348,16 @@ class EventData(BaseModel):
             return instance
         except (ValidationError, ValueError) as e:
              error_messages.append(str(e))
+        # anyof_schema_19_validator: Optional[ToolConfirmationAnsweredData] = None
+        try:
+            instance.actual_instance = ToolConfirmationAnsweredData.from_json(json_str)
+            return instance
+        except (ValidationError, ValueError) as e:
+             error_messages.append(str(e))
 
         if error_messages:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into EventData with anyOf schemas: AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into EventData with anyOf schemas: AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -356,7 +371,7 @@ class EventData(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationRequiredData]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], AgentRunUpdateData, ContextCompactedData, RunCancelledData, RunErrorData, RunFinishedData, RunStartedData, StepFinishedData, StepStartedData, TextMessageContentData, TextMessageEndData, TextMessageStartData, TitleUpdatedData, ToolCallArgsDeltaData, ToolCallEndData, ToolCallProgressData, ToolCallResultData, ToolCallStartData, ToolConfirmationAnsweredData, ToolConfirmationRequiredData]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

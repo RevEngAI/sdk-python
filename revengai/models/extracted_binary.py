@@ -17,7 +17,8 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
+from revengai.models.analysis_requirement import AnalysisRequirement
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -25,11 +26,12 @@ class ExtractedBinary(BaseModel):
     """
     ExtractedBinary
     """ # noqa: E501
+    analysis_requirements: Optional[List[AnalysisRequirement]] = Field(description="Ways to unblock POST /v3/analyses for this file if it cannot be statically analysed as-is; empty if no requirement applies, null if they could not be determined.")
     filename: StrictStr = Field(description="Original filename inside the upload")
     sha_256_hash: StrictStr = Field(description="Content hash of the recovered file")
     size: StrictInt = Field(description="File size (in bytes)")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["filename", "sha_256_hash", "size"]
+    __properties: ClassVar[List[str]] = ["analysis_requirements", "filename", "sha_256_hash", "size"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -72,10 +74,22 @@ class ExtractedBinary(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in analysis_requirements (list)
+        _items = []
+        if self.analysis_requirements:
+            for _item_analysis_requirements in self.analysis_requirements:
+                if _item_analysis_requirements:
+                    _items.append(_item_analysis_requirements.to_dict())
+            _dict['analysis_requirements'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
+
+        # set to None if analysis_requirements (nullable) is None
+        # and model_fields_set contains the field
+        if self.analysis_requirements is None and "analysis_requirements" in self.model_fields_set:
+            _dict['analysis_requirements'] = None
 
         return _dict
 
@@ -89,6 +103,7 @@ class ExtractedBinary(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "analysis_requirements": [AnalysisRequirement.from_dict(_item) for _item in obj["analysis_requirements"]] if obj.get("analysis_requirements") is not None else None,
             "filename": obj.get("filename"),
             "sha_256_hash": obj.get("sha_256_hash"),
             "size": obj.get("size")

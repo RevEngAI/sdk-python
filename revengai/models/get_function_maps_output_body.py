@@ -28,7 +28,7 @@ class GetFunctionMapsOutputBody(BaseModel):
     address_space_map: Optional[Dict[str, StrictStr]] = Field(default=None, description="Function ID (as a string key) to address space, for functions outside the primary space only. Omitted when every function is in the primary space.")
     function_map: Dict[str, StrictInt] = Field(description="Function ID (as a string key) to virtual address, for every function in the analysis's binary.")
     inverse_function_map: Dict[str, StrictInt] = Field(description="Virtual address (as a string key) to function ID. Where functions in several address spaces share an address, it maps to the primary-space one, or is left out if none is.")
-    name_map: Dict[str, StrictStr] = Field(description="Virtual address (as a string key) to mangled function name. Empty string for a function with no mangled name.")
+    name_map: Dict[str, StrictStr] = Field(description="Virtual address (as a string key) to function name: the mangled name, or the function name for a function with no mangled name.")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["address_space_map", "function_map", "inverse_function_map", "name_map"]
 

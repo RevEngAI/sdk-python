@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**v3_analyse_investigation_evidence**](InvestigationsApi.md#v3_analyse_investigation_evidence) | **POST** /v3/investigations/{investigation_id}/evidence/{evidence_id}/analyse | Analyse a file held as evidence of an investigation.
 [**v3_create_investigation**](InvestigationsApi.md#v3_create_investigation) | **POST** /v3/investigations | Create an investigation.
-[**v3_create_investigation_conversation**](InvestigationsApi.md#v3_create_investigation_conversation) | **POST** /v3/investigations/{investigation_id}/conversations | Start a conversation in an investigation.
+[**v3_create_investigation_conversation**](InvestigationsApi.md#v3_create_investigation_conversation) | **POST** /v3/investigations/{investigation_id}/conversations | Get or start the conversation of an investigation.
 [**v3_delete_investigation**](InvestigationsApi.md#v3_delete_investigation) | **DELETE** /v3/investigations/{investigation_id} | Delete an investigation.
 [**v3_delete_investigation_evidence**](InvestigationsApi.md#v3_delete_investigation_evidence) | **DELETE** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Remove a piece of evidence from an investigation.
 [**v3_download_investigation_evidence**](InvestigationsApi.md#v3_download_investigation_evidence) | **GET** /v3/investigations/{investigation_id}/evidence/{evidence_id}/download | Download a piece of evidence of an investigation.
@@ -24,6 +24,7 @@ Method | HTTP request | Description
 [**v3_list_investigation_spend**](InvestigationsApi.md#v3_list_investigation_spend) | **GET** /v3/investigations/{investigation_id}/spend | List what an investigation spent.
 [**v3_list_investigations**](InvestigationsApi.md#v3_list_investigations) | **GET** /v3/investigations | List investigations.
 [**v3_patch_investigation**](InvestigationsApi.md#v3_patch_investigation) | **PATCH** /v3/investigations/{investigation_id} | Update an investigation.
+[**v3_patch_investigation_evidence**](InvestigationsApi.md#v3_patch_investigation_evidence) | **PATCH** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Rename a piece of evidence of an investigation.
 [**v3_queue_investigation_export**](InvestigationsApi.md#v3_queue_investigation_export) | **POST** /v3/investigations/{investigation_id}:export | Start exporting an investigation.
 [**v3_set_investigation_budget**](InvestigationsApi.md#v3_set_investigation_budget) | **PUT** /v3/investigations/{investigation_id}/budget | Set the budget of an investigation.
 [**v3_upload_investigation_evidence**](InvestigationsApi.md#v3_upload_investigation_evidence) | **POST** /v3/investigations/{investigation_id}/evidence | Upload a file as evidence of an investigation.
@@ -230,9 +231,9 @@ Name | Type | Description  | Notes
 # **v3_create_investigation_conversation**
 > ConversationBody v3_create_investigation_conversation(investigation_id, create_conversation_input_body)
 
-Start a conversation in an investigation.
+Get or start the conversation of an investigation.
 
-Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.
+Returns the investigation's chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.
 
 **Error codes:**
 - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
@@ -280,7 +281,7 @@ with revengai.ApiClient(configuration) as api_client:
     create_conversation_input_body = revengai.CreateConversationInputBody() # CreateConversationInputBody | 
 
     try:
-        # Start a conversation in an investigation.
+        # Get or start the conversation of an investigation.
         api_response = api_instance.v3_create_investigation_conversation(investigation_id, create_conversation_input_body)
         print("The response of InvestigationsApi->v3_create_investigation_conversation:\n")
         pprint(api_response)
@@ -1930,6 +1931,107 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **v3_patch_investigation_evidence**
+> EvidenceBody v3_patch_investigation_evidence(investigation_id, evidence_id, patch_evidence_input_body)
+
+Rename a piece of evidence of an investigation.
+
+Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file's analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can't be renamed. Only the owner can rename evidence.
+
+**Error codes:**
+- `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+- `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+- `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+- `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+
+### Example
+
+* Api Key Authentication (APIKey):
+* Bearer Authentication (bearerAuth):
+
+```python
+import revengai
+from revengai.models.evidence_body import EvidenceBody
+from revengai.models.patch_evidence_input_body import PatchEvidenceInputBody
+from revengai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.reveng.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = revengai.Configuration(
+    host = "https://api.reveng.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKey
+configuration.api_key['APIKey'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKey'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = revengai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with revengai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = revengai.InvestigationsApi(api_client)
+    investigation_id = 56 # int | 
+    evidence_id = 56 # int | 
+    patch_evidence_input_body = revengai.PatchEvidenceInputBody() # PatchEvidenceInputBody | 
+
+    try:
+        # Rename a piece of evidence of an investigation.
+        api_response = api_instance.v3_patch_investigation_evidence(investigation_id, evidence_id, patch_evidence_input_body)
+        print("The response of InvestigationsApi->v3_patch_investigation_evidence:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InvestigationsApi->v3_patch_investigation_evidence: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigation_id** | **int**|  | 
+ **evidence_id** | **int**|  | 
+ **patch_evidence_input_body** | [**PatchEvidenceInputBody**](PatchEvidenceInputBody.md)|  | 
+
+### Return type
+
+[**EvidenceBody**](EvidenceBody.md)
+
+### Authorization
+
+[APIKey](../README.md#APIKey), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Bad Request |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |

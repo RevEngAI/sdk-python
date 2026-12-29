@@ -35,7 +35,7 @@ class EvidenceBody(BaseModel):
     evidence_type: StrictStr
     extraction_status: Optional[StrictStr] = Field(default=None, description="How the latest extraction of the archive went: EXTRACTING while it runs, EXTRACTED once its files are added, or why it stopped: PASSWORD_REQUIRED (no password opened it), UNSUPPORTED (not an archive that can be read), TOO_LARGE (over 500 files, a file over the evidence size limit, or too large once unpacked), each adding no files, or FAILED, which may have added some. Set once the archive has started extracting.")
     mime: Optional[StrictStr] = Field(default=None, description="Media type of the file. Set whenever the evidence holds a file.")
-    name: StrictStr = Field(description="The name a file was added under, which it keeps once analysed, or else the binary's name for an analysis.")
+    name: StrictStr = Field(description="The file's name when the evidence holds a file, analysed or not: the name it was added under, or the one the owner gave it since. Otherwise the name of the analysis's binary.")
     parent_evidence_id: Optional[StrictInt] = Field(default=None, description="The evidence this was derived from, in the same investigation. Set only for derived evidence.")
     relation_kind: Optional[StrictStr] = Field(default=None, description="How it was derived from its parent. Set whenever parent_evidence_id is.")
     sha256: Optional[StrictStr] = Field(default=None, description="SHA-256 of the file. Set whenever the evidence holds a file.")

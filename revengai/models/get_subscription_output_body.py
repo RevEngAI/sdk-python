@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from revengai.models.price_summary import PriceSummary
 from revengai.models.product_summary import ProductSummary
+from revengai.models.trial_summary import TrialSummary
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -34,8 +35,9 @@ class GetSubscriptionOutputBody(BaseModel):
     renews_at: Optional[datetime] = Field(default=None, description="Next billing date (ACTIVE only).")
     status: StrictStr = Field(description="Subscription state.")
     tier: StrictStr = Field(description="User's effective tier.")
+    trial: Optional[TrialSummary] = Field(default=None, description="The user's active trial (NONE only).")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["ends_at", "price", "product", "renews_at", "status", "tier"]
+    __properties: ClassVar[List[str]] = ["ends_at", "price", "product", "renews_at", "status", "tier", "trial"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -98,6 +100,9 @@ class GetSubscriptionOutputBody(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of product
         if self.product:
             _dict['product'] = self.product.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of trial
+        if self.trial:
+            _dict['trial'] = self.trial.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -120,7 +125,8 @@ class GetSubscriptionOutputBody(BaseModel):
             "product": ProductSummary.from_dict(obj["product"]) if obj.get("product") is not None else None,
             "renews_at": obj.get("renews_at"),
             "status": obj.get("status"),
-            "tier": obj.get("tier")
+            "tier": obj.get("tier"),
+            "trial": TrialSummary.from_dict(obj["trial"]) if obj.get("trial") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

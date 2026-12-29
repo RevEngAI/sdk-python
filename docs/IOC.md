@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **description** | **str** | What the indicator means | 
 **function_id** | **int** | ID of the function it was found in. Null when the source does not resolve to one. | 
 **function_name** | **str** | Name of the function it was found in. Null when the source does not resolve to one. | 
-**source** | **str** | Where in the binary it was found, usually a hex address. Null when the agent did not report one. | 
+**source** | **str** | Where in the binary it was found, usually a hex address. Null when none was recorded. | 
 **type** | **str** | Indicator type | 
 **value** | **str** | The indicator itself | 
 

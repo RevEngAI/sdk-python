@@ -28,9 +28,10 @@ class RenameInputBody(BaseModel):
     """ # noqa: E501
     new_mangled_name: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="New mangled function name")
     new_name: Annotated[str, Field(min_length=1, strict=True, max_length=2048)] = Field(description="New function name")
+    source_function_id: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="ID of the function this name was transferred from. The caller must be able to read it.")
     source_type: Optional[StrictStr] = Field(default=None, description="Source that triggered the rename")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["new_mangled_name", "new_name", "source_type"]
+    __properties: ClassVar[List[str]] = ["new_mangled_name", "new_name", "source_function_id", "source_type"]
 
     @field_validator('source_type')
     def source_type_validate_enum(cls, value):
@@ -102,6 +103,7 @@ class RenameInputBody(BaseModel):
         _obj = cls.model_validate({
             "new_mangled_name": obj.get("new_mangled_name"),
             "new_name": obj.get("new_name"),
+            "source_function_id": obj.get("source_function_id"),
             "source_type": obj.get("source_type")
         })
         # store additional fields in additional_properties

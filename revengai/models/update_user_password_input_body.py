@@ -16,7 +16,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -26,8 +26,8 @@ class UpdateUserPasswordInputBody(BaseModel):
     """
     UpdateUserPasswordInputBody
     """ # noqa: E501
-    current_password: Optional[StrictStr] = Field(default=None, description="Current password (required when changing your own password; ignored for SUPERADMIN updates of other users)")
-    new_password: Annotated[str, Field(min_length=10, strict=True)] = Field(description="New password (minimum 10 characters)")
+    current_password: Optional[Annotated[str, Field(strict=True, max_length=1024)]] = Field(default=None, description="Current password (required when changing your own password; ignored for SUPERADMIN updates of other users)")
+    new_password: Annotated[str, Field(min_length=10, strict=True, max_length=1024)] = Field(description="New password (minimum 10 characters)")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["current_password", "new_password"]
 

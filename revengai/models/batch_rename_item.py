@@ -29,8 +29,9 @@ class BatchRenameItem(BaseModel):
     function_id: Annotated[int, Field(strict=True, ge=1)] = Field(description="Function ID to rename")
     new_mangled_name: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="New mangled function name")
     new_name: Annotated[str, Field(min_length=1, strict=True, max_length=2048)] = Field(description="New function name")
+    source_function_id: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="ID of the function this name was transferred from. The caller must be able to read it.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["function_id", "new_mangled_name", "new_name"]
+    __properties: ClassVar[List[str]] = ["function_id", "new_mangled_name", "new_name", "source_function_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +93,8 @@ class BatchRenameItem(BaseModel):
         _obj = cls.model_validate({
             "function_id": obj.get("function_id"),
             "new_mangled_name": obj.get("new_mangled_name"),
-            "new_name": obj.get("new_name")
+            "new_name": obj.get("new_name"),
+            "source_function_id": obj.get("source_function_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

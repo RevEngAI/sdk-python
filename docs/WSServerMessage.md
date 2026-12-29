@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **event** | [**InvestigationEventItem**](InvestigationEventItem.md) |  | 
 **investigation_id** | **int** | The investigation the failed frame was about. Absent when the frame could not be read. | 
 **type** | **str** |  | 
+**data** | [**ChatDelta**](ChatDelta.md) | Part of a chat reply as it is written. Never stored: a client that misses one waits for the reply&#39;s chat.message event. | 
 **reason** | **str** | access_revoked: the caller can no longer see the investigation. | 
 **code** | **str** |  | 
 

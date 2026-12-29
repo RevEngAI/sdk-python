@@ -27,7 +27,7 @@ class UpdatePasswordInputBody(BaseModel):
     UpdatePasswordInputBody
     """ # noqa: E501
     code: StrictStr = Field(description="Password reset code received by email")
-    password: Annotated[str, Field(min_length=10, strict=True)] = Field(description="New password (minimum 10 characters)")
+    password: Annotated[str, Field(min_length=10, strict=True, max_length=1024)] = Field(description="New password (minimum 10 characters)")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "password"]
 

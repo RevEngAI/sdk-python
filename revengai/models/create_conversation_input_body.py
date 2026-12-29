@@ -26,10 +26,9 @@ class CreateConversationInputBody(BaseModel):
     """
     CreateConversationInputBody
     """ # noqa: E501
-    analysis_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Scopes the conversation to one of the investigation's analyses. Omit it to cover the whole investigation.")
-    title: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="A title for the conversation. When empty, one is generated from the first message.")
+    title: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="A title for the conversation. When empty, one is generated from the first message. Ignored when the investigation already has its conversation.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["analysis_id", "title"]
+    __properties: ClassVar[List[str]] = ["title"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,7 +88,6 @@ class CreateConversationInputBody(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "analysis_id": obj.get("analysis_id"),
             "title": obj.get("title")
         })
         # store additional fields in additional_properties

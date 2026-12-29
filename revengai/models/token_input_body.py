@@ -28,7 +28,7 @@ class TokenInputBody(BaseModel):
     """ # noqa: E501
     api_key: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="API key to exchange for a JWT")
     email: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="User email address (required with password)")
-    password: Optional[Annotated[str, Field(strict=True, max_length=128)]] = Field(default=None, description="User password (required with email or username)")
+    password: Optional[Annotated[str, Field(strict=True, max_length=1024)]] = Field(default=None, description="User password (required with email or username)")
     username: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(default=None, description="Username (alternative to email, required with password)")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["api_key", "email", "password", "username"]

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **actor** | [**EventActorBody**](EventActorBody.md) |  | 
 **analysis_id** | **int** | Analysis the event is about. | [optional] 
 **created_at** | **datetime** |  | 
-**data** | [**AgentRunUpdatedData**](AgentRunUpdatedData.md) |  | 
+**data** | [**ChatToolConfirmationData**](ChatToolConfirmationData.md) |  | 
 **evidence_id** | **int** | Evidence the event is about. | [optional] 
 **seq** | **int** | Position in the investigation&#39;s event stream. | 
 **task_id** | **str** | Task the event is about. | [optional] 

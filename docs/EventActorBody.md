@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **kind** | **str** |  | 
 **task_id** | **str** |  | [optional] 
 **user_id** | **int** |  | [optional] 
+**username** | **str** | The username of the user in user_id. Absent when there is no user, or the user no longer exists. | [optional] 
 
 ## Example
 
